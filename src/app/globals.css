@@ -13,6 +13,7 @@
   --ink-muted: #4a554e;
   --border: #d4ddd6;
   --gold: #e3c78f;
+  --chart-blue: #1d4f91;
   --loss: #b42318;
   --loss-muted: #f8d6d3;
 }
@@ -30,6 +31,7 @@
   --color-ink-muted: var(--ink-muted);
   --color-border: var(--border);
   --color-gold: var(--gold);
+  --color-chart-blue: var(--chart-blue);
   --color-loss: var(--loss);
   --color-loss-muted: var(--loss-muted);
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
@@ -50,6 +52,7 @@
     --surface-muted: #1c2420;
     --ink-muted: #9aaba0;
     --border: #2a3530;
+    --chart-blue: #8eb4e8;
     --loss: #f0a8a2;
     --loss-muted: #3a1c1a;
   }

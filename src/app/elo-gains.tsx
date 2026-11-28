@@ -11,6 +11,7 @@ import {
   useRouteLoaderData,
   type Locale,
 } from "@/lib/i18n"
+import type { MonthClimber } from "@/lib/eloGains"
 import { pageHead, webPageJsonLd } from "@/lib/seo"
 import { loadEloGains, type EloGainsPageData } from "@/server/eloGains"
 
@@ -95,32 +96,50 @@ export function EloGainsPage() {
             })}
           </nav>
 
-          <div className="space-y-6">
-            <EloGainChart
-              month={data.month}
-              title={dict.common.rapid}
-              empty={fill(copy.empty, { cadence: dict.common.rapid })}
-              aria={fill(copy.aria, {
-                cadence: dict.common.rapid,
-                month: formatMonth(data.month, locale),
-              })}
-              series={data.rapid}
-              gainText={(gain) => fill(copy.gain, { gain: formatEloGain(gain) })}
-            />
-            <EloGainChart
-              month={data.month}
-              title={dict.common.blitz}
-              empty={fill(copy.empty, { cadence: dict.common.blitz })}
-              aria={fill(copy.aria, {
-                cadence: dict.common.blitz,
-                month: formatMonth(data.month, locale),
-              })}
-              series={data.blitz}
-              gainText={(gain) => fill(copy.gain, { gain: formatEloGain(gain) })}
-            />
-          </div>
+          <CadenceCharts
+            month={data.month}
+            rapid={data.rapid}
+            blitz={data.blitz}
+          />
         </>
       )}
     </PageShell>
+  )
+}
+
+function CadenceCharts({
+  month,
+  rapid,
+  blitz,
+}: {
+  month: string
+  rapid: MonthClimber[]
+  blitz: MonthClimber[]
+}) {
+  const dict = useDictionary()
+  const copy = dict.eloGains
+  const locale = useLocale()
+  const monthLabel = formatMonth(month, locale)
+  const gainText = (gain: number) => fill(copy.gain, { gain: formatEloGain(gain) })
+
+  return (
+    <div className="space-y-6">
+      <EloGainChart
+        month={month}
+        title={dict.common.rapid}
+        empty={fill(copy.empty, { cadence: dict.common.rapid })}
+        aria={fill(copy.aria, { cadence: dict.common.rapid, month: monthLabel })}
+        series={rapid}
+        gainText={gainText}
+      />
+      <EloGainChart
+        month={month}
+        title={dict.common.blitz}
+        empty={fill(copy.empty, { cadence: dict.common.blitz })}
+        aria={fill(copy.aria, { cadence: dict.common.blitz, month: monthLabel })}
+        series={blitz}
+        gainText={gainText}
+      />
+    </div>
   )
 }
