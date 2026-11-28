@@ -2,12 +2,17 @@ import { createFileRoute } from "@tanstack/react-router"
 import { LocaleLink } from "@/components/LocaleLink"
 import { PageShell } from "@/components/PageShell"
 import { ProdigeLeagueSignup } from "@/components/ProdigeLeagueSignup"
-import { fill, getDictionary, localizePath, useDictionary, useLocale, useRouteLoaderData, type Locale } from "@/lib/i18n"
-import { pageHead, SITE_URL } from "@/lib/seo"
 import {
-  formatArenaDate,
-  PRODIGE_ARENAS,
-} from "@/lib/prodigeArenaSchedule"
+  fill,
+  getDictionary,
+  localizePath,
+  useDictionary,
+  useLocale,
+  useRouteLoaderData,
+  type Locale,
+} from "@/lib/i18n"
+import { pageHead, SITE_URL } from "@/lib/seo"
+import { formatArenaDate, PRODIGE_ARENAS } from "@/lib/prodigeArenaSchedule"
 import type { ProdigeLeaguePlayer } from "@/lib/prodigeLeague"
 import {
   loadProdigeLeague,
@@ -186,12 +191,15 @@ export function ProdigeLeaguePage() {
           <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PRODIGE_ARENAS.map((arena) => {
               const dateLabel =
-                formatArenaDate(arena.date, locale) || dict.prodigeArena.datePending
+                formatArenaDate(arena.date, locale) ||
+                dict.prodigeArena.datePending
               const winner = winnersByDay.get(arena.day)
               const body = (
                 <>
                   <p className="text-xs font-semibold uppercase tracking-wide text-wood">
-                    {fill(copy.day, { day: String(arena.day).padStart(2, "0") })}
+                    {fill(copy.day, {
+                      day: String(arena.day).padStart(2, "0"),
+                    })}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-foreground">
                     {dateLabel}
@@ -221,7 +229,9 @@ export function ProdigeLeaguePage() {
                           {winner.username}
                         </p>
                         <p className="text-xs tabular-nums text-ink-muted">
-                          {fill(copy.pointsShort, { points: formatPoints(winner.points) })}
+                          {fill(copy.pointsShort, {
+                            points: formatPoints(winner.points),
+                          })}
                         </p>
                       </div>
                     </div>
@@ -262,7 +272,11 @@ export function ProdigeLeaguePage() {
           </ol>
         </section>
 
-        <section aria-labelledby="standings-heading" className="mb-10">
+        <section
+          aria-labelledby="standings-heading"
+          className="mb-10"
+          style={{ display: "none" }}
+        >
           <h2
             id="standings-heading"
             className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
