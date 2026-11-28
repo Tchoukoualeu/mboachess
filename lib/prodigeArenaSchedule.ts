@@ -1,6 +1,6 @@
 import { intlLocale, type Locale } from "@/lib/i18n"
 
-/** Qualification arenas for Prodige League 2026. Days 5–6 stay undated until announced. */
+/** Qualification arenas for Prodige League 2026. Day 6 stays undated until announced. */
 export const PRODIGE_ARENAS = [
   {
     day: 1,
@@ -22,7 +22,11 @@ export const PRODIGE_ARENAS = [
     date: "2026-11-24",
     chesscomId: "prodige-league-arene-4-31222798",
   },
-  { day: 5, date: null, chesscomId: null },
+  {
+    day: 5,
+    date: "2026-11-28",
+    chesscomId: "prodige-league-arene-5-31238674",
+  },
   { day: 6, date: null, chesscomId: null },
 ] as const
 
