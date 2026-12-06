@@ -1,7 +1,13 @@
 import { intlLocale, type Locale } from "@/lib/i18n"
 
+export type ProdigeArenaDay = {
+  day: number
+  date: string | null
+  chesscomId: string | null
+}
+
 /** Qualification arenas for Prodige League 2026. */
-export const PRODIGE_ARENAS = [
+export const PRODIGE_ARENAS: readonly ProdigeArenaDay[] = [
   {
     day: 1,
     date: "2026-11-15",
@@ -32,9 +38,7 @@ export const PRODIGE_ARENAS = [
     date: "2026-12-06",
     chesscomId: "prodige-league-arene-6-31270024",
   },
-] as const
-
-export type ProdigeArenaDay = (typeof PRODIGE_ARENAS)[number]
+]
 
 export function chesscomArenaUrl(chesscomId: string): string {
   return `https://www.chess.com/tournament/live/arena/${encodeURIComponent(chesscomId)}`
