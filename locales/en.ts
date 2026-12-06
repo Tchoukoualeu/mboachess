@@ -490,19 +490,24 @@ export const en = {
     dates: "15 November – 31 December 2026",
     arenasTitle: "The arenas",
     arenasLede:
-      "Six qualification days on Chess.com. The first five were played on 15, 19, 22, 24 and 28 November 2026. The last date is still to be announced.",
+      "Six qualification days on Chess.com. They were played on 15, 19, 22, 24 and 28 November, and on 6 December 2026.",
     day: "Day {day}",
     first: "1st",
     pointsShort: "{points} pts",
     standingsLink: "Standings and games",
     upcoming: "Coming up",
     standingsTitle: "Overall standings",
-    standingsLede: "Top 16 by points accumulated in finished arenas.",
+    standingsLede:
+      "Qualified top 16, by points accumulated in finished arenas.",
     standingsEmpty: "Standings will appear after the first arena.",
     rewardsTitle: "Rewards",
     rewardsLede:
       "Several prizes are calculated from the same arenas: most wins, the biggest upset, attendance, the longest streak, and others. They update when an arena finishes.",
     rewardsLink: "See the rewards",
+    withdrewTitle: "Players leaving the competition",
+    withdrewLede:
+      "They are leaving the competition. They are not in the qualified top 16. Their results stay on each arena page.",
+    withdrew: "Withdrew",
     bannedTitle: "Banned players",
     bannedLede:
       "Left out of the top 16. Their points do not count toward qualification.",
@@ -584,6 +589,8 @@ export const en = {
     lede: "Points, results, and games from the qualification arenas already played.",
     bannedNote:
       "This player is banned: their points do not count toward the top 16.",
+    withdrewNote:
+      "This player is leaving the competition and is not in the qualified top 16.",
     chesscom: "Chess.com profile",
     season: "Season",
     rank: "Rank",

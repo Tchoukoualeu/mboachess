@@ -152,7 +152,7 @@ export function ProdigeLeaguePage() {
   const dict = useDictionary()
   const copy = dict.prodige
   const locale = useLocale()
-  const { players, winners, leaders, banned } = useRouteLoaderData<
+  const { players, winners, leaders, withdrew, banned } = useRouteLoaderData<
     ProdigeLeagueData & { players: Promise<ProdigeLeaguePlayer[] | null> }
   >()
   const winnersByDay = new Map(winners.map((winner) => [winner.day, winner]))
@@ -272,11 +272,7 @@ export function ProdigeLeaguePage() {
           </ol>
         </section>
 
-        <section
-          aria-labelledby="standings-heading"
-          className="mb-10"
-          style={{ display: "none" }}
-        >
+        <section aria-labelledby="standings-heading" className="mb-10">
           <h2
             id="standings-heading"
             className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
@@ -301,6 +297,25 @@ export function ProdigeLeaguePage() {
               ))}
             </ol>
           )}
+          {withdrew.length > 0 ? (
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-foreground">
+                {copy.withdrewTitle}
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-ink-muted">
+                {copy.withdrewLede}
+              </p>
+              <ul className="mt-3 overflow-hidden rounded-xl border border-border bg-surface">
+                {withdrew.map((player) => (
+                  <StandingRow
+                    key={player.username}
+                    player={player}
+                    label={copy.withdrew}
+                  />
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {banned.length > 0 ? (
             <div className="mt-6">
               <h3 className="text-sm font-semibold text-foreground">

@@ -494,19 +494,24 @@ export const fr = {
     dates: "15 novembre – 31 décembre 2026",
     arenasTitle: "Les arènes",
     arenasLede:
-      "Six journées de qualification sur Chess.com. Les cinq premières ont eu lieu le 15, le 19, le 22, le 24 et le 28 novembre 2026. La date de la dernière reste à définir.",
+      "Six journées de qualification sur Chess.com. Elles ont eu lieu le 15, le 19, le 22, le 24 et le 28 novembre, et le 6 décembre 2026.",
     day: "Jour {day}",
     first: "1er",
     pointsShort: "{points} pts",
     standingsLink: "Classement et parties",
     upcoming: "À venir",
     standingsTitle: "Classement général",
-    standingsLede: "Top 16 des points accumulés sur les arènes terminées.",
+    standingsLede:
+      "Top 16 qualifié, selon les points accumulés sur les arènes terminées.",
     standingsEmpty: "Le classement apparaîtra après la première arène.",
     rewardsTitle: "Récompenses",
     rewardsLede:
       "Plusieurs prix sont calculés sur les mêmes arènes : le plus de victoires, la plus grosse surprise, l'assiduité, la plus longue série, et d'autres. Ils se mettent à jour quand une arène se termine.",
     rewardsLink: "Voir les récompenses",
+    withdrewTitle: "Joueurs qui abandonnent",
+    withdrewLede:
+      "Ils quittent la compétition. Ils ne font pas partie du top 16 qualifié. Leurs résultats restent sur chaque arène.",
+    withdrew: "Abandon",
     bannedTitle: "Joueurs bannis",
     bannedLede:
       "Exclus du top 16. Leurs points ne comptent pas pour la qualification.",
@@ -594,6 +599,8 @@ export const fr = {
     lede: "Points, résultats et parties des arènes de qualification déjà terminées.",
     bannedNote:
       "Ce joueur est banni : ses points ne comptent pas pour le top 16.",
+    withdrewNote:
+      "Ce joueur abandonne la compétition : il ne fait pas partie du top 16 qualifié.",
     chesscom: "Profil Chess.com",
     season: "Saison",
     rank: "Rang",
