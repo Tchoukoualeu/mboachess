@@ -534,8 +534,19 @@ const GENERAL_TOP = 16
 /** Excluded from the overall top 16. Arena result pages stay unchanged. */
 const BANNED_USERNAMES = new Set(["m_sergeaubry"])
 
+/** Left the competition. Out of the qualified top 16 only. */
+const WITHDREW_USERNAMES = new Set(["lapirodedoul"])
+
 export function isProdigeLeagueBanned(username: string): boolean {
   return BANNED_USERNAMES.has(username.toLowerCase())
+}
+
+export function isProdigeLeagueWithdrawn(username: string): boolean {
+  return WITHDREW_USERNAMES.has(username.toLowerCase())
+}
+
+function isQualified(username: string): boolean {
+  return !isProdigeLeagueBanned(username) && !isProdigeLeagueWithdrawn(username)
 }
 
 type ScheduledArena = ProdigeArenaDay & { chesscomId: string }
@@ -633,10 +644,11 @@ function withRanks(rows: OverallRow[]): ProdigeArenaLeader[] {
   })
 }
 
-/** First-place player of each finished arena, plus the overall top 16. */
+/** First-place player of each finished arena, the qualified top 16, and players set aside. */
 export async function loadProdigeArenaDigest(): Promise<{
   winners: ProdigeArenaWinner[]
   leaders: ProdigeArenaLeader[]
+  withdrew: ProdigeArenaLeader[]
   banned: ProdigeArenaLeader[]
 }> {
   const views = await loadFinishedArenas()
@@ -652,13 +664,16 @@ export async function loadProdigeArenaDigest(): Promise<{
   })
 
   const sorted = collectOverallRows(views)
-  const eligible = sorted.filter((row) => !isProdigeLeagueBanned(row.username))
+  const eligible = sorted.filter((row) => isQualified(row.username))
   const leaders = withRanks(eligible.slice(0, GENERAL_TOP))
+  const withdrew = withRanks(
+    sorted.filter((row) => isProdigeLeagueWithdrawn(row.username)),
+  )
   const banned = withRanks(
     sorted.filter((row) => isProdigeLeagueBanned(row.username)),
   )
 
-  return { winners, leaders, banned }
+  return { winners, leaders, withdrew, banned }
 }
 
 export type ProdigePlayerGameResult = "win" | "draw" | "loss" | "unknown"
@@ -690,6 +705,7 @@ export type ProdigePlayerProfile = {
   username: string
   chesscomUrl: string
   banned: boolean
+  withdrew: boolean
   rank: number | null
   points: number
   wins: number
@@ -787,16 +803,19 @@ export async function loadProdigePlayerProfile(
   const sorted = collectOverallRows(views)
   const row = sorted.find((entry) => entry.username.toLowerCase() === key)
   const banned = isProdigeLeagueBanned(username)
-  const ranked = banned
-    ? null
-    : withRanks(sorted.filter((entry) => !isProdigeLeagueBanned(entry.username))).find(
-        (entry) => entry.username.toLowerCase() === key,
-      )
+  const withdrew = isProdigeLeagueWithdrawn(username)
+  const ranked =
+    banned || withdrew
+      ? null
+      : withRanks(sorted.filter((entry) => isQualified(entry.username))).find(
+          (entry) => entry.username.toLowerCase() === key,
+        )
 
   return {
     username: row?.username ?? username,
     chesscomUrl: profileUrl(row?.username ?? username),
     banned,
+    withdrew,
     rank: ranked?.rank ?? null,
     points: row?.points ?? arenas.reduce((sum, arena) => sum + arena.points, 0),
     wins: arenas.reduce((sum, arena) => sum + arena.wins, 0),

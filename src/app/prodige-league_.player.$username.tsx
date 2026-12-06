@@ -196,6 +196,7 @@ export function ProdigePlayerPage() {
         <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-muted">
           {copy.lede}
           {player.banned ? ` ${copy.bannedNote}` : ""}
+          {player.withdrew ? ` ${copy.withdrewNote}` : ""}
         </p>
         <p className="mt-3">
           <a
@@ -222,9 +223,11 @@ export function ProdigePlayerPage() {
             value={
               player.banned
                 ? dict.prodige.banned
-                : player.rank != null
-                  ? String(player.rank)
-                  : "—"
+                : player.withdrew
+                  ? dict.prodige.withdrew
+                  : player.rank != null
+                    ? String(player.rank)
+                    : "—"
             }
           />
           <Stat label={copy.points} value={formatPoints(player.points)} />

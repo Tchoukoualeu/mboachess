@@ -21,6 +21,7 @@ export type ProdigeArenaCardLeader = ProdigeArenaLeader & {
 export type ProdigeLeagueData = {
   winners: ProdigeArenaCardWinner[]
   leaders: ProdigeArenaCardLeader[]
+  withdrew: ProdigeArenaCardLeader[]
   banned: ProdigeArenaCardLeader[]
 }
 
@@ -97,6 +98,7 @@ export const loadProdigeLeague = createServerFn({ method: "GET" }).handler(
     const avatars = await avatarMap([
       ...digest.winners.map((winner) => winner.username),
       ...digest.leaders.map((leader) => leader.username),
+      ...digest.withdrew.map((player) => player.username),
       ...digest.banned.map((player) => player.username),
     ])
     const winners = digest.winners.map((winner) => ({
@@ -108,8 +110,9 @@ export const loadProdigeLeague = createServerFn({ method: "GET" }).handler(
       avatarUrl: avatars.get(leader.username.toLowerCase()) ?? null,
     })
     const leaders = digest.leaders.map(withAvatar)
+    const withdrew = digest.withdrew.map(withAvatar)
     const banned = digest.banned.map(withAvatar)
-    return { winners, leaders, banned }
+    return { winners, leaders, withdrew, banned }
   },
 )
 
