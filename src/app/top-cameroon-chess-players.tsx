@@ -42,7 +42,11 @@ export function TopPlayersPage() {
         </p>
       </header>
 
-      <CameroonTopPlayersList blitz={data.blitz} rapid={data.rapid} />
+      <CameroonTopPlayersList
+        chesscom={data.chesscom}
+        lichess={data.lichess}
+        fide={data.fide}
+      />
     </PageShell>
   )
 }

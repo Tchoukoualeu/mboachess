@@ -70,7 +70,7 @@ export const fr = {
       },
       top: {
         label: "Top 100",
-        blurb: "Meilleurs blitz et rapides camerounais sur Chess.com",
+        blurb: "Classements camerounais sur Chess.com, Lichess et FIDE",
       },
       tournaments: {
         label: "Tournois",
@@ -431,7 +431,7 @@ export const fr = {
   chessCameroon: {
     metaTitle: "Chess Cameroon | clubs, événements et joueurs",
     metaDescription:
-      "Chess Cameroon : un point d'entrée simple pour les échecs au Cameroun — clubs, tournois, communautés et suivi des joueurs sur Chess.com.",
+      "Chess Cameroon : un point d'entrée simple pour les échecs au Cameroun — clubs, tournois, communautés et classements sur Chess.com, Lichess et FIDE.",
     title: "Chess Cameroon",
     lede: "Un guide court pour qui cherche « chess cameroon » : où jouer, comment suivre les joueurs en ligne, et par où commencer.",
     lookup: "Recherche de joueurs Chess.com",
@@ -444,7 +444,7 @@ export const fr = {
     browseClubs: "Voir les clubs →",
     followTitle: "Suivre les joueurs en ligne",
     followBody:
-      "Une grande partie des recherches « chess cameroon » concerne les joueurs et leurs classements. Parcourez le top 100 camerounais en blitz et en rapide, ou cherchez un pseudo sur la page d'accueil.",
+      "Une grande partie des recherches « chess cameroon » concerne les joueurs et leurs classements. Parcourez les joueurs camerounais sur Chess.com, Lichess et la liste FIDE, ou cherchez un pseudo sur la page d'accueil.",
     followSubmit:
       "Vous constituez une liste de joueurs camerounais ? Envoyez des pseudos pour qu'ils apparaissent dans le tableau.",
     topLink: "Top 100 →",
@@ -463,20 +463,29 @@ export const fr = {
     creators: "créateurs de contenu",
   },
   topPlayers: {
-    metaTitle:
-      "Top 100 des joueurs camerounais sur Chess.com | Blitz et rapide",
+    metaTitle: "Meilleurs joueurs camerounais | Chess.com, Lichess et FIDE",
     metaDescription:
-      "Les 100 joueurs camerounais les mieux classés sur Chess.com, en blitz et en rapide. Parcourez le classement.",
+      "Classements des joueurs camerounais sur Chess.com et Lichess, et liste FIDE officielle de la fédération CMR.",
     title: "Meilleurs joueurs camerounais",
-    lede: "Les 100 meilleurs joueurs camerounais sur Chess.com, en blitz et en rapide. Changez de liste et chargez la suite du classement.",
+    lede: "Les meilleurs joueurs camerounais sur Chess.com, Lichess et la liste FIDE. Changez de plateforme et de cadence, puis chargez la suite du classement.",
+    sources: "Plateforme",
+    chesscom: "Chess.com",
+    lichess: "Lichess",
+    fide: "FIDE",
+    noteChesscom: "Classement camerounais en direct sur Chess.com.",
+    noteLichess:
+      "Joueurs ayant indiqué le Cameroun sur Lichess, classés depuis les équipes et clubs camerounais publics. Au moins 5 parties.",
+    noteFide: "Classement FIDE officiel de la fédération CMR{month}.",
     tablist: "Type de classement",
-    bestBlitz: "Meilleur blitz",
-    bestRapid: "Meilleur rapide",
+    standard: "Standard",
     cameroon: "Cameroun",
     record: "{wins}V / {losses}D / {draws}N",
+    game: "{count} partie",
     games: "{count} parties",
-    empty:
-      "Le classement Chess.com par pays n'a pas pu être chargé. Réessayez dans un instant.",
+    worldRank: "Rang mondial {rank}",
+    ratingChange: "{change} depuis la liste précédente",
+    born: "Naissance {year}",
+    empty: "Ce classement n'a pas pu être chargé. Réessayez dans un instant.",
     showing: "{visible} affichés sur {total}",
     rating: "Classement {mode}",
     loadMore: "Voir plus ({count})",
