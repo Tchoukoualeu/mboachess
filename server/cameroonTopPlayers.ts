@@ -3,37 +3,28 @@ import {
   getCameroonTopPlayers,
   type CameroonTopPlayersData,
 } from "@/lib/cameroonTopPlayers"
-import { getFideCameroonTopPlayers, type FideTopPlayersData } from "@/lib/fideTopPlayers"
-import {
-  getLichessCameroonTopPlayers,
-  type LichessTopPlayersData,
-} from "@/lib/lichessTopPlayers"
+import { getFideCameroonTopPlayers } from "@/lib/fideTopPlayers"
+import { getLichessCameroonTopPlayers } from "@/lib/lichessTopPlayers"
 
 function emptyChesscom(): CameroonTopPlayersData {
   return { blitz: [], rapid: [], fetchedAt: new Date().toISOString() }
 }
 
-function emptyLichess(): LichessTopPlayersData {
-  return { blitz: [], rapid: [], fetchedAt: new Date().toISOString() }
-}
-
-function emptyFide(): FideTopPlayersData {
-  return {
-    standard: [],
-    rapid: [],
-    blitz: [],
-    date: null,
-    fetchedAt: new Date().toISOString(),
-  }
-}
-
 export const loadCameroonTopPlayers = createServerFn({ method: "GET" }).handler(
   async () => {
-    const [chesscom, lichess, fide] = await Promise.all([
-      getCameroonTopPlayers().catch(() => emptyChesscom()),
-      getLichessCameroonTopPlayers().catch(() => emptyLichess()),
-      getFideCameroonTopPlayers().catch(() => emptyFide()),
-    ])
-    return { chesscom, lichess, fide }
+    // Warm the slower lists without holding up the first paint.
+    void getLichessCameroonTopPlayers().catch(() => {})
+    void getFideCameroonTopPlayers().catch(() => {})
+    return {
+      chesscom: await getCameroonTopPlayers().catch(() => emptyChesscom()),
+    }
   },
+)
+
+export const loadLichessCameroonTopPlayers = createServerFn({ method: "GET" }).handler(
+  () => getLichessCameroonTopPlayers(),
+)
+
+export const loadFideCameroonTopPlayers = createServerFn({ method: "GET" }).handler(
+  () => getFideCameroonTopPlayers(),
 )
