@@ -72,7 +72,7 @@ export const en = {
       },
       top: {
         label: "Top 100",
-        blurb: "Best Cameroon blitz and rapid on Chess.com",
+        blurb: "Cameroon rankings on Chess.com, Lichess, and FIDE",
       },
       tournaments: {
         label: "Tournaments",
@@ -429,7 +429,7 @@ export const en = {
   chessCameroon: {
     metaTitle: "Chess Cameroon | clubs, events, and players",
     metaDescription:
-      "Chess Cameroon: a simple hub for chess in Cameroon — clubs, tournaments, communities, and ways to follow Cameroonian players on Chess.com.",
+      "Chess Cameroon: a simple hub for chess in Cameroon — clubs, tournaments, communities, and rankings on Chess.com, Lichess, and FIDE.",
     title: "Chess Cameroon",
     lede: "A lightweight hub for people searching “chess cameroon”—where to play, how to follow players online, and how to get started.",
     lookup: "Chess.com player lookup",
@@ -442,7 +442,7 @@ export const en = {
     browseClubs: "Browse chess clubs →",
     followTitle: "Follow players online",
     followBody:
-      "Much of “chess cameroon” interest is about discovering players and tracking ratings. Browse the top 100 Cameroon Chess.com players by blitz and rapid, or look up any username on the homepage.",
+      "Much of “chess cameroon” interest is about discovering players and tracking ratings. Browse Cameroon players on Chess.com, Lichess, and the FIDE list, or look up a Chess.com username on the homepage.",
     followSubmit:
       "Building a list of Cameroonian players? Submit usernames so they show up in the table.",
     topLink: "Top 100 players →",
@@ -460,19 +460,29 @@ export const en = {
     creators: "content creators",
   },
   topPlayers: {
-    metaTitle: "Top 100 Cameroon Chess.com Players | Blitz & Rapid",
+    metaTitle: "Top Cameroon Players | Chess.com, Lichess & FIDE",
     metaDescription:
-      "See the 100 highest-rated Cameroonian Chess.com players in live blitz and rapid. Browse the leaderboard with load more.",
+      "Cameroon chess rankings on Chess.com and Lichess, plus the official FIDE list for federation CMR. Browse blitz, rapid, and standard.",
     title: "Top Cameroon players",
-    lede: "The 100 best Cameroon Chess.com players by live blitz and rapid rating. Switch between lists and use load more to browse the full ranking.",
+    lede: "Cameroon’s leading players on Chess.com, Lichess, and the FIDE rating list. Switch platform and time control, then load more of the ranking.",
+    sources: "Platform",
+    chesscom: "Chess.com",
+    lichess: "Lichess",
+    fide: "FIDE",
+    noteChesscom: "Live Cameroon leaderboard on Chess.com.",
+    noteLichess:
+      "Players who set Cameroon on Lichess, ranked from public Cameroon teams and clubs. At least 5 games.",
+    noteFide: "Official FIDE ratings for federation CMR{month}.",
     tablist: "Rating type",
-    bestBlitz: "Best blitz",
-    bestRapid: "Best rapid",
+    standard: "Standard",
     cameroon: "Cameroon",
     record: "{wins}W / {losses}L / {draws}D",
+    game: "{count} game",
     games: "{count} games",
-    empty:
-      "Could not load the Chess.com country leaderboard right now. Try again shortly.",
+    worldRank: "World rank {rank}",
+    ratingChange: "{change} since the previous list",
+    born: "Born {year}",
+    empty: "Could not load this leaderboard right now. Try again shortly.",
     showing: "Showing {visible} of {total}",
     rating: "{mode} rating",
     loadMore: "Load more ({count})",
