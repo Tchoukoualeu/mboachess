@@ -26,6 +26,12 @@ type Row = {
 
 type Props = {
   chesscom: { blitz: CameroonTopPlayer[]; rapid: CameroonTopPlayer[] }
+  fide: FideTopPlayersData | null
+  lichess: LichessTopPlayersData | null
+  source: SourceId
+  mode: ModeId
+  onSource: (source: SourceId) => void
+  onMode: (mode: ModeId) => void
 }
 
 type LoadStatus = "loading" | "ready" | "error"
@@ -113,42 +119,58 @@ function PlayerRow({ row }: { row: Row }) {
   )
 }
 
-export function CameroonTopPlayersList({ chesscom }: Props) {
+export function CameroonTopPlayersList({
+  chesscom,
+  fide: initialFide,
+  lichess: initialLichess,
+  source,
+  mode,
+  onSource,
+  onMode,
+}: Props) {
   const copy = useDictionary().topPlayers
   const common = useDictionary().common
   const locale = useLocale()
-  const [source, setSource] = useState<SourceId>("chesscom")
-  const [mode, setMode] = useState<ModeId>("blitz")
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
-  const [lichess, setLichess] = useState<LichessTopPlayersData | null>(null)
-  const [fide, setFide] = useState<FideTopPlayersData | null>(null)
-  const [lichessStatus, setLichessStatus] = useState<LoadStatus>("loading")
-  const [fideStatus, setFideStatus] = useState<LoadStatus>("loading")
+  const [lichess, setLichess] = useState<LichessTopPlayersData | null>(initialLichess)
+  const [fide, setFide] = useState<FideTopPlayersData | null>(initialFide)
+  const [lichessStatus, setLichessStatus] = useState<LoadStatus>(
+    initialLichess ? "ready" : "loading",
+  )
+  const [fideStatus, setFideStatus] = useState<LoadStatus>(initialFide ? "ready" : "loading")
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE)
+  }, [source, mode])
 
   useEffect(() => {
     let cancelled = false
-    loadLichessCameroonTopPlayers()
-      .then((data) => {
-        if (cancelled) return
-        setLichess(data)
-        setLichessStatus("ready")
-      })
-      .catch(() => {
-        if (!cancelled) setLichessStatus("error")
-      })
-    loadFideCameroonTopPlayers()
-      .then((data) => {
-        if (cancelled) return
-        setFide(data)
-        setFideStatus("ready")
-      })
-      .catch(() => {
-        if (!cancelled) setFideStatus("error")
-      })
+    if (!initialLichess) {
+      loadLichessCameroonTopPlayers()
+        .then((data) => {
+          if (cancelled) return
+          setLichess(data)
+          setLichessStatus("ready")
+        })
+        .catch(() => {
+          if (!cancelled) setLichessStatus("error")
+        })
+    }
+    if (!initialFide) {
+      loadFideCameroonTopPlayers()
+        .then((data) => {
+          if (cancelled) return
+          setFide(data)
+          setFideStatus("ready")
+        })
+        .catch(() => {
+          if (!cancelled) setFideStatus("error")
+        })
+    }
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [initialFide, initialLichess])
 
   const modeLabels: Record<ModeId, string> = {
     blitz: common.blitz,
@@ -238,14 +260,11 @@ export function CameroonTopPlayersList({ chesscom }: Props) {
         : copy.noteChesscom
 
   function selectSource(next: SourceId) {
-    setSource(next)
-    setMode(SOURCE_MODES[next][0])
-    setVisibleCount(PAGE_SIZE)
+    onSource(next)
   }
 
   function selectMode(next: ModeId) {
-    setMode(next)
-    setVisibleCount(PAGE_SIZE)
+    onMode(next)
   }
 
   return (
