@@ -535,7 +535,7 @@ const GENERAL_TOP = 16
 const BANNED_USERNAMES = new Set(["m_sergeaubry"])
 
 /** Left the competition. Out of the qualified top 16 only. */
-const WITHDREW_USERNAMES = new Set(["lapirodedoul"])
+const WITHDREW_USERNAMES = new Set(["lapirodedoul", "flash_237"])
 
 export function isProdigeLeagueBanned(username: string): boolean {
   return BANNED_USERNAMES.has(username.toLowerCase())
