@@ -18,12 +18,18 @@ const LICHESS_USER_AGENT = "mboachess/1.0 (https://mboachess.com)"
 const TOP_N = 100
 const MIN_GAMES = 5
 const CACHE_TTL_MS = 30 * 60 * 1000
-type TeamHit = { id?: string; name?: string }
-
-type TeamSearch = {
-  nbPages?: number
-  currentPageResults?: TeamHit[]
-}
+/** Public Cameroon teams and clubs. Listed largest first so a rate limit still keeps the top. */
+const TEAM_IDS = [
+  "cameroon",
+  "team-cameroon",
+  "cameroon-chess-team",
+  "the-biyem-assi-chess-club",
+  "team-cameroun-2024",
+  "enspy-chess-club",
+  "cameroon-online-chess-club",
+  "biyem-assi-chess-club",
+  "cameroun",
+]
 
 type LichessPerf = { games?: number; rating?: number }
 
@@ -45,12 +51,6 @@ type CacheEntry = {
 let cache: CacheEntry | null = null
 let inflight: Promise<LichessTopPlayersData> | null = null
 
-function isCameroonTeam(id: string, name: string): boolean {
-  const blob = `${id} ${name}`.toLowerCase()
-  if (/(africhess|georgia|spider|ghost)/.test(blob)) return false
-  return /(cameroon|cameroun|biyem|enspy)/.test(blob)
-}
-
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
@@ -71,35 +71,29 @@ async function lichessFetch(
       cache: "no-store",
     })
 
-  let delay = 1000
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const response = await run()
-    if (response.status !== 429) return response
-    await sleep(delay)
-    delay *= 2
-  }
+  const response = await run()
+  if (response.status !== 429) return response
+  await sleep(400)
   return run()
 }
 
-async function discoverTeamIds(): Promise<string[]> {
-  const ids = new Set<string>()
-  for (const query of ["cameroon", "cameroun"]) {
-    for (let page = 1; page <= 3; page += 1) {
-      const url = `https://lichess.org/api/team/search?text=${encodeURIComponent(query)}&page=${page}`
-      const response = await lichessFetch(url)
-      if (!response.ok) {
-        throw new Error(`Lichess team search failed (${response.status}).`)
-      }
-      const payload = (await response.json()) as TeamSearch
-      for (const team of payload.currentPageResults ?? []) {
-        if (!team.id || !team.name) continue
-        if (!isCameroonTeam(team.id, team.name)) continue
-        ids.add(team.id)
-      }
-      if (page >= (payload.nbPages ?? 1)) break
+async function mapPool<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length)
+  let next = 0
+  async function worker() {
+    while (next < items.length) {
+      const index = next
+      next += 1
+      results[index] = await fn(items[index] as T)
     }
   }
-  return [...ids]
+  const workers = Math.min(limit, items.length)
+  await Promise.all(Array.from({ length: workers }, () => worker()))
+  return results
 }
 
 async function teamMemberIds(teamId: string): Promise<string[]> {
@@ -172,16 +166,14 @@ function rankMode(users: LichessUser[], mode: LichessTopMode): LichessTopPlayer[
 }
 
 async function fetchLichessTopPlayersUncached(): Promise<LichessTopPlayersData> {
-  const teamIds = await discoverTeamIds()
-  const ids = new Set<string>()
-  for (const teamId of teamIds) {
+  const memberLists = await mapPool(TEAM_IDS, 3, async (teamId) => {
     try {
-      for (const id of await teamMemberIds(teamId)) ids.add(id)
+      return await teamMemberIds(teamId)
     } catch {
-      // A team that stays rate-limited is skipped. The big clubs still rank.
+      return [] as string[]
     }
-    await sleep(250)
-  }
+  })
+  const ids = new Set(memberLists.flat())
   if (ids.size === 0) {
     throw new Error("No public Lichess Cameroon team members.")
   }

@@ -1,8 +1,12 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { CameroonTopPlayer } from "@/lib/cameroonTopPlayers"
 import type { FidePlayer, FideTopPlayersData } from "@/lib/fideTopPlayers"
 import { fill, intlLocale, useDictionary, useLocale } from "@/lib/i18n"
 import type { LichessTopPlayer, LichessTopPlayersData } from "@/lib/lichessTopPlayers"
+import {
+  loadFideCameroonTopPlayers,
+  loadLichessCameroonTopPlayers,
+} from "@/server/cameroonTopPlayers"
 
 const PAGE_SIZE = 20
 
@@ -22,9 +26,9 @@ type Row = {
 
 type Props = {
   chesscom: { blitz: CameroonTopPlayer[]; rapid: CameroonTopPlayer[] }
-  lichess: LichessTopPlayersData
-  fide: FideTopPlayersData
 }
+
+type LoadStatus = "loading" | "ready" | "error"
 
 const SOURCE_MODES: Record<SourceId, readonly ModeId[]> = {
   chesscom: ["blitz", "rapid"],
@@ -109,13 +113,42 @@ function PlayerRow({ row }: { row: Row }) {
   )
 }
 
-export function CameroonTopPlayersList({ chesscom, lichess, fide }: Props) {
+export function CameroonTopPlayersList({ chesscom }: Props) {
   const copy = useDictionary().topPlayers
   const common = useDictionary().common
   const locale = useLocale()
   const [source, setSource] = useState<SourceId>("chesscom")
   const [mode, setMode] = useState<ModeId>("blitz")
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const [lichess, setLichess] = useState<LichessTopPlayersData | null>(null)
+  const [fide, setFide] = useState<FideTopPlayersData | null>(null)
+  const [lichessStatus, setLichessStatus] = useState<LoadStatus>("loading")
+  const [fideStatus, setFideStatus] = useState<LoadStatus>("loading")
+
+  useEffect(() => {
+    let cancelled = false
+    loadLichessCameroonTopPlayers()
+      .then((data) => {
+        if (cancelled) return
+        setLichess(data)
+        setLichessStatus("ready")
+      })
+      .catch(() => {
+        if (!cancelled) setLichessStatus("error")
+      })
+    loadFideCameroonTopPlayers()
+      .then((data) => {
+        if (cancelled) return
+        setFide(data)
+        setFideStatus("ready")
+      })
+      .catch(() => {
+        if (!cancelled) setFideStatus("error")
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const modeLabels: Record<ModeId, string> = {
     blitz: common.blitz,
@@ -185,9 +218,13 @@ export function CameroonTopPlayersList({ chesscom, lichess, fide }: Props) {
     source === "chesscom"
       ? chessRows(mode === "rapid" ? chesscom.rapid : chesscom.blitz)
       : source === "lichess"
-        ? lichessRows(mode === "rapid" ? lichess.rapid : lichess.blitz)
+        ? lichessRows(mode === "rapid" ? (lichess?.rapid ?? []) : (lichess?.blitz ?? []))
         : fideRows(
-            mode === "rapid" ? fide.rapid : mode === "blitz" ? fide.blitz : fide.standard,
+            mode === "rapid"
+              ? (fide?.rapid ?? [])
+              : mode === "blitz"
+                ? (fide?.blitz ?? [])
+                : (fide?.standard ?? []),
           )
 
   const visible = players.slice(0, visibleCount)
@@ -197,7 +234,7 @@ export function CameroonTopPlayersList({ chesscom, lichess, fide }: Props) {
     source === "lichess"
       ? copy.noteLichess
       : source === "fide"
-        ? fill(copy.noteFide, { month: fideMonthSuffix(fide.date, locale) })
+        ? fill(copy.noteFide, { month: fideMonthSuffix(fide?.date ?? null, locale) })
         : copy.noteChesscom
 
   function selectSource(next: SourceId) {
@@ -273,7 +310,12 @@ export function CameroonTopPlayersList({ chesscom, lichess, fide }: Props) {
 
       <p className="mb-4 text-sm leading-6 text-ink-muted">{note}</p>
 
-      {players.length === 0 ? (
+      {(source === "lichess" && lichessStatus === "loading") ||
+      (source === "fide" && fideStatus === "loading") ? (
+        <p className="rounded-xl border border-dashed border-border bg-surface px-4 py-10 text-center text-sm text-ink-muted">
+          {common.loading}
+        </p>
+      ) : players.length === 0 ? (
         <p className="rounded-xl border border-dashed border-border bg-surface px-4 py-10 text-center text-sm text-ink-muted">
           {copy.empty}
         </p>
