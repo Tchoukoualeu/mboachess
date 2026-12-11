@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { analyticsEvent, track } from "@/lib/analytics"
 import type { CameroonTopPlayer } from "@/lib/cameroonTopPlayers"
 import type { FidePlayer, FideTopPlayersData } from "@/lib/fideTopPlayers"
 import { fill, intlLocale, useDictionary, useLocale } from "@/lib/i18n"
@@ -260,10 +261,16 @@ export function CameroonTopPlayersList({
         : copy.noteChesscom
 
   function selectSource(next: SourceId) {
+    if (next !== source) {
+      track(analyticsEvent.topPlayersFiltered, { source: next, mode })
+    }
     onSource(next)
   }
 
   function selectMode(next: ModeId) {
+    if (next !== mode) {
+      track(analyticsEvent.topPlayersFiltered, { source, mode: next })
+    }
     onMode(next)
   }
 

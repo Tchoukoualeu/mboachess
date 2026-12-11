@@ -2,6 +2,7 @@ import { useRouter } from "@tanstack/react-router"
 import { useMemo, useState, type FormEvent } from "react"
 import { CrownIcon } from "@/components/CrownIcon"
 import { LocaleLink } from "@/components/LocaleLink"
+import { analyticsEvent, track } from "@/lib/analytics"
 import { fill, intlLocale, translateApiError, useDictionary, useLocale, type Dictionary } from "@/lib/i18n"
 import {
   getCompetitionStatus,
@@ -185,6 +186,7 @@ function JoinCompetitionForm({ competitionId }: { competitionId: string }) {
         { ok: true; already: boolean } | { error?: string }
 
       if (!response.ok) {
+        track(analyticsEvent.speedRunJoined, { result: "error" })
         setError(
           translateApiError(
             "error" in data ? data.error : undefined,
@@ -195,10 +197,14 @@ function JoinCompetitionForm({ competitionId }: { competitionId: string }) {
         return
       }
 
+      track(analyticsEvent.speedRunJoined, {
+        result: "already" in data && data.already ? "already" : "joined",
+      })
       setMessage("already" in data && data.already ? copy.already : copy.joined)
       setUsername("")
       await router.invalidate()
     } catch {
+      track(analyticsEvent.speedRunJoined, { result: "error" })
       setError(copy.joinFailed)
     } finally {
       setSubmitting(false)

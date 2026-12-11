@@ -1,4 +1,5 @@
-import { useId, useMemo, useState } from "react"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
+import { analyticsEvent, track } from "@/lib/analytics"
 import {
   isClosedChesscomAccount,
   type PlayerLookupResult,
@@ -291,6 +292,7 @@ export function RatingsTable({ rows }: Props) {
   const [sortDir, setSortDir] = useState<SortDir>("desc")
   const [query, setQuery] = useState("")
   const [showAll, setShowAll] = useState(false)
+  const lastSearch = useRef("")
 
   const ranked = useMemo(
     () =>
@@ -304,6 +306,20 @@ export function RatingsTable({ rows }: Props) {
   const matches = needle
     ? ranked.filter(({ row }) => row.username.toLowerCase().includes(needle))
     : ranked
+
+  useEffect(() => {
+    const term = query.trim()
+    if (term.length < 2) return
+    const timer = window.setTimeout(() => {
+      if (lastSearch.current === term) return
+      lastSearch.current = term
+      track(analyticsEvent.playerSearched, {
+        query: term.slice(0, 40),
+        match_count: matches.length,
+      })
+    }, 800)
+    return () => window.clearTimeout(timer)
+  }, [query, matches.length])
   const truncated = !needle && !showAll && matches.length > INITIAL_VISIBLE
   const visible = truncated ? matches.slice(0, INITIAL_VISIBLE) : matches
 

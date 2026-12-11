@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router"
 import { useState } from "react"
+import { analyticsEvent, track } from "@/lib/analytics"
 import { translateApiError, useDictionary } from "@/lib/i18n"
 
 export function AddContentCreatorForm() {
@@ -47,12 +48,14 @@ export function AddContentCreatorForm() {
         ok?: boolean
       }
       if (!res.ok) {
+        track(analyticsEvent.creatorSubmitted, { result: "error" })
         setMessage({
           type: "err",
           text: translateApiError(data.error, dict, dict.common.requestFailed),
         })
         return
       }
+      track(analyticsEvent.creatorSubmitted, { result: "added" })
       setMessage({
         type: "ok",
         text: copy.added,
@@ -72,6 +75,7 @@ export function AddContentCreatorForm() {
       })
       await router.invalidate()
     } catch {
+      track(analyticsEvent.creatorSubmitted, { result: "error" })
       setMessage({ type: "err", text: dict.common.networkError })
     } finally {
       setLoading(false)

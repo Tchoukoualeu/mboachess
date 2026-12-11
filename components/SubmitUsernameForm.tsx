@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState } from "react";
+import { analyticsEvent, track } from "@/lib/analytics";
 import { translateApiError, useDictionary } from "@/lib/i18n";
 
 export function SubmitUsernameForm() {
@@ -33,6 +34,7 @@ export function SubmitUsernameForm() {
         already?: boolean;
       };
       if (!res.ok) {
+        track(analyticsEvent.playerSubmitted, { result: "error" });
         setMessage({
           type: "err",
           text: translateApiError(data.error, dict, dict.common.requestFailed),
@@ -40,6 +42,7 @@ export function SubmitUsernameForm() {
         return;
       }
       if (data.already) {
+        track(analyticsEvent.playerSubmitted, { result: "already" });
         setMessage({
           type: "ok",
           text: dict.usernameForm.already,
@@ -48,6 +51,7 @@ export function SubmitUsernameForm() {
         await router.invalidate();
         return;
       }
+      track(analyticsEvent.playerSubmitted, { result: "added" });
       setMessage({
         type: "ok",
         text: dict.usernameForm.added,
@@ -55,6 +59,7 @@ export function SubmitUsernameForm() {
       setValue("");
       await router.invalidate();
     } catch {
+      track(analyticsEvent.playerSubmitted, { result: "error" });
       setMessage({ type: "err", text: dict.common.networkError });
     } finally {
       setLoading(false);
