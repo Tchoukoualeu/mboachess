@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import {
   Outlet,
   createRootRoute,
@@ -5,10 +6,12 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router"
+import { PostHogProvider } from "posthog-js/react"
 import appCss from "./globals.css?url"
 import { SiteFooter } from "@/components/SiteFooter"
 import { SiteHeader } from "@/components/SiteHeader"
-import { localeFromPath } from "@/lib/i18n"
+import { registerAnalyticsContext } from "@/lib/analytics"
+import { localeFromPath, type Locale } from "@/lib/i18n"
 import { websiteJsonLd } from "@/lib/seo"
 
 const FONT_HREF =
@@ -48,6 +51,14 @@ export const Route = createRootRoute({
   component: RootLayout,
 })
 
+function AnalyticsContext({ locale }: { locale: Locale }) {
+  useEffect(() => {
+    registerAnalyticsContext({ locale })
+  }, [locale])
+
+  return null
+}
+
 function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const locale = localeFromPath(pathname)
@@ -58,9 +69,18 @@ function RootLayout() {
         <HeadContent />
       </head>
       <body className="flex min-h-full flex-col font-sans text-foreground">
-        <SiteHeader />
-        <Outlet />
-        <SiteFooter />
+        <PostHogProvider
+          apiKey="phc_pyKPtRCqGSX2Qw9Qj0gTzMCxTHtsPvxPERP4Ehotqw0"
+          options={{
+            api_host: "https://us.i.posthog.com",
+            defaults: "2026-08-30",
+          }}
+        >
+          <AnalyticsContext locale={locale} />
+          <SiteHeader />
+          <Outlet />
+          <SiteFooter />
+        </PostHogProvider>
         <Scripts />
       </body>
     </html>

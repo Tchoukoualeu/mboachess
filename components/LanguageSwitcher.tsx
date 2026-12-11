@@ -1,4 +1,5 @@
 import { useRouter, useRouterState } from "@tanstack/react-router"
+import { analyticsEvent, track } from "@/lib/analytics"
 import { localeFromPath, localizePath, stripLocale, useDictionary } from "@/lib/i18n"
 
 export function LanguageSwitcher() {
@@ -24,6 +25,9 @@ export function LanguageSwitcher() {
       return
     }
     event.preventDefault()
+    if (next !== locale) {
+      track(analyticsEvent.languageChanged, { from: locale, to: next })
+    }
     void router.navigate({ href: href(next) })
   }
 

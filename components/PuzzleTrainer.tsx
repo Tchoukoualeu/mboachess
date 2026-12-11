@@ -1,6 +1,7 @@
 import { Chess, type PieceSymbol, type Square } from "chess.js"
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { ChessBoard } from "@/components/ChessBoard"
+import { analyticsEvent, track } from "@/lib/analytics"
 import {
   fill,
   intlLocale,
@@ -141,6 +142,7 @@ export function PuzzleTrainer() {
   const abortRef = useRef<AbortController | null>(null)
   const filtersRef = useRef({ theme, difficulty })
   filtersRef.current = { theme, difficulty }
+  const dailyRef = useRef(false)
 
   useEffect(() => {
     setStats(readStats())
@@ -232,6 +234,16 @@ export function PuzzleTrainer() {
     if (!countedRef.current) {
       countedRef.current = true
       record("solved", clean)
+      const session = sessionRef.current
+      track(analyticsEvent.puzzleSolved, {
+        puzzle_id: session?.id ?? null,
+        rating: session?.rating ?? null,
+        theme: filtersRef.current.theme,
+        difficulty: filtersRef.current.difficulty,
+        daily: dailyRef.current,
+        clean,
+        mate,
+      })
     }
     setCelebration({ clean, mate })
     setStatus("solved")
@@ -247,6 +259,7 @@ export function PuzzleTrainer() {
     const controller = new AbortController()
     abortRef.current = controller
     clearTimer()
+    dailyRef.current = kind === "daily"
     setDaily(kind === "daily")
     setStatus("loading")
     setCelebration(null)
@@ -278,11 +291,16 @@ export function PuzzleTrainer() {
       const session = preparePuzzle(data)
       if (token !== tokenRef.current) return
       rememberSeen(filtersRef.current, data.id, kind)
-      beginSession(session, token)
+      beginSession(session, token, kind)
     } catch (error) {
       if (token !== tokenRef.current) return
       if (error instanceof DOMException && error.name === "AbortError") return
       setStatus("error")
+      track(analyticsEvent.puzzleLoadFailed, {
+        source: kind,
+        theme: filtersRef.current.theme,
+        difficulty: filtersRef.current.difficulty,
+      })
       setNotice({
         kind: "error",
         text: translateApiError(
@@ -294,7 +312,19 @@ export function PuzzleTrainer() {
     }
   }
 
-  function beginSession(session: PreparedPuzzle, token: number) {
+  function beginSession(
+    session: PreparedPuzzle,
+    token: number,
+    source: "next" | "daily" | "retry",
+  ) {
+    track(analyticsEvent.puzzleStarted, {
+      source,
+      puzzle_id: session.id,
+      rating: session.rating,
+      theme: filtersRef.current.theme,
+      difficulty: filtersRef.current.difficulty,
+      daily: source === "daily" || (source === "retry" && dailyRef.current),
+    })
     sessionRef.current = session
     setPuzzle(session)
     setOrientation(session.orientation)
@@ -340,7 +370,7 @@ export function PuzzleTrainer() {
     setLastMove(null)
     mistakesRef.current = 0
     moveCursor(0)
-    beginSession(session, token)
+    beginSession(session, token, "retry")
   }
 
   function onSquare(square: Square) {
@@ -491,6 +521,14 @@ export function PuzzleTrainer() {
     if (!countedRef.current) {
       countedRef.current = true
       record("missed", false)
+      track(analyticsEvent.puzzleSolutionViewed, {
+        puzzle_id: session.id,
+        rating: session.rating,
+        theme: filtersRef.current.theme,
+        difficulty: filtersRef.current.difficulty,
+        daily: dailyRef.current,
+        hints_used: hint,
+      })
     }
     if (chessRef.current.fen() !== committedFenRef.current) {
       chessRef.current.undo()
@@ -520,8 +558,16 @@ export function PuzzleTrainer() {
   }
 
   function showHint() {
-    if (status !== "playing") return
-    setHint((current) => Math.min(2, current + 1) as 0 | 1 | 2)
+    if (status !== "playing" || hint >= 2) return
+    const next = (hint + 1) as 1 | 2
+    setHint(next)
+    const session = sessionRef.current
+    track(analyticsEvent.puzzleHintUsed, {
+      hint_level: next,
+      puzzle_id: session?.id ?? null,
+      theme: filtersRef.current.theme,
+      difficulty: filtersRef.current.difficulty,
+    })
   }
 
   const hintSquares = currentHintSquares(puzzle, hint, status, solutionIndex)

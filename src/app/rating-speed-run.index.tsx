@@ -2,6 +2,7 @@ import { createFileRoute, useRouter, useRouterState } from "@tanstack/react-rout
 import { useState, type FormEvent } from "react"
 import { CrownIcon } from "@/components/CrownIcon"
 import { LocaleLink } from "@/components/LocaleLink"
+import { analyticsEvent, track } from "@/lib/analytics"
 import { PageShell } from "@/components/PageShell"
 import { fill, getDictionary, intlLocale, translateApiError, useDictionary, useLocale, useRouteLoaderData, type Dictionary, type Locale } from "@/lib/i18n"
 import { pageHead, webPageJsonLd } from "@/lib/seo"
@@ -73,6 +74,10 @@ function CreateCompetitionForm() {
       const data = (await response.json()) as { ok: true } | { error?: string }
 
       if (!response.ok) {
+        track(analyticsEvent.speedRunCreated, {
+          result: "error",
+          rating_type: ratingType,
+        })
         setError(
           translateApiError(
             "error" in data ? data.error : undefined,
@@ -83,11 +88,20 @@ function CreateCompetitionForm() {
         return
       }
 
+      track(analyticsEvent.speedRunCreated, {
+        result: "created",
+        rating_type: ratingType,
+        has_prize: prize.trim().length > 0,
+      })
       setMessage(copy.created)
       setDescription("")
       setPrize("")
       await router.invalidate()
     } catch {
+      track(analyticsEvent.speedRunCreated, {
+        result: "error",
+        rating_type: ratingType,
+      })
       setError(copy.createFailed)
     } finally {
       setSubmitting(false)

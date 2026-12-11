@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router"
 import { useState, useEffect, useMemo } from "react"
+import { analyticsEvent, track } from "@/lib/analytics"
 import { fill, translateApiError, useDictionary, useLocale } from "@/lib/i18n"
 import {
   getUserTimezone,
@@ -75,12 +76,20 @@ export function AddTournamentForm() {
         ok?: boolean
       }
       if (!res.ok) {
+        track(analyticsEvent.tournamentSubmitted, {
+          result: "error",
+          online: formData.isOnline,
+        })
         setMessage({
           type: "err",
           text: translateApiError(data.error, dict, dict.common.requestFailed),
         })
         return
       }
+      track(analyticsEvent.tournamentSubmitted, {
+        result: "added",
+        online: formData.isOnline,
+      })
       setMessage({
         type: "ok",
         text: copy.added,
@@ -97,6 +106,10 @@ export function AddTournamentForm() {
       })
       await router.invalidate()
     } catch {
+      track(analyticsEvent.tournamentSubmitted, {
+        result: "error",
+        online: formData.isOnline,
+      })
       setMessage({ type: "err", text: dict.common.networkError })
     } finally {
       setLoading(false)

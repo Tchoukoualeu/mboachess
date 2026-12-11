@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router"
 import { useState } from "react"
+import { analyticsEvent, track } from "@/lib/analytics"
 import { translateApiError, useDictionary } from "@/lib/i18n"
 
 export function AddClubForm() {
@@ -44,12 +45,14 @@ export function AddClubForm() {
         ok?: boolean
       }
       if (!res.ok) {
+        track(analyticsEvent.clubSubmitted, { result: "error" })
         setMessage({
           type: "err",
           text: translateApiError(data.error, dict, dict.common.requestFailed),
         })
         return
       }
+      track(analyticsEvent.clubSubmitted, { result: "added" })
       setMessage({
         type: "ok",
         text: copy.added,
@@ -66,6 +69,7 @@ export function AddClubForm() {
       })
       await router.invalidate()
     } catch {
+      track(analyticsEvent.clubSubmitted, { result: "error" })
       setMessage({ type: "err", text: dict.common.networkError })
     } finally {
       setLoading(false)
