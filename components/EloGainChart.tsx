@@ -26,6 +26,7 @@ const SERIES_STYLE = [
   { color: "var(--brand)", swatch: "bg-brand" },
   { color: "var(--wood)", swatch: "bg-wood" },
   { color: "var(--chart-blue)", swatch: "bg-chart-blue" },
+  { color: "var(--chart-rust)", swatch: "bg-chart-rust" },
 ] as const
 
 type PlotPoint = { x: number; y: number }

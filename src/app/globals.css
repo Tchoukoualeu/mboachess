@@ -14,6 +14,7 @@
   --border: #d4ddd6;
   --gold: #e3c78f;
   --chart-blue: #1d4f91;
+  --chart-rust: #a84b2f;
   --loss: #b42318;
   --loss-muted: #f8d6d3;
 }
@@ -32,6 +33,7 @@
   --color-border: var(--border);
   --color-gold: var(--gold);
   --color-chart-blue: var(--chart-blue);
+  --color-chart-rust: var(--chart-rust);
   --color-loss: var(--loss);
   --color-loss-muted: var(--loss-muted);
   --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
@@ -53,6 +55,7 @@
     --ink-muted: #9aaba0;
     --border: #2a3530;
     --chart-blue: #8eb4e8;
+    --chart-rust: #e09a7a;
     --loss: #f0a8a2;
     --loss-muted: #3a1c1a;
   }

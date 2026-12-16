@@ -29,7 +29,7 @@ export const loadEloGains = createServerFn({ method: "GET" })
       today,
       months,
       month,
-      rapid: rankMonth(snapshots, month, "rapid"),
-      blitz: rankMonth(snapshots, month, "blitz"),
+      rapid: rankMonth(snapshots, month, "rapid", 4),
+      blitz: rankMonth(snapshots, month, "blitz", 4),
     }
   })

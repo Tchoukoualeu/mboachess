@@ -874,11 +874,11 @@ export const fr = {
   eloGains: {
     metaTitle: "Gains mensuels | Mboachess",
     metaDescription:
-      "Les trois plus fortes progressions en rapide et en blitz parmi les joueurs suivis, jour après jour.",
+      "Les quatre plus fortes progressions en rapide et en blitz parmi les joueurs suivis, jour après jour.",
     title: "Gains mensuels",
-    lede: "Chaque soir, le classement Chess.com des joueurs suivis est enregistré. À la fin du mois, les trois plus fortes progressions en rapide et en blitz apparaissent ici, avec leur courbe quotidienne.",
+    lede: "Chaque soir, le classement Chess.com des joueurs suivis est enregistré. À partir du 5 de chaque mois, les quatre plus fortes progressions en rapide et en blitz se mettent à jour ici chaque jour. Un nouveau mois ouvre un nouveau graphique.",
     waiting:
-      "Les relevés ont commencé. Le premier graphique, celui de décembre, sera affiché le 1er janvier.",
+      "Les relevés ont commencé. Le premier graphique, celui de décembre, sera affiché le 5 décembre.",
     months: "Mois",
     gain: "{gain} sur le mois",
     empty: "Pas encore de classement {cadence} pour ce mois.",
