@@ -861,11 +861,11 @@ export const en = {
   eloGains: {
     metaTitle: "Monthly gains | Mboachess",
     metaDescription:
-      "The three biggest rapid and blitz rating climbs among tracked players, day by day.",
+      "The four biggest rapid and blitz rating climbs among tracked players, day by day.",
     title: "Monthly gains",
-    lede: "Each evening the Chess.com ratings of tracked players are saved. At the end of the month, the three biggest rapid and blitz climbs appear here, with a line for every day.",
+    lede: "Each evening the Chess.com ratings of tracked players are saved. From the 5th of each month, the four biggest rapid and blitz climbs update here every day. A new month starts a new chart.",
     waiting:
-      "Daily snapshots have started. The first chart, for December, will be shown on 1 January.",
+      "Daily snapshots have started. The first chart, for December, will be shown on 5 December.",
     months: "Months",
     gain: "{gain} this month",
     empty: "No {cadence} ratings saved for this month yet.",

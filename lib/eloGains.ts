@@ -1,8 +1,11 @@
 /** Daily snapshots and published months use Cameroon local time. */
 export const SNAPSHOT_TIME_ZONE = "Africa/Douala"
 
-/** First month that gets a chart. It becomes visible on 1 January 2027. */
+/** First month that gets a chart. It becomes visible on 5 December 2026. */
 export const FIRST_PUBLISHED_MONTH = "2026-12"
+
+/** Day of the month when that month’s chart starts showing. */
+export const MONTH_CHART_VISIBLE_FROM_DAY = 5
 
 export type EloSnapshotRow = {
   username: string
@@ -63,14 +66,16 @@ export function nextDate(date: string): string {
 }
 
 /**
- * Finished months from December 2026 onward, newest first.
- * A month appears on the 1st of the following month.
+ * Months from December 2026 onward, newest first.
+ * A month’s chart appears from the 5th of that month and stays selectable after.
+ * Each new month starts its own graph once it reaches the 5th.
  */
 export function publishedMonths(today: string): string[] {
   const months: string[] = []
+  const day = String(MONTH_CHART_VISIBLE_FROM_DAY).padStart(2, "0")
   let month = FIRST_PUBLISHED_MONTH
   for (let guard = 0; guard < 240; guard++) {
-    const visibleFrom = `${shiftMonth(month, 1)}-01`
+    const visibleFrom = `${month}-${day}`
     if (today < visibleFrom) break
     months.push(month)
     month = shiftMonth(month, 1)
@@ -110,7 +115,7 @@ export function rankMonth(
   snapshots: readonly EloSnapshotRow[],
   month: string,
   cadence: Cadence,
-  limit = 3,
+  limit = 4,
 ): MonthClimber[] {
   const start = `${month}-01`
   const end = `${shiftMonth(month, 1)}-01`
