@@ -894,7 +894,7 @@ export const fr = {
       "T-shirts et sweats Mboachess pour les joueurs d'échecs au Cameroun. Les commandes ouvrent bientôt.",
     kicker: "Boutique",
     title: "Portez Mboachess",
-    lede: "T-shirt et sweat vert forêt, avec un échiquier, la reine et mboachess.com sur la poitrine. Choisissez votre taille : les commandes ouvrent bientôt.",
+    lede: "T-shirts vert forêt, chacun avec un motif d'échecs différent, plus le sweat. Choisissez votre taille : les commandes ouvrent bientôt.",
     imageAlt:
       "T-shirt et sweat verts posés sur un échiquier, chacun imprimé d'un damier, d'une reine noire et du texte mboachess.com.",
     banner:
@@ -911,6 +911,98 @@ export const fr = {
           "T-shirt vert forêt avec un échiquier, une reine noire et mboachess.com.",
         description:
           "Coton, coupe droite, échiquier, reine noire et mboachess.com imprimés sur la poitrine.",
+      },
+      "tee-got-this": {
+        name: "T'inquiète, je gère",
+        imageAlt:
+          "T-shirt vert forêt avec un échiquier et une bulle : Don't worry, I got this.",
+        description:
+          "Échiquier complet et un pion qui assure qu'il gère la situation.",
+      },
+      "tee-knight": {
+        name: "Cavalier",
+        imageAlt:
+          "T-shirt vert forêt avec un buste de cavalier en noir et blanc.",
+        description: "Portrait d'un cavalier, encadré en noir et blanc.",
+      },
+      "tee-thinking": {
+        name: "Je réfléchis",
+        imageAlt:
+          "T-shirt vert forêt avec le texte I'm thinking et un échiquier couvert de flèches rouges.",
+        description:
+          "I'm thinking, une barre de chargement, et un échiquier plein de calculs.",
+      },
+      "tee-think": {
+        name: "Think",
+        imageAlt:
+          "T-shirt vert forêt avec le mot think formé de lettres et de pièces d'échecs, plus un reflet.",
+        description: "Le mot think, dont certaines lettres sont des pièces, avec son reflet.",
+      },
+      "tee-queen": {
+        name: "Reine mosaïque",
+        imageAlt:
+          "T-shirt vert forêt avec une reine formée de petites pièces, du vert au bleu.",
+        description: "Une reine composée de dizaines de petites pièces, du vert au bleu.",
+      },
+      "tee-gambit": {
+        name: "Gambit du roi",
+        imageAlt:
+          "T-shirt vert forêt avec le texte 1. e4 e5 2. f4.",
+        description: "Les premiers coups du gambit du roi : 1. e4 e5 2. f4.",
+      },
+      "tee-moon": {
+        name: "Partie au clair de lune",
+        imageAlt:
+          "T-shirt vert forêt avec un chat et un écureuil qui jouent aux échecs sous la lune.",
+        description: "Un chat et un écureuil jouent une partie sous la pleine lune.",
+      },
+      "tee-gold-king": {
+        name: "Roi doré",
+        imageAlt:
+          "T-shirt vert forêt avec un roi doré debout sur un petit échiquier.",
+        description: "Un roi doré dressé sur un petit échiquier.",
+      },
+      "tee-cruelty": {
+        name: "Animal Cruelty",
+        imageAlt:
+          "T-shirt vert forêt avec une grille, un cavalier et le texte Animal Cruelty.",
+        description: "Une grille d'échiquier et une tête de cavalier sous le titre Animal Cruelty.",
+      },
+      "tee-trio": {
+        name: "Trois pièces",
+        imageAlt:
+          "T-shirt vert forêt avec un cavalier, un roi et une tour en bleu et orange.",
+        description: "Cavalier, roi et tour, éclairés en bleu et en orange.",
+      },
+      "tee-passant": {
+        name: "En passant",
+        imageAlt:
+          "T-shirt vert forêt avec deux pions, des flèches et le texte En passant.",
+        description: "Deux pions et le coup en passant, écrit en grand.",
+      },
+      "tee-collage": {
+        name: "Collage",
+        imageAlt:
+          "T-shirt vert forêt avec quatre cases colorées de motifs d'échecs.",
+        description: "Quatre cases vintage : pièces, main sur le roi, et cavalier.",
+      },
+      "tee-passant-ornate": {
+        name: "En passant orné",
+        imageAlt:
+          "T-shirt vert forêt avec un pion dans un cadre violet et le texte En passant.",
+        description: "Un pion dans un cadre orné, avec la mention en passant.",
+      },
+      "tee-panels": {
+        name: "Panneaux",
+        imageAlt:
+          "T-shirt vert forêt avec trois panneaux colorés de silhouettes de pièces.",
+        description: "Roi, dame et pions en trois panneaux usés, du vert au bleu.",
+      },
+      "tee-passant-row": {
+        name: "Quatre pions",
+        imageAlt:
+          "T-shirt vert forêt avec quatre pions sous le texte En passant.",
+        description: "Quatre pions alignés sous le texte en passant.",
       },
       "hoodie-green": {
         name: "Sweat vert forêt",

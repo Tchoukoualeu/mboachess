@@ -4,7 +4,24 @@ export type MerchSize = (typeof MERCH_SIZES)[number]
 
 export type MerchKind = "tshirt" | "hoodie"
 
-export type MerchProductId = "tee-green" | "hoodie-green"
+export type MerchProductId =
+  | "tee-green"
+  | "tee-got-this"
+  | "tee-knight"
+  | "tee-thinking"
+  | "tee-think"
+  | "tee-queen"
+  | "tee-gambit"
+  | "tee-moon"
+  | "tee-gold-king"
+  | "tee-cruelty"
+  | "tee-trio"
+  | "tee-passant"
+  | "tee-collage"
+  | "tee-passant-ornate"
+  | "tee-panels"
+  | "tee-passant-row"
+  | "hoodie-green"
 
 export type MerchProduct = {
   id: MerchProductId
@@ -14,14 +31,33 @@ export type MerchProduct = {
   height: number
 }
 
-export const MERCH_PRODUCTS: readonly MerchProduct[] = [
-  {
-    id: "tee-green",
+function tee(id: MerchProductId, file: string): MerchProduct {
+  return {
+    id,
     kind: "tshirt",
-    image: "/merch-tshirt.jpg",
+    image: file,
     width: 1024,
     height: 1024,
-  },
+  }
+}
+
+export const MERCH_PRODUCTS: readonly MerchProduct[] = [
+  tee("tee-green", "/merch-tshirt.jpg"),
+  tee("tee-got-this", "/merch-tee-got-this.jpg"),
+  tee("tee-knight", "/merch-tee-knight.jpg"),
+  tee("tee-thinking", "/merch-tee-thinking.jpg"),
+  tee("tee-think", "/merch-tee-think.jpg"),
+  tee("tee-queen", "/merch-tee-queen.jpg"),
+  tee("tee-gambit", "/merch-tee-gambit.jpg"),
+  tee("tee-moon", "/merch-tee-moon.jpg"),
+  tee("tee-gold-king", "/merch-tee-gold-king.jpg"),
+  tee("tee-cruelty", "/merch-tee-cruelty.jpg"),
+  tee("tee-trio", "/merch-tee-trio.jpg"),
+  tee("tee-passant", "/merch-tee-passant.jpg"),
+  tee("tee-collage", "/merch-tee-collage.jpg"),
+  tee("tee-passant-ornate", "/merch-tee-passant-ornate.jpg"),
+  tee("tee-panels", "/merch-tee-panels.jpg"),
+  tee("tee-passant-row", "/merch-tee-passant-row.jpg"),
   {
     id: "hoodie-green",
     kind: "hoodie",
