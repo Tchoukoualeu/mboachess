@@ -12,6 +12,7 @@ export type SiteRoute =
   | "/clubs"
   | "/content-creators"
   | "/chess-cameroon"
+  | "/merch"
 
 export type SiteLinkId = keyof Dictionary["nav"]["links"]
 
@@ -52,6 +53,7 @@ export const SITE_LINKS: readonly SiteLink[] = [
     inHeader: false,
     inExplore: true,
   },
+  { to: "/merch", id: "merch", inHeader: false, inExplore: true },
 ]
 
 export const PRODIGE_SEASON = {

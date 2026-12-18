@@ -15,6 +15,7 @@ import { Route as ClubsRouteImport } from './app/clubs'
 import { Route as ContentCreatorsRouteImport } from './app/content-creators'
 import { Route as EloGainsRouteImport } from './app/elo-gains'
 import { Route as EnRouteImport } from './app/en'
+import { Route as MerchRouteImport } from './app/merch'
 import { Route as ProdigeLeagueRouteImport } from './app/prodige-league'
 import { Route as PuzzlesRouteImport } from './app/puzzles'
 import { Route as RatingSpeedRunRouteImport } from './app/rating-speed-run'
@@ -33,6 +34,7 @@ import { Route as EnChessCameroonRouteImport } from './app/en.chess-cameroon'
 import { Route as EnClubsRouteImport } from './app/en.clubs'
 import { Route as EnContentCreatorsRouteImport } from './app/en.content-creators'
 import { Route as EnEloGainsRouteImport } from './app/en.elo-gains'
+import { Route as EnMerchRouteImport } from './app/en.merch'
 import { Route as EnProdigeLeagueRouteImport } from './app/en.prodige-league'
 import { Route as EnPuzzlesRouteImport } from './app/en.puzzles'
 import { Route as EnRatingSpeedRunRouteImport } from './app/en.rating-speed-run'
@@ -86,6 +88,11 @@ const EloGainsRoute = EloGainsRouteImport.update({
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchRoute = MerchRouteImport.update({
+  id: '/merch',
+  path: '/merch',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProdigeLeagueRoute = ProdigeLeagueRouteImport.update({
@@ -176,6 +183,11 @@ const EnContentCreatorsRoute = EnContentCreatorsRouteImport.update({
 const EnEloGainsRoute = EnEloGainsRouteImport.update({
   id: '/elo-gains',
   path: '/elo-gains',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnMerchRoute = EnMerchRouteImport.update({
+  id: '/merch',
+  path: '/merch',
   getParentRoute: () => EnRoute,
 } as any)
 const EnProdigeLeagueRoute = EnProdigeLeagueRouteImport.update({
@@ -309,6 +321,7 @@ export interface FileRoutesByFullPath {
   '/content-creators': typeof ContentCreatorsRoute
   '/elo-gains': typeof EloGainsRoute
   '/en': typeof EnRouteWithChildren
+  '/merch': typeof MerchRoute
   '/prodige-league': typeof ProdigeLeagueRoute
   '/puzzles': typeof PuzzlesRoute
   '/rating-speed-run': typeof RatingSpeedRunRouteWithChildren
@@ -326,6 +339,7 @@ export interface FileRoutesByFullPath {
   '/en/clubs': typeof EnClubsRoute
   '/en/content-creators': typeof EnContentCreatorsRoute
   '/en/elo-gains': typeof EnEloGainsRoute
+  '/en/merch': typeof EnMerchRoute
   '/en/prodige-league': typeof EnProdigeLeagueRoute
   '/en/puzzles': typeof EnPuzzlesRoute
   '/en/rating-speed-run': typeof EnRatingSpeedRunRouteWithChildren
@@ -358,6 +372,7 @@ export interface FileRoutesByTo {
   '/clubs': typeof ClubsRoute
   '/content-creators': typeof ContentCreatorsRoute
   '/elo-gains': typeof EloGainsRoute
+  '/merch': typeof MerchRoute
   '/prodige-league': typeof ProdigeLeagueRoute
   '/puzzles': typeof PuzzlesRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -374,6 +389,7 @@ export interface FileRoutesByTo {
   '/en/clubs': typeof EnClubsRoute
   '/en/content-creators': typeof EnContentCreatorsRoute
   '/en/elo-gains': typeof EnEloGainsRoute
+  '/en/merch': typeof EnMerchRoute
   '/en/prodige-league': typeof EnProdigeLeagueRoute
   '/en/puzzles': typeof EnPuzzlesRoute
   '/en/top-cameroon-chess-players': typeof EnTopCameroonChessPlayersRoute
@@ -407,6 +423,7 @@ export interface FileRoutesById {
   '/content-creators': typeof ContentCreatorsRoute
   '/elo-gains': typeof EloGainsRoute
   '/en': typeof EnRouteWithChildren
+  '/merch': typeof MerchRoute
   '/prodige-league': typeof ProdigeLeagueRoute
   '/puzzles': typeof PuzzlesRoute
   '/rating-speed-run': typeof RatingSpeedRunRouteWithChildren
@@ -424,6 +441,7 @@ export interface FileRoutesById {
   '/en/clubs': typeof EnClubsRoute
   '/en/content-creators': typeof EnContentCreatorsRoute
   '/en/elo-gains': typeof EnEloGainsRoute
+  '/en/merch': typeof EnMerchRoute
   '/en/prodige-league': typeof EnProdigeLeagueRoute
   '/en/puzzles': typeof EnPuzzlesRoute
   '/en/rating-speed-run': typeof EnRatingSpeedRunRouteWithChildren
@@ -459,6 +477,7 @@ export interface FileRouteTypes {
     | '/content-creators'
     | '/elo-gains'
     | '/en'
+    | '/merch'
     | '/prodige-league'
     | '/puzzles'
     | '/rating-speed-run'
@@ -476,6 +495,7 @@ export interface FileRouteTypes {
     | '/en/clubs'
     | '/en/content-creators'
     | '/en/elo-gains'
+    | '/en/merch'
     | '/en/prodige-league'
     | '/en/puzzles'
     | '/en/rating-speed-run'
@@ -508,6 +528,7 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/content-creators'
     | '/elo-gains'
+    | '/merch'
     | '/prodige-league'
     | '/puzzles'
     | '/robots.txt'
@@ -524,6 +545,7 @@ export interface FileRouteTypes {
     | '/en/clubs'
     | '/en/content-creators'
     | '/en/elo-gains'
+    | '/en/merch'
     | '/en/prodige-league'
     | '/en/puzzles'
     | '/en/top-cameroon-chess-players'
@@ -556,6 +578,7 @@ export interface FileRouteTypes {
     | '/content-creators'
     | '/elo-gains'
     | '/en'
+    | '/merch'
     | '/prodige-league'
     | '/puzzles'
     | '/rating-speed-run'
@@ -573,6 +596,7 @@ export interface FileRouteTypes {
     | '/en/clubs'
     | '/en/content-creators'
     | '/en/elo-gains'
+    | '/en/merch'
     | '/en/prodige-league'
     | '/en/puzzles'
     | '/en/rating-speed-run'
@@ -607,6 +631,7 @@ export interface RootRouteChildren {
   ContentCreatorsRoute: typeof ContentCreatorsRoute
   EloGainsRoute: typeof EloGainsRoute
   EnRoute: typeof EnRouteWithChildren
+  MerchRoute: typeof MerchRoute
   ProdigeLeagueRoute: typeof ProdigeLeagueRoute
   PuzzlesRoute: typeof PuzzlesRoute
   RatingSpeedRunRoute: typeof RatingSpeedRunRouteWithChildren
@@ -673,6 +698,13 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merch': {
+      id: '/merch'
+      path: '/merch'
+      fullPath: '/merch'
+      preLoaderRoute: typeof MerchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prodige-league': {
@@ -799,6 +831,13 @@ declare module '@tanstack/react-router' {
       path: '/elo-gains'
       fullPath: '/en/elo-gains'
       preLoaderRoute: typeof EnEloGainsRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/merch': {
+      id: '/en/merch'
+      path: '/merch'
+      fullPath: '/en/merch'
+      preLoaderRoute: typeof EnMerchRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/prodige-league': {
@@ -990,6 +1029,7 @@ interface EnRouteChildren {
   EnClubsRoute: typeof EnClubsRoute
   EnContentCreatorsRoute: typeof EnContentCreatorsRoute
   EnEloGainsRoute: typeof EnEloGainsRoute
+  EnMerchRoute: typeof EnMerchRoute
   EnProdigeLeagueRoute: typeof EnProdigeLeagueRoute
   EnPuzzlesRoute: typeof EnPuzzlesRoute
   EnRatingSpeedRunRoute: typeof EnRatingSpeedRunRouteWithChildren
@@ -1009,6 +1049,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnClubsRoute: EnClubsRoute,
   EnContentCreatorsRoute: EnContentCreatorsRoute,
   EnEloGainsRoute: EnEloGainsRoute,
+  EnMerchRoute: EnMerchRoute,
   EnProdigeLeagueRoute: EnProdigeLeagueRoute,
   EnPuzzlesRoute: EnPuzzlesRoute,
   EnRatingSpeedRunRoute: EnRatingSpeedRunRouteWithChildren,
@@ -1046,6 +1087,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContentCreatorsRoute: ContentCreatorsRoute,
   EloGainsRoute: EloGainsRoute,
   EnRoute: EnRouteWithChildren,
+  MerchRoute: MerchRoute,
   ProdigeLeagueRoute: ProdigeLeagueRoute,
   PuzzlesRoute: PuzzlesRoute,
   RatingSpeedRunRoute: RatingSpeedRunRouteWithChildren,

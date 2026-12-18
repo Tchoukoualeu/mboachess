@@ -62,6 +62,11 @@ const ICON_PATHS: Partial<Record<SiteRoute, ReactNode>> = {
       <circle cx="12" cy="9" r="2.5" />
     </>
   ),
+  "/merch": (
+    <>
+      <path d="M8 6 4 9l2 3 2-1v9h8v-9l2 1 2-3-4-3-2 2h-4L8 6z" />
+    </>
+  ),
 }
 
 function Icon({ route }: { route: SiteRoute }) {
