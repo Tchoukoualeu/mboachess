@@ -69,3 +69,32 @@ export const MERCH_PRODUCTS: readonly MerchProduct[] = [
 
 /** Shared shop photo used for social previews. */
 export const MERCH_IMAGE = "/merch-chessboards.jpg"
+
+export function isMerchProductId(value: string): value is MerchProductId {
+  return MERCH_PRODUCTS.some((product) => product.id === value)
+}
+
+export function getMerchProduct(id: string): MerchProduct | undefined {
+  return MERCH_PRODUCTS.find((product) => product.id === id)
+}
+
+export function merchProductPath(id: MerchProductId): string {
+  return `/merch/${id}`
+}
+
+export function relatedMerchProducts(
+  id: MerchProductId,
+  count = 3,
+): MerchProduct[] {
+  const index = MERCH_PRODUCTS.findIndex((product) => product.id === id)
+  if (index < 0) return []
+  const related: MerchProduct[] = []
+  for (
+    let offset = 1;
+    related.length < count && offset < MERCH_PRODUCTS.length;
+    offset += 1
+  ) {
+    related.push(MERCH_PRODUCTS[(index + offset) % MERCH_PRODUCTS.length])
+  }
+  return related
+}

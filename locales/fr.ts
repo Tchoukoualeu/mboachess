@@ -894,7 +894,7 @@ export const fr = {
       "T-shirts et sweats Mboachess pour les joueurs d'échecs au Cameroun. Les commandes ouvrent bientôt.",
     kicker: "Boutique",
     title: "Portez Mboachess",
-    lede: "T-shirts vert forêt, chacun avec un motif d'échecs différent, plus le sweat. Choisissez votre taille : les commandes ouvrent bientôt.",
+    lede: "T-shirts vert forêt, chacun avec un motif d'échecs différent, plus le sweat. Ouvrez un article pour choisir la taille : les commandes ouvrent bientôt.",
     imageAlt:
       "T-shirt et sweat verts posés sur un échiquier, chacun imprimé d'un damier, d'une reine noire et du texte mboachess.com.",
     banner:
@@ -904,6 +904,17 @@ export const fr = {
     hoodie: "Sweat",
     size: "Taille",
     comingSoon: "Bientôt disponible",
+    viewDetails: "Voir l'article",
+    back: "← Boutique",
+    detailMeta: "{name} | Boutique Mboachess",
+    details: "Détails",
+    colour: "Couleur",
+    colourValue: "Vert forêt",
+    sizes: "Tailles",
+    sizesValue: "S, M, L, XL, XXL",
+    print: "Impression",
+    printValue: "Motif imprimé sur la poitrine",
+    more: "D'autres articles",
     products: {
       "tee-green": {
         name: "T-shirt vert forêt",

@@ -881,7 +881,7 @@ export const en = {
       "Mboachess t-shirts and hoodies for chess players in Cameroon. Orders open soon.",
     kicker: "Merch",
     title: "Wear Mboachess",
-    lede: "Forest-green t-shirts, each with a different chess graphic, plus the hoodie. Pick a size — ordering opens soon.",
+    lede: "Forest-green t-shirts, each with a different chess graphic, plus the hoodie. Open a product to choose a size — ordering opens soon.",
     imageAlt:
       "Forest-green t-shirt and hoodie laid on a chessboard, each printed with a board, a black queen, and the text mboachess.com.",
     banner:
@@ -891,6 +891,17 @@ export const en = {
     hoodie: "Hoodie",
     size: "Size",
     comingSoon: "Coming soon",
+    viewDetails: "View details",
+    back: "← Merch",
+    detailMeta: "{name} | Mboachess merch",
+    details: "Details",
+    colour: "Colour",
+    colourValue: "Forest green",
+    sizes: "Sizes",
+    sizesValue: "S, M, L, XL, XXL",
+    print: "Print",
+    printValue: "Graphic printed on the chest",
+    more: "More from the shop",
     products: {
       "tee-green": {
         name: "Forest green t-shirt",

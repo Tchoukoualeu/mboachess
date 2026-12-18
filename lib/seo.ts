@@ -4,6 +4,7 @@ import {
   ogLocale,
   type Locale,
 } from "@/lib/i18n"
+import { MERCH_PRODUCTS, merchProductPath } from "@/lib/merch"
 
 const SITE_URL = "https://mboachess.com"
 const SITE_NAME = "mboachess"
@@ -158,6 +159,11 @@ export const PUBLIC_ROUTES = [
   { path: "/rating-speed-run", changefreq: "daily", priority: "0.7" },
   { path: "/elo-gains", changefreq: "monthly", priority: "0.6" },
   { path: "/merch", changefreq: "weekly", priority: "0.7" },
+  ...MERCH_PRODUCTS.map((product) => ({
+    path: merchProductPath(product.id),
+    changefreq: "weekly" as const,
+    priority: "0.6",
+  })),
 ] as const
 
 export { SITE_URL, SITE_NAME, OG_IMAGE }
