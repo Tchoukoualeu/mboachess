@@ -100,6 +100,10 @@ export const fr = {
         label: "Gains",
         blurb: "Les plus fortes progressions du mois",
       },
+      merch: {
+        label: "Boutique",
+        blurb: "T-shirts et sweats Mboachess",
+      },
     },
   },
   footer: {
@@ -883,6 +887,39 @@ export const fr = {
     gain: "{gain} sur le mois",
     empty: "Pas encore de classement {cadence} pour ce mois.",
     aria: "Courbe quotidienne en {cadence} pour {month}.",
+  },
+  merch: {
+    metaTitle: "Boutique Mboachess | T-shirts et sweats",
+    metaDescription:
+      "T-shirts et sweats Mboachess pour les joueurs d'échecs au Cameroun. Les commandes ouvrent bientôt.",
+    kicker: "Boutique",
+    title: "Portez Mboachess",
+    lede: "T-shirt et sweat vert forêt, avec un échiquier, la reine et mboachess.com sur la poitrine. Choisissez votre taille : les commandes ouvrent bientôt.",
+    imageAlt:
+      "T-shirt et sweat verts posés sur un échiquier, chacun imprimé d'un damier, d'une reine noire et du texte mboachess.com.",
+    banner:
+      "La boutique n'est pas encore ouverte. Les articles sont prêts, et le bouton d'achat sera actif dès le lancement.",
+    productsHeading: "Articles",
+    tshirt: "T-shirt",
+    hoodie: "Sweat",
+    size: "Taille",
+    comingSoon: "Bientôt disponible",
+    products: {
+      "tee-green": {
+        name: "T-shirt vert forêt",
+        imageAlt:
+          "T-shirt vert forêt avec un échiquier, une reine noire et mboachess.com.",
+        description:
+          "Coton, coupe droite, échiquier, reine noire et mboachess.com imprimés sur la poitrine.",
+      },
+      "hoodie-green": {
+        name: "Sweat vert forêt",
+        imageAlt:
+          "Sweat vert forêt à capuche avec un échiquier, une reine noire et mboachess.com.",
+        description:
+          "Sweat à capuche, poche kangourou, même échiquier, reine et mboachess.com sur le devant.",
+      },
+    },
   },
 } as const
 

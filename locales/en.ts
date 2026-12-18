@@ -102,6 +102,10 @@ export const en = {
         label: "Gains",
         blurb: "The biggest rating climbs each month",
       },
+      merch: {
+        label: "Merch",
+        blurb: "Mboachess t-shirts and hoodies",
+      },
     },
   },
   footer: {
@@ -870,5 +874,38 @@ export const en = {
     gain: "{gain} this month",
     empty: "No {cadence} ratings saved for this month yet.",
     aria: "Daily {cadence} rating lines for {month}.",
+  },
+  merch: {
+    metaTitle: "Mboachess merch | T-shirts and hoodies",
+    metaDescription:
+      "Mboachess t-shirts and hoodies for chess players in Cameroon. Orders open soon.",
+    kicker: "Merch",
+    title: "Wear Mboachess",
+    lede: "A forest-green t-shirt and hoodie, each printed with a chessboard, a queen, and mboachess.com. Pick a size — ordering opens soon.",
+    imageAlt:
+      "Forest-green t-shirt and hoodie laid on a chessboard, each printed with a board, a black queen, and the text mboachess.com.",
+    banner:
+      "The shop is not open yet. The pieces are ready, and the buy button will go live at launch.",
+    productsHeading: "Products",
+    tshirt: "T-shirt",
+    hoodie: "Hoodie",
+    size: "Size",
+    comingSoon: "Coming soon",
+    products: {
+      "tee-green": {
+        name: "Forest green t-shirt",
+        imageAlt:
+          "Forest green t-shirt printed with a chessboard, a black queen, and mboachess.com.",
+        description:
+          "Cotton, regular fit, with a chessboard, black queen, and mboachess.com printed on the chest.",
+      },
+      "hoodie-green": {
+        name: "Forest green hoodie",
+        imageAlt:
+          "Forest green hoodie printed with a chessboard, a black queen, and mboachess.com.",
+        description:
+          "Hooded sweatshirt with a kangaroo pocket and the same chessboard, queen, and mboachess.com on the front.",
+      },
+    },
   },
 } satisfies Dictionary
