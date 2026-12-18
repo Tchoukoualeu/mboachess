@@ -881,7 +881,7 @@ export const en = {
       "Mboachess t-shirts and hoodies for chess players in Cameroon. Orders open soon.",
     kicker: "Merch",
     title: "Wear Mboachess",
-    lede: "A forest-green t-shirt and hoodie, each printed with a chessboard, a queen, and mboachess.com. Pick a size — ordering opens soon.",
+    lede: "Forest-green t-shirts, each with a different chess graphic, plus the hoodie. Open a product to choose a size — ordering opens soon.",
     imageAlt:
       "Forest-green t-shirt and hoodie laid on a chessboard, each printed with a board, a black queen, and the text mboachess.com.",
     banner:
@@ -891,6 +891,17 @@ export const en = {
     hoodie: "Hoodie",
     size: "Size",
     comingSoon: "Coming soon",
+    viewDetails: "View details",
+    back: "← Merch",
+    detailMeta: "{name} | Mboachess merch",
+    details: "Details",
+    colour: "Colour",
+    colourValue: "Forest green",
+    sizes: "Sizes",
+    sizesValue: "S, M, L, XL, XXL",
+    print: "Print",
+    printValue: "Graphic printed on the chest",
+    more: "More from the shop",
     products: {
       "tee-green": {
         name: "Forest green t-shirt",
@@ -898,6 +909,91 @@ export const en = {
           "Forest green t-shirt printed with a chessboard, a black queen, and mboachess.com.",
         description:
           "Cotton, regular fit, with a chessboard, black queen, and mboachess.com printed on the chest.",
+      },
+      "tee-got-this": {
+        name: "Don't worry, I got this",
+        imageAlt:
+          "Forest green t-shirt with a chessboard and a pawn saying Don't worry, I got this.",
+        description: "A full chessboard and one pawn that says it has everything under control.",
+      },
+      "tee-knight": {
+        name: "Knight",
+        imageAlt: "Forest green t-shirt with a black-and-white knight bust.",
+        description: "A framed black-and-white portrait of a knight.",
+      },
+      "tee-thinking": {
+        name: "I'm thinking",
+        imageAlt:
+          "Forest green t-shirt with I'm thinking text and a chessboard covered in red arrows.",
+        description: "I'm thinking, a loading bar, and a board full of calculations.",
+      },
+      "tee-think": {
+        name: "Think",
+        imageAlt:
+          "Forest green t-shirt with the word think made of letters and chess pieces, plus a reflection.",
+        description: "The word think, with chess pieces standing in for letters, and its reflection.",
+      },
+      "tee-queen": {
+        name: "Mosaic queen",
+        imageAlt:
+          "Forest green t-shirt with a queen made of tiny chess pieces, fading from green to blue.",
+        description: "A queen built from dozens of tiny pieces, fading from green to blue.",
+      },
+      "tee-gambit": {
+        name: "King's gambit",
+        imageAlt: "Forest green t-shirt with the text 1. e4 e5 2. f4.",
+        description: "The first moves of the King's Gambit: 1. e4 e5 2. f4.",
+      },
+      "tee-moon": {
+        name: "Moonlight game",
+        imageAlt:
+          "Forest green t-shirt with a cat and a squirrel playing chess under the moon.",
+        description: "A cat and a squirrel play a game under a full moon.",
+      },
+      "tee-gold-king": {
+        name: "Gold king",
+        imageAlt: "Forest green t-shirt with a gold king standing on a small chessboard.",
+        description: "A gold king standing on a small board.",
+      },
+      "tee-cruelty": {
+        name: "Animal Cruelty",
+        imageAlt:
+          "Forest green t-shirt with a grid, a knight, and the text Animal Cruelty.",
+        description: "A chess grid and a knight's head under the title Animal Cruelty.",
+      },
+      "tee-trio": {
+        name: "Three pieces",
+        imageAlt:
+          "Forest green t-shirt with a knight, a king, and a rook in blue and orange.",
+        description: "Knight, king, and rook, lit in blue and orange.",
+      },
+      "tee-passant": {
+        name: "En passant",
+        imageAlt:
+          "Forest green t-shirt with two pawns, arrows, and the text En passant.",
+        description: "Two pawns and the en passant capture, written large.",
+      },
+      "tee-collage": {
+        name: "Collage",
+        imageAlt: "Forest green t-shirt with four coloured panels of chess graphics.",
+        description: "Four vintage panels: pieces, a hand on the king, and a knight.",
+      },
+      "tee-passant-ornate": {
+        name: "Ornate en passant",
+        imageAlt:
+          "Forest green t-shirt with a pawn in a purple frame and the text En passant.",
+        description: "A pawn inside an ornate frame, labelled en passant.",
+      },
+      "tee-panels": {
+        name: "Panels",
+        imageAlt:
+          "Forest green t-shirt with three coloured panels of chess-piece silhouettes.",
+        description: "King, queen, and pawns in three worn panels, from green to blue.",
+      },
+      "tee-passant-row": {
+        name: "Four pawns",
+        imageAlt: "Forest green t-shirt with four pawns under the text En passant.",
+        description: "Four pawns in a row under the words en passant.",
       },
       "hoodie-green": {
         name: "Forest green hoodie",
