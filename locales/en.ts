@@ -894,11 +894,15 @@ export const en = {
     products: {
       "tee-green": {
         name: "Forest green t-shirt",
+        imageAlt:
+          "Forest green t-shirt printed with a chessboard, a black queen, and mboachess.com.",
         description:
           "Cotton, regular fit, with a chessboard, black queen, and mboachess.com printed on the chest.",
       },
       "hoodie-green": {
         name: "Forest green hoodie",
+        imageAlt:
+          "Forest green hoodie printed with a chessboard, a black queen, and mboachess.com.",
         description:
           "Hooded sweatshirt with a kangaroo pocket and the same chessboard, queen, and mboachess.com on the front.",
       },

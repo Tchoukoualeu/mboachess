@@ -907,11 +907,15 @@ export const fr = {
     products: {
       "tee-green": {
         name: "T-shirt vert forêt",
+        imageAlt:
+          "T-shirt vert forêt avec un échiquier, une reine noire et mboachess.com.",
         description:
           "Coton, coupe droite, échiquier, reine noire et mboachess.com imprimés sur la poitrine.",
       },
       "hoodie-green": {
         name: "Sweat vert forêt",
+        imageAlt:
+          "Sweat vert forêt à capuche avec un échiquier, une reine noire et mboachess.com.",
         description:
           "Sweat à capuche, poche kangourou, même échiquier, reine et mboachess.com sur le devant.",
       },
