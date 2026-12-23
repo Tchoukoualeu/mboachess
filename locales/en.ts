@@ -502,6 +502,10 @@ export const en = {
     tagline: "The competition that reveals talent",
     season: "Official 2026 season",
     dates: "15 November – 31 December 2026",
+    playoffsTitle: "Second phase",
+    playoffsLede:
+      "Six players paid the fee to continue. Each match is three games of 15 minutes. Points update after every game.",
+    playoffsLink: "See the matches and points",
     arenasTitle: "The arenas",
     arenasLede:
       "Six qualification days on Chess.com. They were played on 15, 19, 22, 24 and 28 November, and on 6 December 2026.",
@@ -779,6 +783,49 @@ export const en = {
         ],
       },
     },
+  },
+  prodigePlayoffs: {
+    metaTitle: "Second phase · Prodige League | mboachess",
+    metaDescription:
+      "Second-phase matches of the Prodige League: six players, three matches, three 15-minute games, points after every game.",
+    back: "← Prodige League",
+    kicker: "Second phase",
+    title: "The matches",
+    lede: "Six players paid the admission fee to continue. They play three matches.",
+    rules:
+      "Each match is {games} games of {minutes} minutes. A win is 1 point, a draw ½, a loss 0. The match score updates after every finished game.",
+    update:
+      "Games count from {start}. Games already saved: {games}. Results come from Chess.com and refresh on each visit.",
+    standings: "Points",
+    standingsLede: "The six players ranked by points scored in their matches.",
+    player: "Player",
+    points: "Pts",
+    played: "P",
+    wins: "W",
+    draws: "D",
+    losses: "L",
+    legend: "P games, W wins, D draws, L losses. A win is 1, a draw is ½.",
+    matches: "Matches",
+    match: "Match {number}",
+    game: "Game {number}",
+    pending: "To play",
+    afterGame:
+      "After game {number}: {left} {leftPoints} – {rightPoints} {right}",
+    elo: "{rating} Elo",
+    unrated: "Unrated",
+    winner: "Winner",
+    viewGame: "View game",
+    status: {
+      upcoming: "Upcoming",
+      in_progress: "In progress",
+      finished: "Finished",
+      tied: "Tied",
+    },
+    saveFailed:
+      "Chess.com results are shown. Saving them to the database failed.",
+    stale:
+      "Chess.com did not respond. Showing results saved on an earlier visit.",
+    loadFailed: "Games could not be loaded from Chess.com.",
   },
   speedRun: {
     metaTitle: "Rating speed run | mboachess",

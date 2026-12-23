@@ -505,6 +505,10 @@ export const fr = {
     tagline: "La compétition qui révèle les talents",
     season: "Saison officielle 2026",
     dates: "15 novembre – 31 décembre 2026",
+    playoffsTitle: "Deuxième partie",
+    playoffsLede:
+      "Six joueurs ont réglé les frais pour continuer. Chaque match se joue en trois parties de 15 minutes. Les points se mettent à jour après chaque partie.",
+    playoffsLink: "Voir les matchs et les points",
     arenasTitle: "Les arènes",
     arenasLede:
       "Six journées de qualification sur Chess.com. Elles ont eu lieu le 15, le 19, le 22, le 24 et le 28 novembre, et le 6 décembre 2026.",
@@ -790,6 +794,50 @@ export const fr = {
         ],
       },
     },
+  },
+  prodigePlayoffs: {
+    metaTitle: "Deuxième partie · Prodige League | mboachess",
+    metaDescription:
+      "Matchs de la deuxième partie de la Prodige League : six joueurs, trois matchs, trois parties de 15 minutes, points après chaque partie.",
+    back: "← Prodige League",
+    kicker: "Deuxième partie",
+    title: "Les matchs",
+    lede: "Six joueurs ont réglé les frais d'admission pour continuer. Ils jouent trois matchs.",
+    rules:
+      "Chaque match se joue en {games} parties de {minutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Le score du match se met à jour après chaque partie terminée.",
+    update:
+      "Les parties comptent à partir du {start}. Parties déjà enregistrées : {games}. Les résultats viennent de Chess.com et se mettent à jour à chaque visite.",
+    standings: "Points",
+    standingsLede:
+      "Classement des six joueurs selon les points marqués dans leurs matchs.",
+    player: "Joueur",
+    points: "Pts",
+    played: "P",
+    wins: "V",
+    draws: "N",
+    losses: "D",
+    legend: "P parties, V victoires, N nulles, D défaites. Victoire 1, nulle ½.",
+    matches: "Matchs",
+    match: "Match n°{number}",
+    game: "Partie {number}",
+    pending: "À jouer",
+    afterGame:
+      "Après la partie {number} : {left} {leftPoints} – {rightPoints} {right}",
+    elo: "{rating} Elo",
+    unrated: "Non classé",
+    winner: "Vainqueur",
+    viewGame: "Voir la partie",
+    status: {
+      upcoming: "À venir",
+      in_progress: "En cours",
+      finished: "Terminé",
+      tied: "Égalité",
+    },
+    saveFailed:
+      "Résultats Chess.com affichés. L'enregistrement en base a échoué.",
+    stale:
+      "Chess.com n'a pas répondu. Résultats enregistrés lors d'une visite précédente.",
+    loadFailed: "Les parties n'ont pas pu être chargées depuis Chess.com.",
   },
   speedRun: {
     metaTitle: "Course au classement | mboachess",
