@@ -280,6 +280,159 @@ function PlayerIdentity({ row }: { row: PlayerLookupResult }) {
   )
 }
 
+type RankedRow = { row: PlayerLookupResult; rank: number }
+
+function rankRows(
+  rows: PlayerLookupResult[],
+  sortKey: SortKey,
+  sortDir: SortDir,
+): RankedRow[] {
+  return [...rows]
+    .sort((a, b) => compareRows(a, b, sortKey, sortDir))
+    .map((row, index) => ({ row, rank: index + 1 }))
+}
+
+function filterRanked(ranked: RankedRow[], needle: string): RankedRow[] {
+  if (!needle) return ranked
+  return ranked.filter(({ row }) => row.username.toLowerCase().includes(needle))
+}
+
+function RankedPlayers({
+  visible,
+  sortKey,
+  sortDir,
+  onToggleSort,
+}: {
+  visible: RankedRow[]
+  sortKey: SortKey
+  sortDir: SortDir
+  onToggleSort: (key: SortKey) => void
+}) {
+  const dict = useDictionary()
+
+  return (
+    <>
+      <ol className="divide-y divide-border/70 rounded-xl border border-border bg-surface shadow-sm md:hidden">
+        {visible.map(({ row, rank }) => (
+          <li
+            key={row.username}
+            className={`flex items-center gap-3 px-3 py-3 ${
+              isClosedChesscomAccount(row.accountStatus)
+                ? "bg-red-50/80 dark:bg-red-950/20"
+                : ""
+            }`}
+          >
+            <span className="w-6 shrink-0 text-right text-xs font-semibold tabular-nums text-ink-muted">
+              {rank}
+            </span>
+            <PlayerAvatar row={row} />
+            <span className="min-w-0 flex-1">
+              <PlayerIdentity row={row} />
+              <span className="mt-0.5 block text-xs text-ink-muted">
+                {formatLastSeen(row.lastOnline, dict.ratings)}
+              </span>
+            </span>
+            <span className="shrink-0 text-right text-xs tabular-nums">
+              <span className="block">
+                <span className="text-ink-muted">{dict.common.blitz} </span>
+                <span className="font-semibold">
+                  {formatRating(row.blitz, row.error, dict.common.unrated)}
+                </span>
+              </span>
+              <span className="block">
+                <span className="text-ink-muted">{dict.common.rapid} </span>
+                <span className="font-semibold">
+                  {formatRating(row.rapid, row.error, dict.common.unrated)}
+                </span>
+              </span>
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <table className="hidden w-full rounded-xl border border-separate border-spacing-0 border-border bg-surface text-left text-sm shadow-sm md:table">
+        <thead>
+          <tr>
+            <th
+              scope="col"
+              className={`${STICKY_HEAD_CLASS} w-14 rounded-tl-xl border-b border-border bg-surface px-4 py-3 text-right font-medium text-ink-muted`}
+            >
+              #
+            </th>
+            {COLUMNS.map((col, index) => {
+              const active = sortKey === col.key
+              const last = index === COLUMNS.length - 1
+              return (
+                <th
+                  key={col.key}
+                  scope="col"
+                  aria-sort={
+                    active
+                      ? sortDir === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : "none"
+                  }
+                  className={`${STICKY_HEAD_CLASS} border-b border-border bg-surface px-4 py-3 font-medium ${
+                    col.numeric ? "text-right" : ""
+                  } ${last ? "rounded-tr-xl" : ""}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onToggleSort(col.key)}
+                    className={`inline-flex items-center gap-1 rounded-md transition hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                      active ? "text-brand" : ""
+                    }`}
+                  >
+                    {columnLabel(col.key, dict)}
+                    <span
+                      aria-hidden
+                      className={active ? "" : "text-ink-muted opacity-40"}
+                    >
+                      {active ? (sortDir === "asc" ? "↑" : "↓") : "↕"}
+                    </span>
+                  </button>
+                </th>
+              )
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {visible.map(({ row, rank }) => (
+            <tr
+              key={row.username}
+              className={`transition hover:bg-brand-muted/30 [&:not(:last-child)>td]:border-b [&>td]:border-border/70 ${
+                isClosedChesscomAccount(row.accountStatus)
+                  ? "bg-red-50/80 dark:bg-red-950/20"
+                  : ""
+              }`}
+            >
+              <td className="px-4 py-2.5 text-right text-xs font-semibold tabular-nums text-ink-muted">
+                {rank}
+              </td>
+              <td className="px-4 py-2.5">
+                <span className="flex items-center gap-3">
+                  <PlayerAvatar row={row} />
+                  <PlayerIdentity row={row} />
+                </span>
+              </td>
+              <td className="px-4 py-2.5 text-right tabular-nums">
+                {formatRating(row.blitz, row.error, dict.common.unrated)}
+              </td>
+              <td className="px-4 py-2.5 text-right font-semibold tabular-nums">
+                {formatRating(row.rapid, row.error, dict.common.unrated)}
+              </td>
+              <td className="px-4 py-2.5 text-right tabular-nums text-ink-muted">
+                {formatLastSeen(row.lastOnline, dict.ratings)}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}
+
 type Props = {
   rows: PlayerLookupResult[]
 }
@@ -294,18 +447,28 @@ export function RatingsTable({ rows }: Props) {
   const [showAll, setShowAll] = useState(false)
   const lastSearch = useRef("")
 
+  const activeRows = useMemo(
+    () => rows.filter((row) => !isClosedChesscomAccount(row.accountStatus)),
+    [rows],
+  )
+  const bannedRows = useMemo(
+    () => rows.filter((row) => isClosedChesscomAccount(row.accountStatus)),
+    [rows],
+  )
+
   const ranked = useMemo(
-    () =>
-      [...rows]
-        .sort((a, b) => compareRows(a, b, sortKey, sortDir))
-        .map((row, index) => ({ row, rank: index + 1 })),
-    [rows, sortKey, sortDir],
+    () => rankRows(activeRows, sortKey, sortDir),
+    [activeRows, sortKey, sortDir],
+  )
+  const bannedRanked = useMemo(
+    () => rankRows(bannedRows, sortKey, sortDir),
+    [bannedRows, sortKey, sortDir],
   )
 
   const needle = query.trim().toLowerCase()
-  const matches = needle
-    ? ranked.filter(({ row }) => row.username.toLowerCase().includes(needle))
-    : ranked
+  const matches = filterRanked(ranked, needle)
+  const bannedMatches = filterRanked(bannedRanked, needle)
+  const matchCount = matches.length + bannedMatches.length
 
   useEffect(() => {
     const term = query.trim()
@@ -315,11 +478,11 @@ export function RatingsTable({ rows }: Props) {
       lastSearch.current = term
       track(analyticsEvent.playerSearched, {
         query: term.slice(0, 40),
-        match_count: matches.length,
+        match_count: matchCount,
       })
     }, 800)
     return () => window.clearTimeout(timer)
-  }, [query, matches.length])
+  }, [query, matchCount])
   const truncated = !needle && !showAll && matches.length > INITIAL_VISIBLE
   const visible = truncated ? matches.slice(0, INITIAL_VISIBLE) : matches
 
@@ -337,10 +500,9 @@ export function RatingsTable({ rows }: Props) {
     setSortDir(defaultDir(key))
   }
 
-  const rowTint = (row: PlayerLookupResult) =>
-    isClosedChesscomAccount(row.accountStatus)
-      ? "bg-red-50/80 dark:bg-red-950/20"
-      : ""
+  const showBanned = bannedRows.length > 0 && (!needle || bannedMatches.length > 0)
+  const activeErrorRows = activeRows.filter((row) => row.error)
+  const bannedErrorRows = bannedRows.filter((row) => row.error)
 
   return (
     <div>
@@ -375,131 +537,38 @@ export function RatingsTable({ rows }: Props) {
         </div>
         <p className="text-sm text-ink-muted sm:ml-auto" aria-live="polite">
           {needle
-            ? fill(dict.ratings.matches, { matches: matches.length, total: rows.length })
-            : fill(dict.ratings.showing, { visible: visible.length, total: rows.length })}
+            ? fill(dict.ratings.matches, {
+                matches: matchCount,
+                total: rows.length,
+              })
+            : fill(dict.ratings.showing, {
+                visible: visible.length,
+                total: activeRows.length,
+              })}
         </p>
       </div>
 
-      {visible.length === 0 ? (
+      {visible.length === 0 && needle ? (
         <div className="rounded-xl border border-dashed border-border bg-surface px-4 py-8 text-center text-sm text-ink-muted">
-          {fill(dict.ratings.noMatch, { query: query.trim() })}{" "}
-          <a href="#submit" className="font-medium text-brand hover:underline">
-            {dict.ratings.addThem}
-          </a>
+          {bannedMatches.length > 0 ? (
+            fill(dict.ratings.noActiveMatch, { query: query.trim() })
+          ) : (
+            <>
+              {fill(dict.ratings.noMatch, { query: query.trim() })}{" "}
+              <a href="#submit" className="font-medium text-brand hover:underline">
+                {dict.ratings.addThem}
+              </a>
+            </>
+          )}
         </div>
-      ) : (
-        <>
-          <ol className="divide-y divide-border/70 rounded-xl border border-border bg-surface shadow-sm md:hidden">
-            {visible.map(({ row, rank }) => (
-              <li
-                key={row.username}
-                className={`flex items-center gap-3 px-3 py-3 ${rowTint(row)}`}
-              >
-                <span className="w-6 shrink-0 text-right text-xs font-semibold tabular-nums text-ink-muted">
-                  {rank}
-                </span>
-                <PlayerAvatar row={row} />
-                <span className="min-w-0 flex-1">
-                  <PlayerIdentity row={row} />
-                  <span className="mt-0.5 block text-xs text-ink-muted">
-                    {formatLastSeen(row.lastOnline, dict.ratings)}
-                  </span>
-                </span>
-                <span className="shrink-0 text-right text-xs tabular-nums">
-                  <span className="block">
-                    <span className="text-ink-muted">{dict.common.blitz} </span>
-                    <span className="font-semibold">
-                      {formatRating(row.blitz, row.error, dict.common.unrated)}
-                    </span>
-                  </span>
-                  <span className="block">
-                    <span className="text-ink-muted">{dict.common.rapid} </span>
-                    <span className="font-semibold">
-                      {formatRating(row.rapid, row.error, dict.common.unrated)}
-                    </span>
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ol>
-
-          <table className="hidden w-full rounded-xl border border-separate border-spacing-0 border-border bg-surface text-left text-sm shadow-sm md:table">
-            <thead>
-              <tr>
-                <th
-                  scope="col"
-                  className={`${STICKY_HEAD_CLASS} w-14 rounded-tl-xl border-b border-border bg-surface px-4 py-3 text-right font-medium text-ink-muted`}
-                >
-                  #
-                </th>
-                {COLUMNS.map((col, index) => {
-                  const active = sortKey === col.key
-                  const last = index === COLUMNS.length - 1
-                  return (
-                    <th
-                      key={col.key}
-                      scope="col"
-                      aria-sort={
-                        active
-                          ? sortDir === "asc"
-                            ? "ascending"
-                            : "descending"
-                          : "none"
-                      }
-                      className={`${STICKY_HEAD_CLASS} border-b border-border bg-surface px-4 py-3 font-medium ${
-                        col.numeric ? "text-right" : ""
-                      } ${last ? "rounded-tr-xl" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleSort(col.key)}
-                        className={`inline-flex items-center gap-1 rounded-md transition hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-                          active ? "text-brand" : ""
-                        }`}
-                      >
-                        {columnLabel(col.key, dict)}
-                        <span
-                          aria-hidden
-                          className={active ? "" : "text-ink-muted opacity-40"}
-                        >
-                          {active ? (sortDir === "asc" ? "↑" : "↓") : "↕"}
-                        </span>
-                      </button>
-                    </th>
-                  )
-                })}
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map(({ row, rank }) => (
-                <tr
-                  key={row.username}
-                  className={`transition hover:bg-brand-muted/30 [&:not(:last-child)>td]:border-b [&>td]:border-border/70 ${rowTint(row)}`}
-                >
-                  <td className="px-4 py-2.5 text-right text-xs font-semibold tabular-nums text-ink-muted">
-                    {rank}
-                  </td>
-                  <td className="px-4 py-2.5">
-                    <span className="flex items-center gap-3">
-                      <PlayerAvatar row={row} />
-                      <PlayerIdentity row={row} />
-                    </span>
-                  </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">
-                    {formatRating(row.blitz, row.error, dict.common.unrated)}
-                  </td>
-                  <td className="px-4 py-2.5 text-right font-semibold tabular-nums">
-                    {formatRating(row.rapid, row.error, dict.common.unrated)}
-                  </td>
-                  <td className="px-4 py-2.5 text-right tabular-nums text-ink-muted">
-                    {formatLastSeen(row.lastOnline, dict.ratings)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
+      ) : visible.length > 0 ? (
+        <RankedPlayers
+          visible={visible}
+          sortKey={sortKey}
+          sortDir={sortDir}
+          onToggleSort={toggleSort}
+        />
+      ) : null}
 
       {!needle && matches.length > INITIAL_VISIBLE ? (
         <div className="mt-3 flex justify-center">
@@ -510,19 +579,51 @@ export function RatingsTable({ rows }: Props) {
           >
             {showAll
               ? fill(dict.ratings.showTop, { count: INITIAL_VISIBLE })
-              : fill(dict.ratings.showAll, { count: rows.length })}
+              : fill(dict.ratings.showAll, { count: activeRows.length })}
           </button>
         </div>
       ) : null}
 
-      {rows.some((r) => r.error) ? (
+      {activeErrorRows.length > 0 ? (
         <p className="mt-3 text-xs text-wood">
           {dict.ratings.missingRatings}{" "}
-          {rows
-            .filter((r) => r.error)
+          {activeErrorRows
             .map((r) => `${r.username} (${r.error})`)
             .join("; ")}
         </p>
+      ) : null}
+
+      {showBanned ? (
+        <div id="banned" className="mt-10">
+          <div className="mb-4">
+            <h3 className="font-display text-lg font-semibold tracking-tight sm:text-xl">
+              {dict.ratings.bannedTitle}
+            </h3>
+            <p className="mt-1 text-sm text-ink-muted">{dict.ratings.bannedLede}</p>
+            <p className="mt-1 text-sm text-ink-muted">
+              {fill(
+                bannedMatches.length === 1
+                  ? dict.ratings.bannedShowing
+                  : dict.ratings.bannedShowingMany,
+                { count: bannedMatches.length },
+              )}
+            </p>
+          </div>
+          <RankedPlayers
+            visible={bannedMatches}
+            sortKey={sortKey}
+            sortDir={sortDir}
+            onToggleSort={toggleSort}
+          />
+          {bannedErrorRows.length > 0 ? (
+            <p className="mt-3 text-xs text-wood">
+              {dict.ratings.missingRatings}{" "}
+              {bannedErrorRows
+                .map((r) => `${r.username} (${r.error})`)
+                .join("; ")}
+            </p>
+          ) : null}
+        </div>
       ) : null}
     </div>
   )
