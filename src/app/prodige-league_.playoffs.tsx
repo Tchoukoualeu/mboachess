@@ -1,0 +1,337 @@
+import { createFileRoute } from "@tanstack/react-router"
+import { LocaleLink } from "@/components/LocaleLink"
+import { PageShell } from "@/components/PageShell"
+import {
+  fill,
+  formatClock,
+  formatWhen,
+  getDictionary,
+  useDictionary,
+  useLocale,
+  useRouteLoaderData,
+  type Locale,
+} from "@/lib/i18n"
+import {
+  formatPlayoffPoints,
+  type ProdigePlayoffMatchView,
+  type ProdigePlayoffPage,
+  type ProdigePlayoffPlayerView,
+} from "@/lib/prodigePlayoffs"
+import { pageHead } from "@/lib/seo"
+import { loadProdigePlayoffs } from "@/server/prodigePlayoffs"
+
+const PATH = "/prodige-league/playoffs"
+
+export function playoffsHead(locale: Locale) {
+  const copy = getDictionary(locale).prodigePlayoffs
+  return pageHead({
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    path: PATH,
+    locale,
+  })
+}
+
+export const Route = createFileRoute("/prodige-league_/playoffs")({
+  head: () => playoffsHead("fr"),
+  loader: () => loadProdigePlayoffs(),
+  component: ProdigePlayoffsPage,
+})
+
+function PlayerMark({
+  player,
+  size = 48,
+}: {
+  player: ProdigePlayoffPlayerView
+  size?: number
+}) {
+  return (
+    <div
+      className="shrink-0 overflow-hidden rounded-full border border-border bg-surface-muted"
+      style={{ width: size, height: size }}
+    >
+      {player.avatarUrl ? (
+        <img
+          src={player.avatarUrl}
+          alt=""
+          width={size}
+          height={size}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <span className="flex h-full w-full items-center justify-center text-sm font-semibold text-ink-muted">
+          {player.username.slice(0, 1).toUpperCase()}
+        </span>
+      )}
+    </div>
+  )
+}
+
+function PlayerSide({
+  player,
+  align,
+  winner,
+}: {
+  player: ProdigePlayoffPlayerView
+  align: "left" | "right"
+  winner: boolean
+}) {
+  const copy = useDictionary().prodigePlayoffs
+  return (
+    <div
+      className={`flex min-w-0 flex-1 items-center gap-3 ${
+        align === "right" ? "flex-row-reverse text-right" : ""
+      }`}
+    >
+      <PlayerMark player={player} />
+      <div className="min-w-0">
+        <LocaleLink
+          to="/prodige-league/player/$username"
+          params={{ username: player.username }}
+          className="block truncate font-medium text-foreground hover:text-brand hover:underline"
+        >
+          {player.username}
+        </LocaleLink>
+        <p className="mt-0.5 text-xs tabular-nums text-ink-muted">
+          {player.rating != null
+            ? fill(copy.elo, { rating: player.rating })
+            : copy.unrated}
+        </p>
+        {winner ? (
+          <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-wood">
+            {copy.winner}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+function MatchCard({ match }: { match: ProdigePlayoffMatchView }) {
+  const copy = useDictionary().prodigePlayoffs
+  const locale = useLocale()
+  const status = copy.status[match.status]
+  const leftWon =
+    match.winner != null &&
+    match.winner.toLowerCase() === match.left.username.toLowerCase()
+  const rightWon =
+    match.winner != null &&
+    match.winner.toLowerCase() === match.right.username.toLowerCase()
+
+  return (
+    <article className="rounded-xl border border-border bg-surface p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-lg font-semibold tracking-tight">
+          {fill(copy.match, { number: match.id })}
+        </h2>
+        <p className="text-xs font-semibold uppercase tracking-wide text-wood">
+          {status}
+        </p>
+      </div>
+
+      <div className="mt-4 flex items-center gap-3">
+        <PlayerSide player={match.left} align="left" winner={leftWon} />
+        <div className="shrink-0 text-center">
+          <p className="font-display text-2xl font-semibold tabular-nums tracking-tight">
+            {formatPlayoffPoints(match.left.points)}
+            <span className="mx-1 text-ink-muted">–</span>
+            {formatPlayoffPoints(match.right.points)}
+          </p>
+          <p className="text-[11px] uppercase tracking-wide text-ink-muted">
+            {copy.points}
+          </p>
+        </div>
+        <PlayerSide player={match.right} align="right" winner={rightWon} />
+      </div>
+
+      <ol className="mt-4 divide-y divide-border border-y border-border">
+        {Array.from({ length: 3 }, (_, index) => {
+          const game = match.games[index]
+          if (!game) {
+            return (
+              <li
+                key={`pending-${index + 1}`}
+                className="flex items-center justify-between gap-3 py-2.5 text-sm text-ink-muted"
+              >
+                <span>{fill(copy.game, { number: index + 1 })}</span>
+                <span>{copy.pending}</span>
+              </li>
+            )
+          }
+          const when = formatClock(game.endTime, locale)
+          return (
+            <li key={game.url} className="py-2.5">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-sm leading-6">
+                  <span className="font-medium text-foreground">
+                    {fill(copy.game, { number: game.number })}
+                  </span>
+                  <span className="mx-2 text-ink-muted">·</span>
+                  <span className="font-medium">{game.white}</span>
+                  {game.whiteRating != null ? (
+                    <span className="text-ink-muted"> ({game.whiteRating})</span>
+                  ) : null}
+                  <span className="mx-2 font-semibold tabular-nums">
+                    {game.score}
+                  </span>
+                  <span className="font-medium">{game.black}</span>
+                  {game.blackRating != null ? (
+                    <span className="text-ink-muted"> ({game.blackRating})</span>
+                  ) : null}
+                  {when ? (
+                    <span className="ml-2 text-ink-muted">{when}</span>
+                  ) : null}
+                </p>
+                <a
+                  href={game.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="shrink-0 text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                >
+                  {copy.viewGame}
+                </a>
+              </div>
+              <p className="mt-1 text-xs tabular-nums text-ink-muted">
+                {fill(copy.afterGame, {
+                  number: game.number,
+                  left: match.left.username,
+                  leftPoints: formatPlayoffPoints(game.leftTotal),
+                  right: match.right.username,
+                  rightPoints: formatPlayoffPoints(game.rightTotal),
+                })}
+              </p>
+            </li>
+          )
+        })}
+      </ol>
+    </article>
+  )
+}
+
+export function ProdigePlayoffsPage() {
+  const copy = useDictionary().prodigePlayoffs
+  const locale = useLocale()
+  const board = useRouteLoaderData<ProdigePlayoffPage>()
+  const startLabel = formatWhen(board.startUnix, locale)
+  const notice = board.noticeCode ? copy[board.noticeCode] : null
+  const gamesPlayed = board.matches.reduce(
+    (total, match) => total + match.games.length,
+    0,
+  )
+
+  return (
+    <PageShell>
+      <header className="mb-8">
+        <p className="mb-4">
+          <LocaleLink
+            to="/prodige-league"
+            activeOptions={{ exact: true }}
+            className="text-sm text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {copy.back}
+          </LocaleLink>
+        </p>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-wood">
+          {copy.kicker}
+        </p>
+        <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+          {copy.title}
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-foreground">
+          {copy.lede}
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">
+          {fill(copy.rules, {
+            games: board.gamesPerMatch,
+            minutes: board.minutes,
+          })}
+        </p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
+          {fill(copy.update, {
+            start: startLabel ?? "",
+            games: gamesPlayed,
+          })}
+        </p>
+      </header>
+
+      {notice ? (
+        <p className="mb-6 rounded-xl border border-border bg-surface-muted px-4 py-3 text-sm text-foreground">
+          {notice}
+        </p>
+      ) : null}
+
+      <section aria-labelledby="standings-heading" className="mb-10">
+        <h2
+          id="standings-heading"
+          className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
+        >
+          {copy.standings}
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
+          {copy.standingsLede}
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+          <table className="w-full min-w-[32rem] text-left text-sm">
+            <thead className="bg-surface-muted text-xs uppercase tracking-wide text-ink-muted">
+              <tr>
+                <th className="px-3 py-2 font-medium">#</th>
+                <th className="px-3 py-2 font-medium">{copy.player}</th>
+                <th className="px-3 py-2 text-right font-medium">{copy.points}</th>
+                <th className="px-3 py-2 text-right font-medium">{copy.played}</th>
+                <th className="px-3 py-2 text-right font-medium">{copy.wins}</th>
+                <th className="px-3 py-2 text-right font-medium">{copy.draws}</th>
+                <th className="px-3 py-2 text-right font-medium">{copy.losses}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {board.standings.map((row) => (
+                <tr key={row.username} className="border-t border-border">
+                  <td className="px-3 py-2.5 font-mono tabular-nums text-ink-muted">
+                    {row.rank}
+                  </td>
+                  <td className="px-3 py-2.5">
+                    <LocaleLink
+                      to="/prodige-league/player/$username"
+                      params={{ username: row.username }}
+                      className="font-medium text-foreground hover:text-brand hover:underline"
+                    >
+                      {row.username}
+                    </LocaleLink>
+                  </td>
+                  <td className="px-3 py-2.5 text-right font-semibold tabular-nums">
+                    {formatPlayoffPoints(row.points)}
+                  </td>
+                  <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">
+                    {row.played}
+                  </td>
+                  <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">
+                    {row.wins}
+                  </td>
+                  <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">
+                    {row.draws}
+                  </td>
+                  <td className="px-3 py-2.5 text-right tabular-nums text-ink-muted">
+                    {row.losses}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-ink-muted">{copy.legend}</p>
+      </section>
+
+      <section aria-labelledby="matches-heading" className="space-y-4">
+        <h2
+          id="matches-heading"
+          className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
+        >
+          {copy.matches}
+        </h2>
+        {board.matches.map((match) => (
+          <MatchCard key={match.id} match={match} />
+        ))}
+      </section>
+    </PageShell>
+  )
+}

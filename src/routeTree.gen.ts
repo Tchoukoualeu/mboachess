@@ -41,6 +41,7 @@ import { Route as EnRatingSpeedRunRouteImport } from './app/en.rating-speed-run'
 import { Route as EnTopCameroonChessPlayersRouteImport } from './app/en.top-cameroon-chess-players'
 import { Route as EnTopPlayersRouteImport } from './app/en.top-players'
 import { Route as MerchIdRouteImport } from './app/merch_.$id'
+import { Route as ProdigeLeaguePlayoffsRouteImport } from './app/prodige-league_.playoffs'
 import { Route as ProdigeLeagueRewardsRouteImport } from './app/prodige-league_.rewards'
 import { Route as RatingSpeedRunIndexRouteImport } from './app/rating-speed-run.index'
 import { Route as RatingSpeedRunIdRouteImport } from './app/rating-speed-run.$id'
@@ -51,6 +52,7 @@ import { Route as ApiCronEloSnapshotsRouteImport } from './app/api/cron/elo-snap
 import { Route as ApiRatingSpeedRunCreateRouteImport } from './app/api/rating-speed-run/create'
 import { Route as ApiRatingSpeedRunJoinRouteImport } from './app/api/rating-speed-run/join'
 import { Route as EnMerchIdRouteImport } from './app/en.merch_.$id'
+import { Route as EnProdigeLeaguePlayoffsRouteImport } from './app/en.prodige-league_.playoffs'
 import { Route as EnProdigeLeagueRewardsRouteImport } from './app/en.prodige-league_.rewards'
 import { Route as EnRatingSpeedRunIndexRouteImport } from './app/en.rating-speed-run.index'
 import { Route as EnRatingSpeedRunIdRouteImport } from './app/en.rating-speed-run.$id'
@@ -223,6 +225,11 @@ const MerchIdRoute = MerchIdRouteImport.update({
   path: '/merch/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProdigeLeaguePlayoffsRoute = ProdigeLeaguePlayoffsRouteImport.update({
+  id: '/prodige-league_/playoffs',
+  path: '/prodige-league/playoffs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProdigeLeagueRewardsRoute = ProdigeLeagueRewardsRouteImport.update({
   id: '/prodige-league_/rewards',
   path: '/prodige-league/rewards',
@@ -271,6 +278,11 @@ const ApiRatingSpeedRunJoinRoute = ApiRatingSpeedRunJoinRouteImport.update({
 const EnMerchIdRoute = EnMerchIdRouteImport.update({
   id: '/merch_/$id',
   path: '/merch/$id',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnProdigeLeaguePlayoffsRoute = EnProdigeLeaguePlayoffsRouteImport.update({
+  id: '/prodige-league_/playoffs',
+  path: '/prodige-league/playoffs',
   getParentRoute: () => EnRoute,
 } as any)
 const EnProdigeLeagueRewardsRoute = EnProdigeLeagueRewardsRouteImport.update({
@@ -358,6 +370,7 @@ export interface FileRoutesByFullPath {
   '/en/top-cameroon-chess-players': typeof EnTopCameroonChessPlayersRoute
   '/en/top-players': typeof EnTopPlayersRoute
   '/merch/$id': typeof MerchIdRoute
+  '/prodige-league/playoffs': typeof ProdigeLeaguePlayoffsRoute
   '/prodige-league/rewards': typeof ProdigeLeagueRewardsRoute
   '/rating-speed-run/$id': typeof RatingSpeedRunIdRoute
   '/tournaments/$id': typeof TournamentsIdRoute
@@ -369,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/api/rating-speed-run/create': typeof ApiRatingSpeedRunCreateRoute
   '/api/rating-speed-run/join': typeof ApiRatingSpeedRunJoinRoute
   '/en/merch/$id': typeof EnMerchIdRoute
+  '/en/prodige-league/playoffs': typeof EnProdigeLeaguePlayoffsRoute
   '/en/prodige-league/rewards': typeof EnProdigeLeagueRewardsRoute
   '/en/rating-speed-run/$id': typeof EnRatingSpeedRunIdRoute
   '/en/tournaments/$id': typeof EnTournamentsIdRoute
@@ -409,6 +423,7 @@ export interface FileRoutesByTo {
   '/en/top-cameroon-chess-players': typeof EnTopCameroonChessPlayersRoute
   '/en/top-players': typeof EnTopPlayersRoute
   '/merch/$id': typeof MerchIdRoute
+  '/prodige-league/playoffs': typeof ProdigeLeaguePlayoffsRoute
   '/prodige-league/rewards': typeof ProdigeLeagueRewardsRoute
   '/rating-speed-run/$id': typeof RatingSpeedRunIdRoute
   '/tournaments/$id': typeof TournamentsIdRoute
@@ -420,6 +435,7 @@ export interface FileRoutesByTo {
   '/api/rating-speed-run/create': typeof ApiRatingSpeedRunCreateRoute
   '/api/rating-speed-run/join': typeof ApiRatingSpeedRunJoinRoute
   '/en/merch/$id': typeof EnMerchIdRoute
+  '/en/prodige-league/playoffs': typeof EnProdigeLeaguePlayoffsRoute
   '/en/prodige-league/rewards': typeof EnProdigeLeagueRewardsRoute
   '/en/rating-speed-run/$id': typeof EnRatingSpeedRunIdRoute
   '/en/tournaments/$id': typeof EnTournamentsIdRoute
@@ -464,6 +480,7 @@ export interface FileRoutesById {
   '/en/top-cameroon-chess-players': typeof EnTopCameroonChessPlayersRoute
   '/en/top-players': typeof EnTopPlayersRoute
   '/merch_/$id': typeof MerchIdRoute
+  '/prodige-league_/playoffs': typeof ProdigeLeaguePlayoffsRoute
   '/prodige-league_/rewards': typeof ProdigeLeagueRewardsRoute
   '/rating-speed-run/$id': typeof RatingSpeedRunIdRoute
   '/tournaments/$id': typeof TournamentsIdRoute
@@ -475,6 +492,7 @@ export interface FileRoutesById {
   '/api/rating-speed-run/create': typeof ApiRatingSpeedRunCreateRoute
   '/api/rating-speed-run/join': typeof ApiRatingSpeedRunJoinRoute
   '/en/merch_/$id': typeof EnMerchIdRoute
+  '/en/prodige-league_/playoffs': typeof EnProdigeLeaguePlayoffsRoute
   '/en/prodige-league_/rewards': typeof EnProdigeLeagueRewardsRoute
   '/en/rating-speed-run/$id': typeof EnRatingSpeedRunIdRoute
   '/en/tournaments/$id': typeof EnTournamentsIdRoute
@@ -520,6 +538,7 @@ export interface FileRouteTypes {
     | '/en/top-cameroon-chess-players'
     | '/en/top-players'
     | '/merch/$id'
+    | '/prodige-league/playoffs'
     | '/prodige-league/rewards'
     | '/rating-speed-run/$id'
     | '/tournaments/$id'
@@ -531,6 +550,7 @@ export interface FileRouteTypes {
     | '/api/rating-speed-run/create'
     | '/api/rating-speed-run/join'
     | '/en/merch/$id'
+    | '/en/prodige-league/playoffs'
     | '/en/prodige-league/rewards'
     | '/en/rating-speed-run/$id'
     | '/en/tournaments/$id'
@@ -571,6 +591,7 @@ export interface FileRouteTypes {
     | '/en/top-cameroon-chess-players'
     | '/en/top-players'
     | '/merch/$id'
+    | '/prodige-league/playoffs'
     | '/prodige-league/rewards'
     | '/rating-speed-run/$id'
     | '/tournaments/$id'
@@ -582,6 +603,7 @@ export interface FileRouteTypes {
     | '/api/rating-speed-run/create'
     | '/api/rating-speed-run/join'
     | '/en/merch/$id'
+    | '/en/prodige-league/playoffs'
     | '/en/prodige-league/rewards'
     | '/en/rating-speed-run/$id'
     | '/en/tournaments/$id'
@@ -625,6 +647,7 @@ export interface FileRouteTypes {
     | '/en/top-cameroon-chess-players'
     | '/en/top-players'
     | '/merch_/$id'
+    | '/prodige-league_/playoffs'
     | '/prodige-league_/rewards'
     | '/rating-speed-run/$id'
     | '/tournaments/$id'
@@ -636,6 +659,7 @@ export interface FileRouteTypes {
     | '/api/rating-speed-run/create'
     | '/api/rating-speed-run/join'
     | '/en/merch_/$id'
+    | '/en/prodige-league_/playoffs'
     | '/en/prodige-league_/rewards'
     | '/en/rating-speed-run/$id'
     | '/en/tournaments/$id'
@@ -670,6 +694,7 @@ export interface RootRouteChildren {
   ApiSubmitTournamentRoute: typeof ApiSubmitTournamentRoute
   ApiSubmitUsernameRoute: typeof ApiSubmitUsernameRoute
   MerchIdRoute: typeof MerchIdRoute
+  ProdigeLeaguePlayoffsRoute: typeof ProdigeLeaguePlayoffsRoute
   ProdigeLeagueRewardsRoute: typeof ProdigeLeagueRewardsRoute
   TournamentsIdRoute: typeof TournamentsIdRoute
   TournamentsPastOnlineRoute: typeof TournamentsPastOnlineRoute
@@ -907,6 +932,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MerchIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prodige-league_/playoffs': {
+      id: '/prodige-league_/playoffs'
+      path: '/prodige-league/playoffs'
+      fullPath: '/prodige-league/playoffs'
+      preLoaderRoute: typeof ProdigeLeaguePlayoffsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/prodige-league_/rewards': {
       id: '/prodige-league_/rewards'
       path: '/prodige-league/rewards'
@@ -975,6 +1007,13 @@ declare module '@tanstack/react-router' {
       path: '/merch/$id'
       fullPath: '/en/merch/$id'
       preLoaderRoute: typeof EnMerchIdRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/prodige-league_/playoffs': {
+      id: '/en/prodige-league_/playoffs'
+      path: '/prodige-league/playoffs'
+      fullPath: '/en/prodige-league/playoffs'
+      preLoaderRoute: typeof EnProdigeLeaguePlayoffsRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/prodige-league_/rewards': {
@@ -1076,6 +1115,7 @@ interface EnRouteChildren {
   EnTopPlayersRoute: typeof EnTopPlayersRoute
   EnIndexRoute: typeof EnIndexRoute
   EnMerchIdRoute: typeof EnMerchIdRoute
+  EnProdigeLeaguePlayoffsRoute: typeof EnProdigeLeaguePlayoffsRoute
   EnProdigeLeagueRewardsRoute: typeof EnProdigeLeagueRewardsRoute
   EnTournamentsIdRoute: typeof EnTournamentsIdRoute
   EnTournamentsPastOnlineRoute: typeof EnTournamentsPastOnlineRoute
@@ -1097,6 +1137,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnTopPlayersRoute: EnTopPlayersRoute,
   EnIndexRoute: EnIndexRoute,
   EnMerchIdRoute: EnMerchIdRoute,
+  EnProdigeLeaguePlayoffsRoute: EnProdigeLeaguePlayoffsRoute,
   EnProdigeLeagueRewardsRoute: EnProdigeLeagueRewardsRoute,
   EnTournamentsIdRoute: EnTournamentsIdRoute,
   EnTournamentsPastOnlineRoute: EnTournamentsPastOnlineRoute,
@@ -1143,6 +1184,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSubmitTournamentRoute: ApiSubmitTournamentRoute,
   ApiSubmitUsernameRoute: ApiSubmitUsernameRoute,
   MerchIdRoute: MerchIdRoute,
+  ProdigeLeaguePlayoffsRoute: ProdigeLeaguePlayoffsRoute,
   ProdigeLeagueRewardsRoute: ProdigeLeagueRewardsRoute,
   TournamentsIdRoute: TournamentsIdRoute,
   TournamentsPastOnlineRoute: TournamentsPastOnlineRoute,
