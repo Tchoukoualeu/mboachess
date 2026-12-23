@@ -1,6 +1,10 @@
 import { createServerFn } from "@tanstack/react-start"
 import { getSubmittedUsernames } from "@/lib/chesscomUsernames"
-import { type PlayerLookupResult, fetchPlayerSnapshot } from "@/lib/chesscom"
+import {
+  type PlayerLookupResult,
+  fetchPlayerSnapshot,
+  isClosedChesscomAccount,
+} from "@/lib/chesscom"
 import { topByRating } from "@/lib/ratingLeaders"
 import { mergeFollowedUsernames } from "@/lib/trackedPlayers"
 
@@ -60,11 +64,14 @@ export const loadHomeData = createServerFn({ method: "GET" }).handler(
       fetchPlayerSnapshot,
     )
     sortByRapidDesc(rows)
+    const activeRows = rows.filter(
+      (row) => !isClosedChesscomAccount(row.accountStatus),
+    )
 
     return {
       rows,
-      blitzLeader: topByRating(rows, "blitz"),
-      rapidLeader: topByRating(rows, "rapid"),
+      blitzLeader: topByRating(activeRows, "blitz"),
+      rapidLeader: topByRating(activeRows, "rapid"),
     }
   },
 )

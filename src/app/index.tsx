@@ -7,7 +7,7 @@ import { PageShell } from "@/components/PageShell"
 import { RatingLeaders } from "@/components/RatingLeaders"
 import { RatingsTable } from "@/components/RatingsTable"
 import { SubmitUsernameForm } from "@/components/SubmitUsernameForm"
-import { ONLINE_WITHIN_SEC } from "@/lib/chesscom"
+import { isClosedChesscomAccount, ONLINE_WITHIN_SEC } from "@/lib/chesscom"
 import { fill, getDictionary, useDictionary, useRouteLoaderData, type Locale } from "@/lib/i18n"
 import { pageHead, webPageJsonLd } from "@/lib/seo"
 import { loadHomeData } from "@/server/home"
@@ -60,7 +60,10 @@ export function Home() {
   const dict = useDictionary().home
   const { rows, blitzLeader, rapidLeader } =
     useRouteLoaderData<Awaited<ReturnType<typeof loadHomeData>>>()
-  const onlineCount = rows.filter((row) => row.online).length
+  const activeRows = rows.filter(
+    (row) => !isClosedChesscomAccount(row.accountStatus),
+  )
+  const onlineCount = activeRows.filter((row) => row.online).length
 
   const stats = [
     { label: dict.playersTracked, value: rows.length },
@@ -130,7 +133,7 @@ export function Home() {
 
       <PageShell className="pt-0 sm:pt-0">
         <div className="relative -mt-10 mb-12 sm:-mt-12">
-          <OnlineNowBox rows={rows} />
+          <OnlineNowBox rows={activeRows} />
         </div>
 
         <section
@@ -146,7 +149,7 @@ export function Home() {
             })}
           />
           <RatingsTable rows={rows} />
-          <EloDistributionChart rows={rows} />
+          <EloDistributionChart rows={activeRows} />
         </section>
 
         <section aria-labelledby="leaders-heading" className="mb-12">
@@ -155,7 +158,7 @@ export function Home() {
             title={dict.leadersTitle}
             description={dict.leadersDescription}
           />
-          <RatingLeaders rows={rows} />
+          <RatingLeaders rows={activeRows} />
         </section>
 
         <section aria-labelledby="explore-heading" className="mb-12">

@@ -158,6 +158,13 @@ export const fr = {
     showTop: "Afficher les {count} premiers",
     showAll: "Afficher les {count} joueurs",
     missingRatings: "Certains classements manquent :",
+    bannedTitle: "Comptes bannis",
+    bannedLede:
+      "Chess.com a fermé ces comptes. Ils restent listés ici, hors du classement principal.",
+    bannedShowing: "{count} compte fermé",
+    bannedShowingMany: "{count} comptes fermés",
+    noActiveMatch:
+      "Aucun joueur actif ne correspond à « {query} ». Voir les comptes bannis ci-dessous.",
     closed: "Fermé",
     closedFairPlay: "Fermé (fair-play)",
     closedTitle: "Chess.com a fermé ce compte",
