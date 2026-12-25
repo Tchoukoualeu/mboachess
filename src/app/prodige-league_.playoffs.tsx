@@ -160,7 +160,10 @@ function MatchCard({ match }: { match: ProdigePlayoffMatchView }) {
           }
           const when = formatClock(game.endTime, locale)
           return (
-            <li key={game.url} className="py-2.5">
+            <li
+              key={game.url ?? `forfeit-${match.id}-${game.number}`}
+              className="py-2.5"
+            >
               <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm leading-6">
                   <span className="font-medium text-foreground">
@@ -178,18 +181,23 @@ function MatchCard({ match }: { match: ProdigePlayoffMatchView }) {
                   {game.blackRating != null ? (
                     <span className="text-ink-muted"> ({game.blackRating})</span>
                   ) : null}
+                  {game.forfeit ? (
+                    <span className="ml-2 text-ink-muted">{copy.forfeit}</span>
+                  ) : null}
                   {when ? (
                     <span className="ml-2 text-ink-muted">{when}</span>
                   ) : null}
                 </p>
-                <a
-                  href={game.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="shrink-0 text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
-                >
-                  {copy.viewGame}
-                </a>
+                {game.url ? (
+                  <a
+                    href={game.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="shrink-0 text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                  >
+                    {copy.viewGame}
+                  </a>
+                ) : null}
               </div>
               <p className="mt-1 text-xs tabular-nums text-ink-muted">
                 {fill(copy.afterGame, {

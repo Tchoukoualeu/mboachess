@@ -5,6 +5,8 @@ import {
   loadProdigePlayerProfile,
   type ProdigePlayerProfile,
 } from "@/lib/prodigeArenaResults"
+import { loadProdigePlayoffPlayer } from "@/lib/prodigePlayoffResults"
+import type { ProdigePlayoffPlayerMatch } from "@/lib/prodigePlayoffs"
 
 export type ProdigePlayerPageData = ProdigePlayerProfile & {
   avatarUrl: string | null
@@ -12,6 +14,7 @@ export type ProdigePlayerPageData = ProdigePlayerProfile & {
   rapid: number | null
   blitz: number | null
   bullet: number | null
+  playoff: ProdigePlayoffPlayerMatch | null
 }
 
 export const loadProdigePlayer = createServerFn({ method: "GET" })
@@ -23,7 +26,10 @@ export const loadProdigePlayer = createServerFn({ method: "GET" })
     const profile = await loadProdigePlayerProfile(username)
     if (!profile) return null
 
-    const snapshot = await fetchPlayerSnapshot(profile.username).catch(() => null)
+    const [snapshot, playoff] = await Promise.all([
+      fetchPlayerSnapshot(profile.username).catch(() => null),
+      loadProdigePlayoffPlayer(profile.username).catch(() => null),
+    ])
     return {
       ...profile,
       avatarUrl: snapshot?.avatarUrl ?? null,
@@ -31,5 +37,6 @@ export const loadProdigePlayer = createServerFn({ method: "GET" })
       rapid: snapshot?.rapid ?? null,
       blitz: snapshot?.blitz ?? null,
       bullet: snapshot?.bullet ?? null,
+      playoff,
     }
   })

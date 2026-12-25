@@ -3,6 +3,7 @@ import { LocaleLink } from "@/components/LocaleLink"
 import { PageShell } from "@/components/PageShell"
 import {
   fill,
+  formatClock,
   getDictionary,
   useDictionary,
   useLocale,
@@ -10,6 +11,7 @@ import {
   type Locale,
 } from "@/lib/i18n"
 import { formatArenaDate } from "@/lib/prodigeArenaSchedule"
+import { formatPlayoffPoints } from "@/lib/prodigePlayoffs"
 import { pageHead } from "@/lib/seo"
 import type { ProdigePlayerGameResult } from "@/lib/prodigeArenaResults"
 import {
@@ -194,7 +196,7 @@ export function ProdigePlayerPage() {
           </div>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-muted">
-          {copy.lede}
+          {player.playoff ? copy.ledePlayoff : copy.lede}
           {player.banned ? ` ${copy.bannedNote}` : ""}
           {player.withdrew ? ` ${copy.withdrewNote}` : ""}
         </p>
@@ -240,6 +242,109 @@ export function ProdigePlayerPage() {
       </section>
 
       <div className="space-y-10">
+        {player.playoff ? (
+          <section aria-labelledby="playoff-heading">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-wood">
+                  {copy.playoff}
+                </p>
+                <h2
+                  id="playoff-heading"
+                  className="font-display mt-1 text-xl font-semibold tracking-tight sm:text-2xl"
+                >
+                  <LocaleLink
+                    to="/prodige-league/playoffs"
+                    className="underline decoration-transparent underline-offset-2 hover:text-brand hover:decoration-brand"
+                  >
+                    {fill(copy.playoffMatch, { number: player.playoff.matchId })}
+                  </LocaleLink>
+                </h2>
+              </div>
+              <p className="text-sm tabular-nums text-ink-muted">
+                {fill(copy.playoffScore, {
+                  points: formatPlayoffPoints(player.playoff.points),
+                  opponentPoints: formatPlayoffPoints(
+                    player.playoff.opponentPoints,
+                  ),
+                  opponent: player.playoff.opponent,
+                })}
+                {" · "}
+                {fill(copy.record, {
+                  wins: player.playoff.wins,
+                  draws: player.playoff.draws,
+                  losses: player.playoff.losses,
+                })}
+                {player.playoff.won ? ` · ${dict.prodigePlayoffs.winner}` : ""}
+              </p>
+            </div>
+
+            <ol className="mt-4 divide-y divide-border border-y border-border">
+              {player.playoff.games.map((game) => {
+                const when = formatClock(game.endTime, locale)
+                return (
+                  <li
+                    key={game.url ?? `forfeit-${game.number}`}
+                    className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4"
+                  >
+                    <span className="w-8 shrink-0 font-mono text-xs tabular-nums text-ink-muted">
+                      {game.number}
+                    </span>
+                    <p className="min-w-0 flex-1 text-sm leading-6">
+                      <span
+                        className={`mr-2 inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${resultBadgeClass(game.result)}`}
+                      >
+                        {resultLabel(game.result)}
+                      </span>
+                      <span className="font-semibold tabular-nums">
+                        {game.score}
+                      </span>
+                      {game.forfeit ? (
+                        <span className="ml-2 text-ink-muted">
+                          {game.result === "win"
+                            ? copy.playoffForfeit
+                            : copy.playoffForfeitLoss}{" "}
+                        </span>
+                      ) : (
+                        <span className="ml-2 text-ink-muted">
+                          {game.color === "white" ? copy.white : copy.black}
+                          {game.rating != null ? ` (${game.rating})` : ""}
+                          {copy.against}
+                        </span>
+                      )}
+                      <LocaleLink
+                        to="/prodige-league/player/$username"
+                        params={{ username: game.opponent }}
+                        className="font-medium text-foreground underline decoration-transparent underline-offset-2 hover:text-brand hover:decoration-brand"
+                      >
+                        {game.opponent}
+                      </LocaleLink>
+                      {game.opponentRating != null && !game.forfeit ? (
+                        <span className="text-ink-muted">
+                          {` (${game.opponentRating})`}
+                        </span>
+                      ) : null}
+                      {when ? (
+                        <span className="ml-2 text-ink-muted">{when}</span>
+                      ) : null}
+                    </p>
+                    {game.url ? (
+                      <a
+                        href={game.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="shrink-0 text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                      >
+                        {arenaCopy.viewGame}
+                      </a>
+                    ) : null}
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+        ) : null}
+
         {player.arenas.map((arena) => {
           const dateLabel = formatArenaDate(arena.date, locale)
           return (
