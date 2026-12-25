@@ -612,6 +612,13 @@ export const en = {
       "Prodige League profile for {username}: {points} points, {arenas} arenas, {games} games.",
     metaDescriptionFallback: "Prodige League profile for {username}.",
     lede: "Points, results, and games from the qualification arenas already played.",
+    ledePlayoff:
+      "Points, results, and games from the qualification arenas, and from the second-phase match.",
+    playoff: "Second phase",
+    playoffMatch: "Match {number}",
+    playoffScore: "{points} – {opponentPoints} vs {opponent}",
+    playoffForfeit: "Opponent did not show up",
+    playoffForfeitLoss: "Did not show up",
     bannedNote:
       "This player is banned: their points do not count toward the top 16.",
     withdrewNote:

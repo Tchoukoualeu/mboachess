@@ -13,6 +13,8 @@ import {
   type ProdigePlayoffMatchStatus,
   type ProdigePlayoffMatchView,
   type ProdigePlayoffPage,
+  type ProdigePlayoffPlayerGame,
+  type ProdigePlayoffPlayerMatch,
   type ProdigePlayoffPlayerView,
   type ProdigePlayoffStandingView,
 } from "./prodigePlayoffs"
@@ -570,5 +572,84 @@ export async function loadProdigePlayoffResults(): Promise<ProdigePlayoffPage> {
       return pageFromStored(stored, "stale")
     }
     return buildPage([], cards, "loadFailed")
+  }
+}
+
+function resultFromPoints(points: number): ProdigePlayoffGameResult {
+  if (points === 1) return "win"
+  if (points === 0.5) return "draw"
+  return "loss"
+}
+
+function playoffGamesForPlayer(
+  match: ProdigePlayoffMatchView,
+  side: "left" | "right",
+): ProdigePlayoffPlayerGame[] {
+  const player = side === "left" ? match.left : match.right
+  const opponent = side === "left" ? match.right : match.left
+  return match.games.map((game) => {
+    const points = side === "left" ? game.leftPoints : game.rightPoints
+    if (game.forfeit) {
+      return {
+        number: game.number,
+        url: null,
+        endTime: null,
+        color: null,
+        rating: player.rating,
+        opponent: opponent.username,
+        opponentRating: opponent.rating,
+        score: points === 1 ? "1–0" : "0–1",
+        result: resultFromPoints(points),
+        forfeit: true,
+      }
+    }
+    const playerIsWhite =
+      game.white.toLowerCase() === player.username.toLowerCase()
+    return {
+      number: game.number,
+      url: game.url,
+      endTime: game.endTime,
+      color: playerIsWhite ? "white" : "black",
+      rating: playerIsWhite ? game.whiteRating : game.blackRating,
+      opponent: opponent.username,
+      opponentRating: playerIsWhite ? game.blackRating : game.whiteRating,
+      score: game.score,
+      result: resultFromPoints(points),
+      forfeit: false,
+    }
+  })
+}
+
+/** Playoff match for one player, read from the saved second-phase snapshot. */
+export async function loadProdigePlayoffPlayer(
+  usernameRaw: string,
+): Promise<ProdigePlayoffPlayerMatch | null> {
+  const key = usernameRaw.trim().toLowerCase()
+  if (!key) return null
+  const page = await loadProdigePlayoffResults()
+  const match = page.matches.find(
+    (entry) =>
+      entry.left.username.toLowerCase() === key ||
+      entry.right.username.toLowerCase() === key,
+  )
+  if (!match || match.games.length === 0) return null
+
+  const side = match.left.username.toLowerCase() === key ? "left" : "right"
+  const player = side === "left" ? match.left : match.right
+  const opponent = side === "left" ? match.right : match.left
+  const games = playoffGamesForPlayer(match, side)
+  return {
+    matchId: match.id,
+    opponent: opponent.username,
+    opponentRating: opponent.rating,
+    points: player.points,
+    opponentPoints: opponent.points,
+    wins: games.filter((game) => game.result === "win").length,
+    draws: games.filter((game) => game.result === "draw").length,
+    losses: games.filter((game) => game.result === "loss").length,
+    won:
+      match.winner != null &&
+      match.winner.toLowerCase() === player.username.toLowerCase(),
+    games,
   }
 }

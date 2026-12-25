@@ -120,6 +120,32 @@ export type ProdigePlayoffPage = {
   standings: ProdigePlayoffStandingView[]
 }
 
+export type ProdigePlayoffPlayerGame = {
+  number: number
+  url: string | null
+  endTime: number | null
+  color: "white" | "black" | null
+  rating: number | null
+  opponent: string
+  opponentRating: number | null
+  score: string
+  result: ProdigePlayoffGameResult
+  forfeit: boolean
+}
+
+export type ProdigePlayoffPlayerMatch = {
+  matchId: number
+  opponent: string
+  opponentRating: number | null
+  points: number
+  opponentPoints: number
+  wins: number
+  draws: number
+  losses: number
+  won: boolean
+  games: ProdigePlayoffPlayerGame[]
+}
+
 export function playoffUsernames(): string[] {
   return PRODIGE_PLAYOFF_MATCHES.flatMap((match) => [
     match.left.username,
