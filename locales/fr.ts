@@ -813,7 +813,7 @@ export const fr = {
     rules:
       "Chaque match se joue en {games} parties de {minutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Le score du match se met à jour après chaque partie terminée.",
     update:
-      "Les parties comptent à partir du {start}. Parties déjà enregistrées : {games}. Les résultats viennent de Chess.com et se mettent à jour à chaque visite.",
+      "Les parties comptent à partir du {start}. Parties enregistrées : {games}. Chaque partie jouée renvoie vers Chess.com.",
     standings: "Points",
     standingsLede:
       "Classement des six joueurs selon les points marqués dans leurs matchs.",
@@ -828,6 +828,7 @@ export const fr = {
     match: "Match n°{number}",
     game: "Partie {number}",
     pending: "À jouer",
+    forfeit: "Adversaire absent",
     afterGame:
       "Après la partie {number} : {left} {leftPoints} – {rightPoints} {right}",
     elo: "{rating} Elo",
@@ -841,10 +842,10 @@ export const fr = {
       tied: "Égalité",
     },
     saveFailed:
-      "Résultats Chess.com affichés. L'enregistrement en base a échoué.",
+      "Les résultats n'ont pas pu être enregistrés en base.",
     stale:
-      "Chess.com n'a pas répondu. Résultats enregistrés lors d'une visite précédente.",
-    loadFailed: "Les parties n'ont pas pu être chargées depuis Chess.com.",
+      "Résultats enregistrés lors d'une visite précédente.",
+    loadFailed: "Les parties enregistrées n'ont pas pu être chargées.",
   },
   speedRun: {
     metaTitle: "Course au classement | mboachess",

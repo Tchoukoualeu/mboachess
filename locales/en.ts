@@ -802,7 +802,7 @@ export const en = {
     rules:
       "Each match is {games} games of {minutes} minutes. A win is 1 point, a draw ½, a loss 0. The match score updates after every finished game.",
     update:
-      "Games count from {start}. Games already saved: {games}. Results come from Chess.com and refresh on each visit.",
+      "Games count from {start}. Games saved: {games}. Each played game links to Chess.com.",
     standings: "Points",
     standingsLede: "The six players ranked by points scored in their matches.",
     player: "Player",
@@ -816,6 +816,7 @@ export const en = {
     match: "Match {number}",
     game: "Game {number}",
     pending: "To play",
+    forfeit: "Opponent did not show up",
     afterGame:
       "After game {number}: {left} {leftPoints} – {rightPoints} {right}",
     elo: "{rating} Elo",
@@ -829,10 +830,10 @@ export const en = {
       tied: "Tied",
     },
     saveFailed:
-      "Chess.com results are shown. Saving them to the database failed.",
+      "The results could not be saved to the database.",
     stale:
-      "Chess.com did not respond. Showing results saved on an earlier visit.",
-    loadFailed: "Games could not be loaded from Chess.com.",
+      "Showing results saved on an earlier visit.",
+    loadFailed: "Saved games could not be loaded.",
   },
   speedRun: {
     metaTitle: "Rating speed run | mboachess",

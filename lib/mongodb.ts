@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import { Db, MongoClient, type MongoClientOptions } from "mongodb";
 
 const options: MongoClientOptions = {
@@ -6,6 +7,33 @@ const options: MongoClientOptions = {
 
 let client: MongoClient | undefined;
 let clientPromise: Promise<MongoClient> | undefined;
+let dnsReady: Promise<void> | undefined;
+
+function mongoSrvHost(uri: string): string | null {
+  if (!uri.startsWith("mongodb+srv://")) return null;
+  const host = uri.split("@")[1]?.split("/")[0]?.split("?")[0]?.trim();
+  return host || null;
+}
+
+/** Some local resolvers fail Atlas SRV lookups; fall back to public DNS. */
+async function prepareMongoDns(): Promise<void> {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) return;
+  const host = mongoSrvHost(uri);
+  if (!host) return;
+  const name = `_mongodb._tcp.${host}`;
+  try {
+    await dns.promises.resolveSrv(name);
+  } catch {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    await dns.promises.resolveSrv(name);
+  }
+}
+
+function ensureMongoDns(): Promise<void> {
+  if (!dnsReady) dnsReady = prepareMongoDns();
+  return dnsReady;
+}
 
 function getClientPromise(): Promise<MongoClient> | null {
   const uri = process.env.MONGODB_URI;
@@ -32,6 +60,7 @@ export function isMongoConfigured(): boolean {
 }
 
 export async function getDb(): Promise<Db | null> {
+  await ensureMongoDns();
   const p = getClientPromise();
   if (!p) return null;
   const c = await p;

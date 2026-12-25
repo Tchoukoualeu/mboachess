@@ -1,6 +1,7 @@
 import { CHESSCOM_USER_AGENT, fetchPlayerSnapshot } from "./chesscom"
 import { getDb, isMongoConfigured } from "./mongodb"
 import {
+  PRODIGE_PLAYOFF_FORFEITS,
   PRODIGE_PLAYOFF_GAMES,
   PRODIGE_PLAYOFF_MATCHES,
   PRODIGE_PLAYOFF_MINUTES,
@@ -18,7 +19,6 @@ import {
 
 const COLLECTION = "prodige_league_playoffs"
 const STORE_ID = "2026-phase-2"
-const CACHE_MS = 30_000
 
 const DRAW_RESULTS = new Set([
   "agreed",
@@ -57,21 +57,25 @@ type StoredGame = {
   black: StoredSide
 }
 
-type StoredPlayoffs = {
-  id: string
-  games: StoredGame[]
-  syncedAt: Date
-}
-
-type PlayerCard = {
+type StoredPlayer = {
   username: string
   rating: number | null
   avatarUrl: string | null
 }
 
+type StoredPlayoffs = {
+  id: string
+  games: StoredGame[]
+  players: StoredPlayer[]
+  complete: boolean
+  syncedAt: Date
+}
+
+type PlayerCard = StoredPlayer
+
 type PlayoffSeed = (typeof PRODIGE_PLAYOFF_MATCHES)[number]["left"]
 
-let cache: { at: number; page: ProdigePlayoffPage } | null = null
+let completePage: ProdigePlayoffPage | null = null
 
 function headers(): HeadersInit {
   return { "User-Agent": CHESSCOM_USER_AGENT, Accept: "application/json" }
@@ -257,16 +261,91 @@ function gamesForMatch(
 ): StoredGame[] {
   const left = usernameKey(leftUsername)
   const right = usernameKey(rightUsername)
-  return games
-    .filter((game) => {
+  return games.filter((game) => {
+    const white = usernameKey(game.white.username)
+    const black = usernameKey(game.black.username)
+    return (
+      (white === left && black === right) ||
+      (white === right && black === left)
+    )
+  })
+}
+
+function matchGamesOnly(games: StoredGame[]): StoredGame[] {
+  return games.filter((game) =>
+    PRODIGE_PLAYOFF_MATCHES.some((seed) => {
+      const left = usernameKey(seed.left.username)
+      const right = usernameKey(seed.right.username)
       const white = usernameKey(game.white.username)
       const black = usernameKey(game.black.username)
       return (
         (white === left && black === right) ||
         (white === right && black === left)
       )
+    }),
+  )
+}
+
+function isCompleteSnapshot(games: StoredGame[]): boolean {
+  return PRODIGE_PLAYOFF_MATCHES.every(
+    (seed) => scheduledGames(seed, games).length === PRODIGE_PLAYOFF_GAMES,
+  )
+}
+
+function cardsFromPlayers(
+  players: StoredPlayer[] | undefined,
+): Map<string, PlayerCard> {
+  const cards = new Map<string, PlayerCard>()
+  for (const player of players ?? []) {
+    if (!player?.username) continue
+    cards.set(usernameKey(player.username), {
+      username: player.username,
+      rating: typeof player.rating === "number" ? player.rating : null,
+      avatarUrl: player.avatarUrl ?? null,
     })
-    .slice(0, PRODIGE_PLAYOFF_GAMES)
+  }
+  return cards
+}
+
+function playersFromCards(cards: Map<string, PlayerCard>): StoredPlayer[] {
+  return playoffUsernames().map((username) => {
+    const card = cards.get(usernameKey(username))
+    return {
+      username: card?.username || username,
+      rating: card?.rating ?? null,
+      avatarUrl: card?.avatarUrl ?? null,
+    }
+  })
+}
+
+function forfeitsForMatch(matchId: number) {
+  return PRODIGE_PLAYOFF_FORFEITS.filter((forfeit) => forfeit.matchId === matchId)
+}
+
+function scheduledGames(
+  seed: (typeof PRODIGE_PLAYOFF_MATCHES)[number],
+  games: StoredGame[],
+): Array<StoredGame | { forfeitWinner: string }> {
+  const chessGames = gamesForMatch(
+    games,
+    seed.left.username,
+    seed.right.username,
+  )
+  const forfeits = forfeitsForMatch(seed.id)
+  const scheduled: Array<StoredGame | { forfeitWinner: string }> = []
+  let chessIndex = 0
+  for (let gameNumber = 1; gameNumber <= PRODIGE_PLAYOFF_GAMES; gameNumber += 1) {
+    const forfeit = forfeits.find((entry) => entry.gameNumber === gameNumber)
+    if (forfeit) {
+      scheduled.push({ forfeitWinner: forfeit.winner })
+      continue
+    }
+    const chessGame = chessGames[chessIndex]
+    if (!chessGame) break
+    scheduled.push(chessGame)
+    chessIndex += 1
+  }
+  return scheduled
 }
 
 function matchStatus(
@@ -285,14 +364,33 @@ function buildMatch(
   games: StoredGame[],
   cards: Map<string, PlayerCard>,
 ): ProdigePlayoffMatchView {
-  const matchGames = gamesForMatch(
-    games,
-    seed.left.username,
-    seed.right.username,
-  )
+  const matchGames = scheduledGames(seed, games)
   let leftTotal = 0
   let rightTotal = 0
   const views: ProdigePlayoffGameView[] = matchGames.map((game, index) => {
+    if ("forfeitWinner" in game) {
+      const leftWon =
+        usernameKey(game.forfeitWinner) === usernameKey(seed.left.username)
+      const leftPoints = leftWon ? 1 : 0
+      const rightPoints = leftWon ? 0 : 1
+      leftTotal += leftPoints
+      rightTotal += rightPoints
+      return {
+        number: index + 1,
+        url: null,
+        endTime: null,
+        white: seed.left.displayName,
+        black: seed.right.displayName,
+        whiteRating: null,
+        blackRating: null,
+        score: leftWon ? "1–0" : "0–1",
+        leftPoints,
+        rightPoints,
+        leftTotal,
+        rightTotal,
+        forfeit: true,
+      }
+    }
     const leftIsWhite =
       usernameKey(game.white.username) === usernameKey(seed.left.username)
     const leftResult = outcome(
@@ -318,6 +416,7 @@ function buildMatch(
       rightPoints,
       leftTotal,
       rightTotal,
+      forfeit: false,
     }
   })
 
@@ -389,51 +488,87 @@ function buildPage(
   }
 }
 
+function normalizeStored(doc: StoredPlayoffs | null): StoredPlayoffs | null {
+  if (!doc || !Array.isArray(doc.games)) return null
+  return {
+    id: STORE_ID,
+    games: doc.games,
+    players: Array.isArray(doc.players) ? doc.players : [],
+    complete: Boolean(doc.complete) || isCompleteSnapshot(doc.games),
+    syncedAt: doc.syncedAt instanceof Date ? doc.syncedAt : new Date(0),
+  }
+}
+
 async function readStored(): Promise<StoredPlayoffs | null> {
   if (!isMongoConfigured()) return null
   const db = await getDb()
   if (!db) return null
-  return db.collection<StoredPlayoffs>(COLLECTION).findOne({ id: STORE_ID })
+  const doc = await db.collection<StoredPlayoffs>(COLLECTION).findOne({ id: STORE_ID })
+  return normalizeStored(doc)
 }
 
-async function writeStored(games: StoredGame[]): Promise<void> {
-  if (!isMongoConfigured()) return
+async function writeStored(
+  games: StoredGame[],
+  players: StoredPlayer[],
+): Promise<void> {
+  if (!isMongoConfigured()) {
+    throw new Error("mongo-unconfigured")
+  }
   const db = await getDb()
-  if (!db) return
+  if (!db) throw new Error("mongo-unavailable")
+  const complete = isCompleteSnapshot(games)
   await db.collection<StoredPlayoffs>(COLLECTION).updateOne(
     { id: STORE_ID },
-    { $set: { id: STORE_ID, games, syncedAt: new Date() } },
+    {
+      $set: {
+        id: STORE_ID,
+        games,
+        players,
+        complete,
+        syncedAt: new Date(),
+      },
+    },
     { upsert: true },
   )
 }
 
+function pageFromStored(
+  stored: StoredPlayoffs,
+  noticeCode: ProdigePlayoffPage["noticeCode"],
+): ProdigePlayoffPage {
+  return buildPage(stored.games, cardsFromPlayers(stored.players), noticeCode)
+}
+
+/** Finished playoffs are served from memory or the database. Chess.com is used only to fill a missing snapshot. */
 export async function loadProdigePlayoffResults(): Promise<ProdigePlayoffPage> {
-  if (cache && Date.now() - cache.at < CACHE_MS) return cache.page
+  if (completePage) return completePage
+
+  const stored = await readStored().catch(() => null)
+  if (stored?.complete) {
+    completePage = pageFromStored(stored, null)
+    return completePage
+  }
 
   const cards = await loadPlayerCards().catch(
     () => new Map<string, PlayerCard>(),
   )
 
   try {
-    const games = await fetchPlayoffGames()
+    const games = matchGamesOnly(await fetchPlayoffGames())
+    const players = playersFromCards(cards)
     let noticeCode: ProdigePlayoffPage["noticeCode"] = null
     try {
-      await writeStored(games)
+      await writeStored(games, players)
     } catch {
       noticeCode = "saveFailed"
     }
     const page = buildPage(games, cards, noticeCode)
-    cache = { at: Date.now(), page }
+    if (!noticeCode && isCompleteSnapshot(games)) completePage = page
     return page
   } catch {
-    const stored = await readStored().catch(() => null)
-    if (stored?.games) {
-      const page = buildPage(stored.games, cards, "stale")
-      cache = { at: Date.now(), page }
-      return page
+    if (stored?.games.length) {
+      return pageFromStored(stored, "stale")
     }
-    const page = buildPage([], cards, "loadFailed")
-    cache = { at: Date.now(), page }
-    return page
+    return buildPage([], cards, "loadFailed")
   }
 }

@@ -45,6 +45,21 @@ export const PRODIGE_PLAYOFF_MATCHES: readonly ProdigePlayoffMatchSeed[] = [
   },
 ]
 
+export type ProdigePlayoffForfeit = {
+  matchId: number
+  gameNumber: number
+  winner: string
+}
+
+/** Official results that were not played on Chess.com. */
+export const PRODIGE_PLAYOFF_FORFEITS: readonly ProdigePlayoffForfeit[] = [
+  {
+    matchId: 2,
+    gameNumber: 1,
+    winner: "nmsisriser1570",
+  },
+]
+
 export type ProdigePlayoffGameResult = "win" | "draw" | "loss"
 
 export type ProdigePlayoffPlayerView = {
@@ -57,7 +72,7 @@ export type ProdigePlayoffPlayerView = {
 
 export type ProdigePlayoffGameView = {
   number: number
-  url: string
+  url: string | null
   endTime: number | null
   white: string
   black: string
@@ -68,6 +83,7 @@ export type ProdigePlayoffGameView = {
   rightPoints: number
   leftTotal: number
   rightTotal: number
+  forfeit: boolean
 }
 
 export type ProdigePlayoffMatchStatus = "upcoming" | "in_progress" | "finished" | "tied"
