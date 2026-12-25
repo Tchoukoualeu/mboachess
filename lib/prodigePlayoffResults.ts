@@ -246,7 +246,9 @@ function playerView(
   cards: Map<string, PlayerCard>,
   points: number,
 ): ProdigePlayoffPlayerView {
-  const card = cards.get(usernameKey(seed.username))
+  const card =
+    cards.get(usernameKey(seed.username)) ??
+    cards.get(usernameKey(seed.displayName))
   return {
     username: seed.displayName,
     rating: card?.rating ?? seed.rating,
@@ -300,20 +302,33 @@ function cardsFromPlayers(
   const cards = new Map<string, PlayerCard>()
   for (const player of players ?? []) {
     if (!player?.username) continue
-    cards.set(usernameKey(player.username), {
+    const card = {
       username: player.username,
       rating: typeof player.rating === "number" ? player.rating : null,
       avatarUrl: player.avatarUrl ?? null,
-    })
+    }
+    cards.set(usernameKey(player.username), card)
+    cards.set(usernameKey(playoffDisplayName(player.username)), card)
   }
   return cards
+}
+
+function storedPlayersNeedRefresh(players: StoredPlayer[]): boolean {
+  const cards = cardsFromPlayers(players)
+  const missingPlayer = playoffUsernames().some(
+    (username) => !cards.has(usernameKey(username)),
+  )
+  if (missingPlayer) return true
+  return playoffUsernames().every(
+    (username) => !cards.get(usernameKey(username))?.avatarUrl,
+  )
 }
 
 function playersFromCards(cards: Map<string, PlayerCard>): StoredPlayer[] {
   return playoffUsernames().map((username) => {
     const card = cards.get(usernameKey(username))
     return {
-      username: card?.username || username,
+      username,
       rating: card?.rating ?? null,
       avatarUrl: card?.avatarUrl ?? null,
     }
@@ -541,14 +556,31 @@ function pageFromStored(
   return buildPage(stored.games, cardsFromPlayers(stored.players), noticeCode)
 }
 
+async function withPlayerCards(stored: StoredPlayoffs): Promise<StoredPlayoffs> {
+  if (!storedPlayersNeedRefresh(stored.players)) return stored
+  const cards = await loadPlayerCards().catch(
+    () => new Map<string, PlayerCard>(),
+  )
+  if (cards.size === 0) return stored
+  const players = playersFromCards(cards)
+  try {
+    await writeStored(stored.games, players)
+  } catch {
+    // Serve the fetched cards even if the snapshot cannot be updated.
+  }
+  return { ...stored, players }
+}
+
 /** Finished playoffs are served from memory or the database. Chess.com is used only to fill a missing snapshot. */
 export async function loadProdigePlayoffResults(): Promise<ProdigePlayoffPage> {
   if (completePage) return completePage
 
   const stored = await readStored().catch(() => null)
   if (stored?.complete) {
-    completePage = pageFromStored(stored, null)
-    return completePage
+    const filled = await withPlayerCards(stored)
+    const page = pageFromStored(filled, null)
+    if (!storedPlayersNeedRefresh(filled.players)) completePage = page
+    return page
   }
 
   const cards = await loadPlayerCards().catch(
@@ -565,11 +597,17 @@ export async function loadProdigePlayoffResults(): Promise<ProdigePlayoffPage> {
       noticeCode = "saveFailed"
     }
     const page = buildPage(games, cards, noticeCode)
-    if (!noticeCode && isCompleteSnapshot(games)) completePage = page
+    if (
+      !noticeCode &&
+      isCompleteSnapshot(games) &&
+      !storedPlayersNeedRefresh(players)
+    ) {
+      completePage = page
+    }
     return page
   } catch {
     if (stored?.games.length) {
-      return pageFromStored(stored, "stale")
+      return pageFromStored(await withPlayerCards(stored), "stale")
     }
     return buildPage([], cards, "loadFailed")
   }
