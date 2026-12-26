@@ -805,13 +805,15 @@ export const en = {
     back: "← Prodige League",
     kicker: "Second phase",
     title: "The matches",
-    lede: "Six players paid the admission fee to continue. They play three matches.",
+    lede: "Six players paid the admission fee to continue. They play three matches. Black_Tekson and tearofchess then play three games for 4th place, because only four players move on.",
     rules:
-      "Each match is {games} games of {minutes} minutes. A win is 1 point, a draw ½, a loss 0. The match score updates after every finished game.",
+      "Each match is {games} games of {minutes} minutes. A win is 1 point, a draw ½, a loss 0. The 4th-place match is three games. The score updates after every finished game.",
     update:
       "Games count from {start}. Games saved: {games}. Each played game links to Chess.com.",
     standings: "Points",
-    standingsLede: "The six players ranked by points scored in their matches.",
+    standingsLede:
+      "The six players ranked by points scored, including the 4th-place match.",
+    qualified: "The top {count} players continue to the next stage.",
     player: "Player",
     points: "Pts",
     played: "P",
@@ -821,6 +823,7 @@ export const en = {
     legend: "P games, W wins, D draws, L losses. A win is 1, a draw is ½.",
     matches: "Matches",
     match: "Match {number}",
+    fourthMatch: "4th-place match",
     game: "Game {number}",
     pending: "To play",
     forfeit: "Opponent did not show up",

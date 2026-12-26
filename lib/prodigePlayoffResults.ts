@@ -1,6 +1,7 @@
 import { CHESSCOM_USER_AGENT, fetchPlayerSnapshot } from "./chesscom"
 import { getDb, isMongoConfigured } from "./mongodb"
 import {
+  PRODIGE_PLAYOFF_EXTRA_GAMES,
   PRODIGE_PLAYOFF_FORFEITS,
   PRODIGE_PLAYOFF_GAMES,
   PRODIGE_PLAYOFF_MATCHES,
@@ -260,12 +261,11 @@ function playerView(
 
 function gamesForMatch(
   games: StoredGame[],
-  leftUsername: string,
-  rightUsername: string,
+  seed: (typeof PRODIGE_PLAYOFF_MATCHES)[number],
 ): StoredGame[] {
-  const left = usernameKey(leftUsername)
-  const right = usernameKey(rightUsername)
-  return games.filter((game) => {
+  const left = usernameKey(seed.left.username)
+  const right = usernameKey(seed.right.username)
+  const paired = games.filter((game) => {
     const white = usernameKey(game.white.username)
     const black = usernameKey(game.black.username)
     return (
@@ -273,6 +273,28 @@ function gamesForMatch(
       (white === right && black === left)
     )
   })
+  if (!seed.gameUrls) return paired
+  const byUrl = new Map(paired.map((game) => [game.url, game]))
+  return seed.gameUrls
+    .map((url) => byUrl.get(url))
+    .filter((game): game is StoredGame => Boolean(game))
+}
+
+function withOfficialGames(games: StoredGame[]): StoredGame[] {
+  const byUrl = new Map(games.map((game) => [game.url, game]))
+  for (const extra of PRODIGE_PLAYOFF_EXTRA_GAMES) {
+    if (!byUrl.has(extra.url)) byUrl.set(extra.url, extra)
+  }
+  return [...byUrl.values()].sort((a, b) => {
+    const left = a.endTime ?? 0
+    const right = b.endTime ?? 0
+    return left - right
+  })
+}
+
+function missingOfficialGames(games: StoredGame[]): boolean {
+  const urls = new Set(games.map((game) => game.url))
+  return PRODIGE_PLAYOFF_EXTRA_GAMES.some((game) => !urls.has(game.url))
 }
 
 function matchGamesOnly(games: StoredGame[]): StoredGame[] {
@@ -292,7 +314,7 @@ function matchGamesOnly(games: StoredGame[]): StoredGame[] {
 
 function isCompleteSnapshot(games: StoredGame[]): boolean {
   return PRODIGE_PLAYOFF_MATCHES.every(
-    (seed) => scheduledGames(seed, games).length === PRODIGE_PLAYOFF_GAMES,
+    (seed) => scheduledGames(seed, games).length === seed.games,
   )
 }
 
@@ -343,15 +365,11 @@ function scheduledGames(
   seed: (typeof PRODIGE_PLAYOFF_MATCHES)[number],
   games: StoredGame[],
 ): Array<StoredGame | { forfeitWinner: string }> {
-  const chessGames = gamesForMatch(
-    games,
-    seed.left.username,
-    seed.right.username,
-  )
+  const chessGames = gamesForMatch(games, seed)
   const forfeits = forfeitsForMatch(seed.id)
   const scheduled: Array<StoredGame | { forfeitWinner: string }> = []
   let chessIndex = 0
-  for (let gameNumber = 1; gameNumber <= PRODIGE_PLAYOFF_GAMES; gameNumber += 1) {
+  for (let gameNumber = 1; gameNumber <= seed.games; gameNumber += 1) {
     const forfeit = forfeits.find((entry) => entry.gameNumber === gameNumber)
     if (forfeit) {
       scheduled.push({ forfeitWinner: forfeit.winner })
@@ -367,11 +385,12 @@ function scheduledGames(
 
 function matchStatus(
   gamesPlayed: number,
+  gamesPerMatch: number,
   leftPoints: number,
   rightPoints: number,
 ): ProdigePlayoffMatchStatus {
   if (gamesPlayed === 0) return "upcoming"
-  if (gamesPlayed < PRODIGE_PLAYOFF_GAMES) return "in_progress"
+  if (gamesPlayed < gamesPerMatch) return "in_progress"
   if (leftPoints === rightPoints) return "tied"
   return "finished"
 }
@@ -437,7 +456,7 @@ function buildMatch(
     }
   })
 
-  const status = matchStatus(views.length, leftTotal, rightTotal)
+  const status = matchStatus(views.length, seed.games, leftTotal, rightTotal)
   const left = playerView(seed.left, cards, leftTotal)
   const right = playerView(seed.right, cards, rightTotal)
   const winner =
@@ -447,13 +466,22 @@ function buildMatch(
         : right.username
       : null
 
-  return { id: seed.id, status, left, right, games: views, winner }
+  return {
+    id: seed.id,
+    gamesPerMatch: seed.games,
+    status,
+    left,
+    right,
+    games: views,
+    winner,
+  }
 }
 
 function buildStandings(
   matches: ProdigePlayoffMatchView[],
 ): ProdigePlayoffStandingView[] {
-  const rows = matches.flatMap((match) => {
+  const byPlayer = new Map<string, ProdigePlayoffStandingView>()
+  for (const match of matches) {
     const tally = (player: ProdigePlayoffPlayerView, side: "left" | "right") => {
       let wins = 0
       let draws = 0
@@ -464,19 +492,24 @@ function buildStandings(
         else if (points === 0.5) draws += 1
         else losses += 1
       }
-      return {
+      const key = player.username.toLowerCase()
+      const current = byPlayer.get(key)
+      byPlayer.set(key, {
+        rank: 0,
         username: player.username,
         rating: player.rating,
         avatarUrl: player.avatarUrl,
-        points: player.points,
-        played: match.games.length,
-        wins,
-        draws,
-        losses,
-      }
+        points: (current?.points ?? 0) + player.points,
+        played: (current?.played ?? 0) + match.games.length,
+        wins: (current?.wins ?? 0) + wins,
+        draws: (current?.draws ?? 0) + draws,
+        losses: (current?.losses ?? 0) + losses,
+      })
     }
-    return [tally(match.left, "left"), tally(match.right, "right")]
-  })
+    tally(match.left, "left")
+    tally(match.right, "right")
+  }
+  const rows = [...byPlayer.values()]
 
   rows.sort((a, b) => {
     if (b.points !== a.points) return b.points - a.points
@@ -493,7 +526,7 @@ function buildPage(
   noticeCode: ProdigePlayoffPage["noticeCode"],
 ): ProdigePlayoffPage {
   const matches = PRODIGE_PLAYOFF_MATCHES.map((seed) =>
-    buildMatch(seed, games, cards),
+    buildMatch(seed, withOfficialGames(games), cards),
   )
   return {
     startUnix: PRODIGE_PLAYOFF_START_UNIX,
@@ -511,7 +544,9 @@ function normalizeStored(doc: StoredPlayoffs | null): StoredPlayoffs | null {
     id: STORE_ID,
     games: doc.games,
     players: Array.isArray(doc.players) ? doc.players : [],
-    complete: Boolean(doc.complete) || isCompleteSnapshot(doc.games),
+    complete:
+      (Boolean(doc.complete) || isCompleteSnapshot(doc.games)) &&
+      isCompleteSnapshot(withOfficialGames(doc.games)),
     syncedAt: doc.syncedAt instanceof Date ? doc.syncedAt : new Date(0),
   }
 }
@@ -533,7 +568,7 @@ async function writeStored(
   }
   const db = await getDb()
   if (!db) throw new Error("mongo-unavailable")
-  const complete = isCompleteSnapshot(games)
+  const complete = isCompleteSnapshot(withOfficialGames(games))
   await db.collection<StoredPlayoffs>(COLLECTION).updateOne(
     { id: STORE_ID },
     {
@@ -554,6 +589,23 @@ function pageFromStored(
   noticeCode: ProdigePlayoffPage["noticeCode"],
 ): ProdigePlayoffPage {
   return buildPage(stored.games, cardsFromPlayers(stored.players), noticeCode)
+}
+
+async function withOfficialStoredGames(
+  stored: StoredPlayoffs,
+): Promise<StoredPlayoffs> {
+  if (!missingOfficialGames(stored.games)) return stored
+  const games = withOfficialGames(stored.games)
+  try {
+    await writeStored(games, stored.players)
+  } catch {
+    // Serve the official extra games even if the snapshot cannot be updated.
+  }
+  return {
+    ...stored,
+    games,
+    complete: isCompleteSnapshot(games),
+  }
 }
 
 async function withPlayerCards(stored: StoredPlayoffs): Promise<StoredPlayoffs> {
@@ -577,7 +629,8 @@ export async function loadProdigePlayoffResults(): Promise<ProdigePlayoffPage> {
 
   const stored = await readStored().catch(() => null)
   if (stored?.complete) {
-    const filled = await withPlayerCards(stored)
+    const withGames = await withOfficialStoredGames(stored)
+    const filled = await withPlayerCards(withGames)
     const page = pageFromStored(filled, null)
     if (!storedPlayersNeedRefresh(filled.players)) completePage = page
     return page
@@ -588,7 +641,7 @@ export async function loadProdigePlayoffResults(): Promise<ProdigePlayoffPage> {
   )
 
   try {
-    const games = matchGamesOnly(await fetchPlayoffGames())
+    const games = withOfficialGames(matchGamesOnly(await fetchPlayoffGames()))
     const players = playersFromCards(cards)
     let noticeCode: ProdigePlayoffPage["noticeCode"] = null
     try {
@@ -607,7 +660,10 @@ export async function loadProdigePlayoffResults(): Promise<ProdigePlayoffPage> {
     return page
   } catch {
     if (stored?.games.length) {
-      return pageFromStored(await withPlayerCards(stored), "stale")
+      return pageFromStored(
+        await withPlayerCards(await withOfficialStoredGames(stored)),
+        "stale",
+      )
     }
     return buildPage([], cards, "loadFailed")
   }
@@ -658,20 +714,11 @@ function playoffGamesForPlayer(
   })
 }
 
-/** Playoff match for one player, read from the saved second-phase snapshot. */
-export async function loadProdigePlayoffPlayer(
-  usernameRaw: string,
-): Promise<ProdigePlayoffPlayerMatch | null> {
-  const key = usernameRaw.trim().toLowerCase()
-  if (!key) return null
-  const page = await loadProdigePlayoffResults()
-  const match = page.matches.find(
-    (entry) =>
-      entry.left.username.toLowerCase() === key ||
-      entry.right.username.toLowerCase() === key,
-  )
-  if (!match || match.games.length === 0) return null
-
+function playerMatchFromView(
+  match: ProdigePlayoffMatchView,
+  key: string,
+): ProdigePlayoffPlayerMatch | null {
+  if (match.games.length === 0) return null
   const side = match.left.username.toLowerCase() === key ? "left" : "right"
   const player = side === "left" ? match.left : match.right
   const opponent = side === "left" ? match.right : match.left
@@ -690,4 +737,21 @@ export async function loadProdigePlayoffPlayer(
       match.winner.toLowerCase() === player.username.toLowerCase(),
     games,
   }
+}
+
+/** Playoff matches for one player, read from the saved second-phase snapshot. */
+export async function loadProdigePlayoffPlayer(
+  usernameRaw: string,
+): Promise<ProdigePlayoffPlayerMatch[]> {
+  const key = usernameRaw.trim().toLowerCase()
+  if (!key) return []
+  const page = await loadProdigePlayoffResults()
+  return page.matches
+    .filter(
+      (entry) =>
+        entry.left.username.toLowerCase() === key ||
+        entry.right.username.toLowerCase() === key,
+    )
+    .map((match) => playerMatchFromView(match, key))
+    .filter((match): match is ProdigePlayoffPlayerMatch => match != null)
 }

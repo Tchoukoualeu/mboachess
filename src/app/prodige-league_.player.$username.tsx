@@ -11,7 +11,10 @@ import {
   type Locale,
 } from "@/lib/i18n"
 import { formatArenaDate } from "@/lib/prodigeArenaSchedule"
-import { formatPlayoffPoints } from "@/lib/prodigePlayoffs"
+import {
+  formatPlayoffPoints,
+  PRODIGE_PLAYOFF_FOURTH_PLACE_MATCH_ID,
+} from "@/lib/prodigePlayoffs"
 import { pageHead } from "@/lib/seo"
 import type { ProdigePlayerGameResult } from "@/lib/prodigeArenaResults"
 import {
@@ -196,7 +199,7 @@ export function ProdigePlayerPage() {
           </div>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-muted">
-          {player.playoff ? copy.ledePlayoff : copy.lede}
+          {player.playoffs.length > 0 ? copy.ledePlayoff : copy.lede}
           {player.banned ? ` ${copy.bannedNote}` : ""}
           {player.withdrew ? ` ${copy.withdrewNote}` : ""}
         </p>
@@ -242,49 +245,52 @@ export function ProdigePlayerPage() {
       </section>
 
       <div className="space-y-10">
-        {player.playoff ? (
-          <section aria-labelledby="playoff-heading">
+        {player.playoffs.map((playoff) => (
+          <section
+            key={playoff.matchId}
+            aria-labelledby={`playoff-heading-${playoff.matchId}`}
+          >
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-wood">
                   {copy.playoff}
                 </p>
                 <h2
-                  id="playoff-heading"
+                  id={`playoff-heading-${playoff.matchId}`}
                   className="font-display mt-1 text-xl font-semibold tracking-tight sm:text-2xl"
                 >
                   <LocaleLink
                     to="/prodige-league/playoffs"
                     className="underline decoration-transparent underline-offset-2 hover:text-brand hover:decoration-brand"
                   >
-                    {fill(copy.playoffMatch, { number: player.playoff.matchId })}
+                    {playoff.matchId === PRODIGE_PLAYOFF_FOURTH_PLACE_MATCH_ID
+                      ? dict.prodigePlayoffs.fourthMatch
+                      : fill(copy.playoffMatch, { number: playoff.matchId })}
                   </LocaleLink>
                 </h2>
               </div>
               <p className="text-sm tabular-nums text-ink-muted">
                 {fill(copy.playoffScore, {
-                  points: formatPlayoffPoints(player.playoff.points),
-                  opponentPoints: formatPlayoffPoints(
-                    player.playoff.opponentPoints,
-                  ),
-                  opponent: player.playoff.opponent,
+                  points: formatPlayoffPoints(playoff.points),
+                  opponentPoints: formatPlayoffPoints(playoff.opponentPoints),
+                  opponent: playoff.opponent,
                 })}
                 {" · "}
                 {fill(copy.record, {
-                  wins: player.playoff.wins,
-                  draws: player.playoff.draws,
-                  losses: player.playoff.losses,
+                  wins: playoff.wins,
+                  draws: playoff.draws,
+                  losses: playoff.losses,
                 })}
-                {player.playoff.won ? ` · ${dict.prodigePlayoffs.winner}` : ""}
+                {playoff.won ? ` · ${dict.prodigePlayoffs.winner}` : ""}
               </p>
             </div>
 
             <ol className="mt-4 divide-y divide-border border-y border-border">
-              {player.playoff.games.map((game) => {
+              {playoff.games.map((game) => {
                 const when = formatClock(game.endTime, locale)
                 return (
                   <li
-                    key={game.url ?? `forfeit-${game.number}`}
+                    key={game.url ?? `forfeit-${playoff.matchId}-${game.number}`}
                     className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4"
                   >
                     <span className="w-8 shrink-0 font-mono text-xs tabular-nums text-ink-muted">
@@ -343,7 +349,7 @@ export function ProdigePlayerPage() {
               })}
             </ol>
           </section>
-        ) : null}
+        ))}
 
         {player.arenas.map((arena) => {
           const dateLabel = formatArenaDate(arena.date, locale)

@@ -15,18 +15,23 @@ export type ProdigePlayoffSeed = {
 
 export type ProdigePlayoffMatchSeed = {
   id: number
+  games: number
   left: ProdigePlayoffSeed
   right: ProdigePlayoffSeed
+  /** When set, only these Chess.com games count, in this order. */
+  gameUrls?: readonly string[]
 }
 
 export const PRODIGE_PLAYOFF_MATCHES: readonly ProdigePlayoffMatchSeed[] = [
   {
     id: 1,
+    games: PRODIGE_PLAYOFF_GAMES,
     left: { username: "julien_youmbi", displayName: "Julien_Youmbi", rating: 1224 },
     right: { username: "has_vegas", displayName: "HAS_VEGAS", rating: 2115 },
   },
   {
     id: 2,
+    games: PRODIGE_PLAYOFF_GAMES,
     left: {
       username: "nmsisriser1570",
       displayName: "Nmsisriser1570",
@@ -40,10 +45,29 @@ export const PRODIGE_PLAYOFF_MATCHES: readonly ProdigePlayoffMatchSeed[] = [
   },
   {
     id: 3,
+    games: PRODIGE_PLAYOFF_GAMES,
     left: { username: "wettwaters", displayName: "wettwaters", rating: 2008 },
     right: { username: "tearofchess", displayName: "tearofchess", rating: 1525 },
   },
+  {
+    id: 4,
+    games: PRODIGE_PLAYOFF_GAMES,
+    left: {
+      username: "black_tekson",
+      displayName: "Black_Tekson",
+      rating: 2359,
+    },
+    right: { username: "tearofchess", displayName: "tearofchess", rating: 1525 },
+    gameUrls: [
+      "https://www.chess.com/game/live/190909331180",
+      "https://www.chess.com/game/live/190910158710",
+      "https://www.chess.com/game/live/190910754932",
+    ],
+  },
 ]
+
+export const PRODIGE_PLAYOFF_FOURTH_PLACE_MATCH_ID = 4
+export const PRODIGE_QUALIFIED_COUNT = 4
 
 export type ProdigePlayoffForfeit = {
   matchId: number
@@ -57,6 +81,39 @@ export const PRODIGE_PLAYOFF_FORFEITS: readonly ProdigePlayoffForfeit[] = [
     matchId: 2,
     gameNumber: 1,
     winner: "nmsisriser1570",
+  },
+]
+
+export type ProdigePlayoffOfficialGame = {
+  url: string
+  endTime: number
+  timeControl: string
+  white: { username: string; rating: number; result: string }
+  black: { username: string; rating: number; result: string }
+}
+
+/** Fourth-place playoff games between Black_Tekson and tearofchess. */
+export const PRODIGE_PLAYOFF_EXTRA_GAMES: readonly ProdigePlayoffOfficialGame[] = [
+  {
+    url: "https://www.chess.com/game/live/190909331180",
+    endTime: 1798321522,
+    timeControl: "900",
+    white: { username: "tearofchess", rating: 1538, result: "checkmated" },
+    black: { username: "Black_Tekson", rating: 2365, result: "win" },
+  },
+  {
+    url: "https://www.chess.com/game/live/190910158710",
+    endTime: 1798322000,
+    timeControl: "900",
+    white: { username: "Black_Tekson", rating: 2365, result: "win" },
+    black: { username: "tearofchess", rating: 1538, result: "resigned" },
+  },
+  {
+    url: "https://www.chess.com/game/live/190910754932",
+    endTime: 1798322907,
+    timeControl: "900",
+    white: { username: "tearofchess", rating: 1538, result: "resigned" },
+    black: { username: "Black_Tekson", rating: 2365, result: "win" },
   },
 ]
 
@@ -90,6 +147,7 @@ export type ProdigePlayoffMatchStatus = "upcoming" | "in_progress" | "finished" 
 
 export type ProdigePlayoffMatchView = {
   id: number
+  gamesPerMatch: number
   status: ProdigePlayoffMatchStatus
   left: ProdigePlayoffPlayerView
   right: ProdigePlayoffPlayerView
@@ -147,10 +205,14 @@ export type ProdigePlayoffPlayerMatch = {
 }
 
 export function playoffUsernames(): string[] {
-  return PRODIGE_PLAYOFF_MATCHES.flatMap((match) => [
-    match.left.username,
-    match.right.username,
-  ])
+  return [
+    ...new Set(
+      PRODIGE_PLAYOFF_MATCHES.flatMap((match) => [
+        match.left.username,
+        match.right.username,
+      ]),
+    ),
+  ]
 }
 
 export function playoffDisplayName(username: string): string {
