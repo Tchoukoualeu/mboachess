@@ -13,6 +13,8 @@ import {
 } from "@/lib/i18n"
 import {
   formatPlayoffPoints,
+  PRODIGE_PLAYOFF_FOURTH_PLACE_MATCH_ID,
+  PRODIGE_QUALIFIED_COUNT,
   type ProdigePlayoffMatchView,
   type ProdigePlayoffPage,
   type ProdigePlayoffPlayerView,
@@ -122,7 +124,9 @@ function MatchCard({ match }: { match: ProdigePlayoffMatchView }) {
     <article className="rounded-xl border border-border bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-semibold tracking-tight">
-          {fill(copy.match, { number: match.id })}
+          {match.id === PRODIGE_PLAYOFF_FOURTH_PLACE_MATCH_ID
+            ? copy.fourthMatch
+            : fill(copy.match, { number: match.id })}
         </h2>
         <p className="text-xs font-semibold uppercase tracking-wide text-wood">
           {status}
@@ -145,7 +149,7 @@ function MatchCard({ match }: { match: ProdigePlayoffMatchView }) {
       </div>
 
       <ol className="mt-4 divide-y divide-border border-y border-border">
-        {Array.from({ length: 3 }, (_, index) => {
+        {Array.from({ length: match.gamesPerMatch }, (_, index) => {
           const game = match.games[index]
           if (!game) {
             return (
@@ -327,6 +331,9 @@ export function ProdigePlayoffsPage() {
           </table>
         </div>
         <p className="mt-2 text-xs text-ink-muted">{copy.legend}</p>
+        <p className="mt-1 text-xs text-ink-muted">
+          {fill(copy.qualified, { count: PRODIGE_QUALIFIED_COUNT })}
+        </p>
       </section>
 
       <section aria-labelledby="matches-heading" className="space-y-4">

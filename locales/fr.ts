@@ -816,14 +816,15 @@ export const fr = {
     back: "← Prodige League",
     kicker: "Deuxième partie",
     title: "Les matchs",
-    lede: "Six joueurs ont réglé les frais d'admission pour continuer. Ils jouent trois matchs.",
+    lede: "Six joueurs ont réglé les frais d'admission pour continuer. Ils jouent trois matchs. Black_Tekson et tearofchess jouent ensuite trois parties pour la 4e place, car seuls quatre joueurs passent à la suite.",
     rules:
-      "Chaque match se joue en {games} parties de {minutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Le score du match se met à jour après chaque partie terminée.",
+      "Chaque match se joue en {games} parties de {minutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Le match pour la 4e place se joue en trois parties. Le score se met à jour après chaque partie terminée.",
     update:
       "Les parties comptent à partir du {start}. Parties enregistrées : {games}. Chaque partie jouée renvoie vers Chess.com.",
     standings: "Points",
     standingsLede:
-      "Classement des six joueurs selon les points marqués dans leurs matchs.",
+      "Classement des six joueurs selon les points marqués, y compris le match pour la 4e place.",
+    qualified: "Les {count} premiers continuent vers la suite du tournoi.",
     player: "Joueur",
     points: "Pts",
     played: "P",
@@ -833,6 +834,7 @@ export const fr = {
     legend: "P parties, V victoires, N nulles, D défaites. Victoire 1, nulle ½.",
     matches: "Matchs",
     match: "Match n°{number}",
+    fourthMatch: "Match pour la 4e place",
     game: "Partie {number}",
     pending: "À jouer",
     forfeit: "Adversaire absent",
