@@ -198,6 +198,26 @@ export function ProdigeLeaguePage() {
           </p>
         </section>
 
+        <section aria-labelledby="finals-heading" className="mb-10">
+          <h2
+            id="finals-heading"
+            className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
+          >
+            {copy.finalsTitle}
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
+            {copy.finalsLede}
+          </p>
+          <p className="mt-3">
+            <LocaleLink
+              to="/prodige-league/finals"
+              className="text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+            >
+              {copy.finalsLink}
+            </LocaleLink>
+          </p>
+        </section>
+
         <section aria-labelledby="arenas-heading" className="mb-10">
           <h2
             id="arenas-heading"

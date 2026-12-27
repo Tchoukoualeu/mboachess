@@ -516,6 +516,10 @@ export const fr = {
     playoffsLede:
       "Six joueurs ont réglé les frais pour continuer. Chaque match se joue en trois parties de 15 minutes. Les points se mettent à jour après chaque partie.",
     playoffsLink: "Voir les matchs et les points",
+    finalsTitle: "Échecs d'Or",
+    finalsLede:
+      "Les quatre joueurs qualifiés s'affrontent tous. Chaque match compte trois parties rapides de 10 minutes et une partie blitz de 5 minutes.",
+    finalsLink: "Voir les 4 qualifiés et les confrontations",
     arenasTitle: "Les arènes",
     arenasLede:
       "Six journées de qualification sur Chess.com. Elles ont eu lieu le 15, le 19, le 22, le 24 et le 28 novembre, et le 6 décembre 2026.",
@@ -623,7 +627,11 @@ export const fr = {
     lede: "Points, résultats et parties des arènes de qualification déjà terminées.",
     ledePlayoff:
       "Points, résultats et parties des arènes de qualification, et du match de deuxième partie.",
+    ledeFinals:
+      "Points, résultats et parties des arènes de qualification, de la deuxième partie, et de l'Échecs d'Or.",
     playoff: "Deuxième partie",
+    finals: "Échecs d'Or",
+    finalsPending: "À jouer",
     playoffMatch: "Match n°{number}",
     playoffScore: "{points} – {opponentPoints} contre {opponent}",
     playoffForfeit: "Adversaire absent",
@@ -825,6 +833,7 @@ export const fr = {
     standingsLede:
       "Classement des six joueurs selon les points marqués, y compris le match pour la 4e place.",
     qualified: "Les {count} premiers continuent vers la suite du tournoi.",
+    finalsLink: "Voir l'Échecs d'Or",
     player: "Joueur",
     points: "Pts",
     played: "P",
@@ -854,6 +863,51 @@ export const fr = {
       "Les résultats n'ont pas pu être enregistrés en base.",
     stale:
       "Résultats enregistrés lors d'une visite précédente.",
+    loadFailed: "Les parties enregistrées n'ont pas pu être chargées.",
+  },
+  prodigeFinals: {
+    metaTitle: "Échecs d'Or · Prodige League | mboachess",
+    metaDescription:
+      "Finale Top 4 de la Prodige League : quatre joueurs, six confrontations, trois parties rapides de 10 minutes et une partie blitz de 5 minutes.",
+    back: "← Prodige League",
+    kicker: "Échecs d'Or",
+    title: "Les 4 qualifiés",
+    lede: "Black_Tekson, HAS_VEGAS, Nmsisriser1570 et wettwaters sont qualifiés. Ils jouent six confrontations, chacun contre chacun.",
+    rules:
+      "Chaque match se joue en {rapidGames} parties rapides de {rapidMinutes} minutes, puis {blitzGames} partie blitz de {blitzMinutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Au total : {totalGames} parties, {gamesPerPlayer} par joueur. Le score se met à jour après chaque partie terminée.",
+    update:
+      "Parties enregistrées : {games} sur {total}. Chaque partie jouée renvoie vers Chess.com.",
+    qualified: "Les 4 qualifiés",
+    standings: "Points",
+    standingsLede:
+      "Classement des quatre joueurs selon les points marqués dans les six confrontations.",
+    player: "Joueur",
+    points: "Pts",
+    played: "P",
+    wins: "V",
+    draws: "N",
+    losses: "D",
+    legend: "P parties, V victoires, N nulles, D défaites. Victoire 1, nulle ½.",
+    matches: "Les 6 confrontations",
+    match: "Match n°{number}",
+    game: "Partie {number}",
+    rapidGame: "Rapide {minutes} min",
+    blitzGame: "Blitz {minutes} min",
+    pending: "À jouer",
+    afterGame:
+      "Après la partie {number} : {left} {leftPoints} – {rightPoints} {right}",
+    elo: "{rating} Elo",
+    unrated: "Non classé",
+    winner: "Vainqueur",
+    viewGame: "Voir la partie",
+    status: {
+      upcoming: "À venir",
+      in_progress: "En cours",
+      finished: "Terminé",
+      tied: "Égalité",
+    },
+    saveFailed: "Les résultats n'ont pas pu être enregistrés en base.",
+    stale: "Résultats enregistrés lors d'une visite précédente.",
     loadFailed: "Les parties enregistrées n'ont pas pu être chargées.",
   },
   speedRun: {
