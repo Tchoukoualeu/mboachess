@@ -11,6 +11,7 @@ import {
   type Locale,
 } from "@/lib/i18n"
 import { formatArenaDate } from "@/lib/prodigeArenaSchedule"
+import { formatFinalsPoints } from "@/lib/prodigeFinals"
 import {
   formatPlayoffPoints,
   PRODIGE_PLAYOFF_FOURTH_PLACE_MATCH_ID,
@@ -199,7 +200,11 @@ export function ProdigePlayerPage() {
           </div>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-muted">
-          {player.playoffs.length > 0 ? copy.ledePlayoff : copy.lede}
+          {(player.finals ?? []).length > 0
+            ? copy.ledeFinals
+            : player.playoffs.length > 0
+              ? copy.ledePlayoff
+              : copy.lede}
           {player.banned ? ` ${copy.bannedNote}` : ""}
           {player.withdrew ? ` ${copy.withdrewNote}` : ""}
         </p>
@@ -326,6 +331,123 @@ export function ProdigePlayerPage() {
                         {game.opponent}
                       </LocaleLink>
                       {game.opponentRating != null && !game.forfeit ? (
+                        <span className="text-ink-muted">
+                          {` (${game.opponentRating})`}
+                        </span>
+                      ) : null}
+                      {when ? (
+                        <span className="ml-2 text-ink-muted">{when}</span>
+                      ) : null}
+                    </p>
+                    {game.url ? (
+                      <a
+                        href={game.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="shrink-0 text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                      >
+                        {arenaCopy.viewGame}
+                      </a>
+                    ) : null}
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+        ))}
+
+        {(player.finals ?? []).map((finals) => (
+          <section
+            key={`finals-${finals.matchId}`}
+            aria-labelledby={`finals-heading-${finals.matchId}`}
+          >
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-wood">
+                  {copy.finals}
+                </p>
+                <h2
+                  id={`finals-heading-${finals.matchId}`}
+                  className="font-display mt-1 text-xl font-semibold tracking-tight sm:text-2xl"
+                >
+                  <LocaleLink
+                    to="/prodige-league/finals"
+                    className="underline decoration-transparent underline-offset-2 hover:text-brand hover:decoration-brand"
+                  >
+                    {fill(copy.playoffMatch, { number: finals.matchId })}
+                  </LocaleLink>
+                </h2>
+              </div>
+              <p className="text-sm tabular-nums text-ink-muted">
+                {fill(copy.playoffScore, {
+                  points: formatFinalsPoints(finals.points),
+                  opponentPoints: formatFinalsPoints(finals.opponentPoints),
+                  opponent: finals.opponent,
+                })}
+                {" · "}
+                {fill(copy.record, {
+                  wins: finals.wins,
+                  draws: finals.draws,
+                  losses: finals.losses,
+                })}
+                {finals.won ? ` · ${dict.prodigeFinals.winner}` : ""}
+              </p>
+            </div>
+
+            <ol className="mt-4 divide-y divide-border border-y border-border">
+              {finals.games.map((game) => {
+                const when = formatClock(game.endTime, locale)
+                const kindLabel =
+                  game.kind === "rapid"
+                    ? fill(dict.prodigeFinals.rapidGame, {
+                        minutes: game.minutes,
+                      })
+                    : fill(dict.prodigeFinals.blitzGame, {
+                        minutes: game.minutes,
+                      })
+                return (
+                  <li
+                    key={`finals-${finals.matchId}-${game.number}`}
+                    className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-4"
+                  >
+                    <span className="w-8 shrink-0 font-mono text-xs tabular-nums text-ink-muted">
+                      {game.number}
+                    </span>
+                    <p className="min-w-0 flex-1 text-sm leading-6">
+                      {game.result ? (
+                        <span
+                          className={`mr-2 inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${resultBadgeClass(game.result)}`}
+                        >
+                          {resultLabel(game.result)}
+                        </span>
+                      ) : (
+                        <span className="mr-2 inline-flex rounded-full bg-surface-muted px-2 py-0.5 text-xs font-semibold text-ink-muted">
+                          {copy.finalsPending}
+                        </span>
+                      )}
+                      <span className="mr-2 text-ink-muted">{kindLabel}</span>
+                      {game.result ? (
+                        <>
+                          <span className="font-semibold tabular-nums">
+                            {game.score}
+                          </span>
+                          <span className="ml-2 text-ink-muted">
+                            {game.color === "white" ? copy.white : copy.black}
+                            {game.rating != null ? ` (${game.rating})` : ""}
+                            {copy.against}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-ink-muted">{copy.against}</span>
+                      )}
+                      <LocaleLink
+                        to="/prodige-league/player/$username"
+                        params={{ username: game.opponent }}
+                        className="font-medium text-foreground underline decoration-transparent underline-offset-2 hover:text-brand hover:decoration-brand"
+                      >
+                        {game.opponent}
+                      </LocaleLink>
+                      {game.opponentRating != null && game.result ? (
                         <span className="text-ink-muted">
                           {` (${game.opponentRating})`}
                         </span>

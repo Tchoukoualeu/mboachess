@@ -513,6 +513,10 @@ export const en = {
     playoffsLede:
       "Six players paid the fee to continue. Each match is three games of 15 minutes. Points update after every game.",
     playoffsLink: "See the matches and points",
+    finalsTitle: "Échecs d'Or",
+    finalsLede:
+      "The four qualified players all play each other. Each match is three 10-minute rapid games and one 5-minute blitz game.",
+    finalsLink: "See the 4 qualified players and the matches",
     arenasTitle: "The arenas",
     arenasLede:
       "Six qualification days on Chess.com. They were played on 15, 19, 22, 24 and 28 November, and on 6 December 2026.",
@@ -614,7 +618,11 @@ export const en = {
     lede: "Points, results, and games from the qualification arenas already played.",
     ledePlayoff:
       "Points, results, and games from the qualification arenas, and from the second-phase match.",
+    ledeFinals:
+      "Points, results, and games from the qualification arenas, the second phase, and Échecs d'Or.",
     playoff: "Second phase",
+    finals: "Échecs d'Or",
+    finalsPending: "To play",
     playoffMatch: "Match {number}",
     playoffScore: "{points} – {opponentPoints} vs {opponent}",
     playoffForfeit: "Opponent did not show up",
@@ -814,6 +822,7 @@ export const en = {
     standingsLede:
       "The six players ranked by points scored, including the 4th-place match.",
     qualified: "The top {count} players continue to the next stage.",
+    finalsLink: "See Échecs d'Or",
     player: "Player",
     points: "Pts",
     played: "P",
@@ -843,6 +852,51 @@ export const en = {
       "The results could not be saved to the database.",
     stale:
       "Showing results saved on an earlier visit.",
+    loadFailed: "Saved games could not be loaded.",
+  },
+  prodigeFinals: {
+    metaTitle: "Échecs d'Or · Prodige League | mboachess",
+    metaDescription:
+      "Top 4 final of the Prodige League: four players, six matches, three 10-minute rapid games and one 5-minute blitz game.",
+    back: "← Prodige League",
+    kicker: "Échecs d'Or",
+    title: "The 4 qualified players",
+    lede: "Black_Tekson, HAS_VEGAS, Nmsisriser1570 and wettwaters are qualified. They play six matches, each player against every other player.",
+    rules:
+      "Each match is {rapidGames} rapid games of {rapidMinutes} minutes, then {blitzGames} blitz game of {blitzMinutes} minutes. A win is 1 point, a draw ½, a loss 0. In total: {totalGames} games, {gamesPerPlayer} per player. The score updates after every finished game.",
+    update:
+      "Games saved: {games} of {total}. Each played game links to Chess.com.",
+    qualified: "The 4 qualified players",
+    standings: "Points",
+    standingsLede:
+      "The four players ranked by points scored in the six matches.",
+    player: "Player",
+    points: "Pts",
+    played: "P",
+    wins: "W",
+    draws: "D",
+    losses: "L",
+    legend: "P games, W wins, D draws, L losses. A win is 1, a draw is ½.",
+    matches: "The 6 matches",
+    match: "Match {number}",
+    game: "Game {number}",
+    rapidGame: "Rapid {minutes} min",
+    blitzGame: "Blitz {minutes} min",
+    pending: "To play",
+    afterGame:
+      "After game {number}: {left} {leftPoints} – {rightPoints} {right}",
+    elo: "{rating} Elo",
+    unrated: "Unrated",
+    winner: "Winner",
+    viewGame: "View game",
+    status: {
+      upcoming: "Upcoming",
+      in_progress: "In progress",
+      finished: "Finished",
+      tied: "Tied",
+    },
+    saveFailed: "The results could not be saved to the database.",
+    stale: "Showing results saved on an earlier visit.",
     loadFailed: "Saved games could not be loaded.",
   },
   speedRun: {

@@ -334,6 +334,14 @@ export function ProdigePlayoffsPage() {
         <p className="mt-1 text-xs text-ink-muted">
           {fill(copy.qualified, { count: PRODIGE_QUALIFIED_COUNT })}
         </p>
+        <p className="mt-2">
+          <LocaleLink
+            to="/prodige-league/finals"
+            className="text-sm font-semibold text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+          >
+            {copy.finalsLink}
+          </LocaleLink>
+        </p>
       </section>
 
       <section aria-labelledby="matches-heading" className="space-y-4">
