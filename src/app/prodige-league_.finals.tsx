@@ -11,6 +11,8 @@ import {
   type Locale,
 } from "@/lib/i18n"
 import {
+  finalsGameKind,
+  finalsGameMinutes,
   formatFinalsPoints,
   type ProdigeFinalsMatchView,
   type ProdigeFinalsPage,
@@ -147,10 +149,12 @@ function MatchCard({ match }: { match: ProdigeFinalsMatchView }) {
         {Array.from({ length: match.gamesPerMatch }, (_, index) => {
           const number = index + 1
           const game = match.games[index]
+          const kind = game?.kind ?? finalsGameKind(number)
+          const minutes = game?.minutes ?? finalsGameMinutes(number)
           const kindLabel =
-            (game?.kind ?? (number <= 3 ? "rapid" : "blitz")) === "rapid"
-              ? fill(copy.rapidGame, { minutes: game?.minutes ?? 10 })
-              : fill(copy.blitzGame, { minutes: game?.minutes ?? 5 })
+            kind === "rapid"
+              ? fill(copy.rapidGame, { minutes })
+              : fill(copy.blitzGame, { minutes })
           if (!game) {
             return (
               <li

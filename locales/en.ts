@@ -515,7 +515,7 @@ export const en = {
     playoffsLink: "See the matches and points",
     finalsTitle: "Échecs d'Or",
     finalsLede:
-      "The four qualified players all play each other. Each match is three 10-minute rapid games and one 5-minute blitz game.",
+      "The four qualified players all play each other. Each match is one 5-minute blitz game, then three 10-minute rapid games.",
     finalsLink: "See the 4 qualified players and the matches",
     arenasTitle: "The arenas",
     arenasLede:
@@ -857,13 +857,13 @@ export const en = {
   prodigeFinals: {
     metaTitle: "Échecs d'Or · Prodige League | mboachess",
     metaDescription:
-      "Top 4 final of the Prodige League: four players, six matches, three 10-minute rapid games and one 5-minute blitz game.",
+      "Top 4 final of the Prodige League: four players, six matches, one 5-minute blitz game and three 10-minute rapid games.",
     back: "← Prodige League",
     kicker: "Échecs d'Or",
     title: "The 4 qualified players",
     lede: "Black_Tekson, HAS_VEGAS, Nmsisriser1570 and wettwaters are qualified. They play six matches, each player against every other player.",
     rules:
-      "Each match is {rapidGames} rapid games of {rapidMinutes} minutes, then {blitzGames} blitz game of {blitzMinutes} minutes. A win is 1 point, a draw ½, a loss 0. In total: {totalGames} games, {gamesPerPlayer} per player. The score updates after every finished game.",
+      "Each match is {blitzGames} blitz game of {blitzMinutes} minutes, then {rapidGames} rapid games of {rapidMinutes} minutes. A win is 1 point, a draw ½, a loss 0. In total: {totalGames} games, {gamesPerPlayer} per player. The score updates after every finished game.",
     update:
       "Games saved: {games} of {total}. Each played game links to Chess.com.",
     qualified: "The 4 qualified players",

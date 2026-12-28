@@ -34,7 +34,7 @@ The season runs from 15 November to 31 December 2026. Play is individual, online
 3. Masters des Prodiges (playoffs), then a fourth-place match so four players continue
 4. Échecs d’Or: the four qualified players play a round robin
 
-Échecs d’Or format: each of the six matches is three 10-minute rapid games plus one 5-minute blitz game (24 games, 12 per player). Games count only after a Chess.com URL is added to the matching `gameUrls` list in `lib/prodigeFinals.ts`, in that order.
+Échecs d’Or format: each of the six matches is one 5-minute blitz game plus three 10-minute rapid games (24 games, 12 per player). Games count only after a Chess.com URL is added to the matching `gameUrls` list in `lib/prodigeFinals.ts`, in that order.
 
 Finished arena, playoff, and finals snapshots are stored in MongoDB. Chess.com is used to fill missing results.
 
