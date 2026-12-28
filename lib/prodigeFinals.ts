@@ -25,7 +25,7 @@ export type ProdigeFinalsMatchSeed = {
   right: ProdigeFinalsSeed
   /**
    * Chess.com games for this match, in order:
-   * three 10-minute rapid games, then one 5-minute blitz game.
+   * one 5-minute blitz game, then three 10-minute rapid games.
    * Add each link after the game has been played.
    */
   gameUrls: readonly string[]
@@ -43,37 +43,37 @@ export const PRODIGE_FINALS_MATCHES: readonly ProdigeFinalsMatchSeed[] = [
     id: 1,
     left: PRODIGE_FINALS_PLAYERS[0],
     right: PRODIGE_FINALS_PLAYERS[1],
-    gameUrls: [],
+    gameUrls: ["https://www.chess.com/game/live/191112249514"],
   },
   {
     id: 2,
     left: PRODIGE_FINALS_PLAYERS[2],
     right: PRODIGE_FINALS_PLAYERS[3],
-    gameUrls: [],
+    gameUrls: ["https://www.chess.com/game/live/191109126892"],
   },
   {
     id: 3,
     left: PRODIGE_FINALS_PLAYERS[0],
     right: PRODIGE_FINALS_PLAYERS[2],
-    gameUrls: [],
+    gameUrls: ["https://www.chess.com/game/live/191113547962"],
   },
   {
     id: 4,
     left: PRODIGE_FINALS_PLAYERS[1],
     right: PRODIGE_FINALS_PLAYERS[3],
-    gameUrls: [],
+    gameUrls: ["https://www.chess.com/game/live/191110507912"],
   },
   {
     id: 5,
     left: PRODIGE_FINALS_PLAYERS[0],
     right: PRODIGE_FINALS_PLAYERS[3],
-    gameUrls: [],
+    gameUrls: ["https://www.chess.com/game/live/191114537154"],
   },
   {
     id: 6,
     left: PRODIGE_FINALS_PLAYERS[1],
     right: PRODIGE_FINALS_PLAYERS[2],
-    gameUrls: [],
+    gameUrls: ["https://www.chess.com/game/live/191114393136"],
   },
 ]
 
@@ -175,13 +175,28 @@ export type ProdigeFinalsPlayerMatch = {
 }
 
 export function finalsGameKind(gameNumber: number): ProdigeFinalsGameKind {
-  return gameNumber <= PRODIGE_FINALS_RAPID_GAMES ? "rapid" : "blitz"
+  return gameNumber === 1 ? "blitz" : "rapid"
 }
 
 export function finalsGameMinutes(gameNumber: number): number {
-  return finalsGameKind(gameNumber) === "rapid"
-    ? PRODIGE_FINALS_RAPID_MINUTES
-    : PRODIGE_FINALS_BLITZ_MINUTES
+  return finalsGameKind(gameNumber) === "blitz"
+    ? PRODIGE_FINALS_BLITZ_MINUTES
+    : PRODIGE_FINALS_RAPID_MINUTES
+}
+
+/** Chess.com stores the base clock in seconds, sometimes with increment or delay. */
+export function finalsMinutesFromTimeControl(
+  timeControl: string | null | undefined,
+): number | null {
+  if (!timeControl) return null
+  const base = timeControl.split("|")[0]?.split("+")[0]
+  const seconds = Number(base)
+  if (!Number.isFinite(seconds) || seconds <= 0) return null
+  return Math.round(seconds / 60)
+}
+
+export function finalsKindFromMinutes(minutes: number): ProdigeFinalsGameKind {
+  return minutes < 10 ? "blitz" : "rapid"
 }
 
 export function finalsUsernames(): string[] {
@@ -201,7 +216,9 @@ export function listedFinalsGameUrls(): string[] {
 }
 
 export function normalizeChesscomGameUrl(url: string): string | null {
-  const match = url.trim().match(/chess\.com\/game\/(?:live|daily)\/(\d+)/i)
+  const match = url
+    .trim()
+    .match(/chess\.com\/(?:game\/(?:live|daily)|live\/game)\/(\d+)/i)
   if (!match) return null
   return `https://www.chess.com/game/live/${match[1]}`
 }

@@ -518,7 +518,7 @@ export const fr = {
     playoffsLink: "Voir les matchs et les points",
     finalsTitle: "Échecs d'Or",
     finalsLede:
-      "Les quatre joueurs qualifiés s'affrontent tous. Chaque match compte trois parties rapides de 10 minutes et une partie blitz de 5 minutes.",
+      "Les quatre joueurs qualifiés s'affrontent tous. Chaque match compte une partie blitz de 5 minutes, puis trois parties rapides de 10 minutes.",
     finalsLink: "Voir les 4 qualifiés et les confrontations",
     arenasTitle: "Les arènes",
     arenasLede:
@@ -868,13 +868,13 @@ export const fr = {
   prodigeFinals: {
     metaTitle: "Échecs d'Or · Prodige League | mboachess",
     metaDescription:
-      "Finale Top 4 de la Prodige League : quatre joueurs, six confrontations, trois parties rapides de 10 minutes et une partie blitz de 5 minutes.",
+      "Finale Top 4 de la Prodige League : quatre joueurs, six confrontations, une partie blitz de 5 minutes et trois parties rapides de 10 minutes.",
     back: "← Prodige League",
     kicker: "Échecs d'Or",
     title: "Les 4 qualifiés",
     lede: "Black_Tekson, HAS_VEGAS, Nmsisriser1570 et wettwaters sont qualifiés. Ils jouent six confrontations, chacun contre chacun.",
     rules:
-      "Chaque match se joue en {rapidGames} parties rapides de {rapidMinutes} minutes, puis {blitzGames} partie blitz de {blitzMinutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Au total : {totalGames} parties, {gamesPerPlayer} par joueur. Le score se met à jour après chaque partie terminée.",
+      "Chaque match se joue en {blitzGames} partie blitz de {blitzMinutes} minutes, puis {rapidGames} parties rapides de {rapidMinutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Au total : {totalGames} parties, {gamesPerPlayer} par joueur. Le score se met à jour après chaque partie terminée.",
     update:
       "Parties enregistrées : {games} sur {total}. Chaque partie jouée renvoie vers Chess.com.",
     qualified: "Les 4 qualifiés",

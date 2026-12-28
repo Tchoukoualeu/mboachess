@@ -14,6 +14,8 @@ import {
   finalsDisplayName,
   finalsGameKind,
   finalsGameMinutes,
+  finalsKindFromMinutes,
+  finalsMinutesFromTimeControl,
   finalsUsernames,
   listedFinalsGameUrls,
   normalizeChesscomGameUrl,
@@ -420,6 +422,12 @@ function buildMatch(
   let rightTotal = 0
   const views: ProdigeFinalsGameView[] = matchGames.map((game, index) => {
     const number = index + 1
+    const playedMinutes = finalsMinutesFromTimeControl(game.timeControl)
+    const minutes = playedMinutes ?? finalsGameMinutes(number)
+    const kind =
+      playedMinutes != null
+        ? finalsKindFromMinutes(playedMinutes)
+        : finalsGameKind(number)
     const leftIsWhite =
       usernameKey(game.white.username) === usernameKey(seed.left.username)
     const leftResult = outcome(
@@ -434,8 +442,8 @@ function buildMatch(
     rightTotal += rightPoints
     return {
       number,
-      kind: finalsGameKind(number),
-      minutes: finalsGameMinutes(number),
+      kind,
+      minutes,
       url: game.url,
       endTime: game.endTime,
       white: finalsDisplayName(game.white.username),
