@@ -1032,87 +1032,98 @@ export const en = {
       "tee-got-this": {
         name: "Don't worry, I got this",
         imageAlt:
-          "Forest green t-shirt with a chessboard and a pawn saying Don't worry, I got this.",
-        description: "A full chessboard and one pawn that says it has everything under control.",
+          "Forest green t-shirt with a chessboard, a pawn saying Don't worry, I got this, and mboachess.com.",
+        description:
+          "A full chessboard and one pawn that says it has everything under control, with mboachess.com underneath.",
       },
       "tee-knight": {
         name: "Knight",
-        imageAlt: "Forest green t-shirt with a black-and-white knight bust.",
-        description: "A framed black-and-white portrait of a knight.",
+        imageAlt:
+          "Forest green t-shirt with a black-and-white knight bust and mboachess.com.",
+        description: "A framed black-and-white portrait of a knight, with mboachess.com underneath.",
       },
       "tee-thinking": {
         name: "I'm thinking",
         imageAlt:
-          "Forest green t-shirt with I'm thinking text and a chessboard covered in red arrows.",
-        description: "I'm thinking, a loading bar, and a board full of calculations.",
+          "Forest green t-shirt with I'm thinking text, a chessboard covered in red arrows, and mboachess.com.",
+        description:
+          "I'm thinking, a loading bar, and a board full of calculations, with mboachess.com underneath.",
       },
       "tee-think": {
         name: "Think",
         imageAlt:
-          "Forest green t-shirt with the word think made of letters and chess pieces, plus a reflection.",
-        description: "The word think, with chess pieces standing in for letters, and its reflection.",
+          "Forest green t-shirt with the word think made of letters and chess pieces, a reflection, and mboachess.com.",
+        description:
+          "The word think, with chess pieces standing in for letters, its reflection, and mboachess.com underneath.",
       },
       "tee-queen": {
         name: "Mosaic queen",
         imageAlt:
-          "Forest green t-shirt with a queen made of tiny chess pieces, fading from green to blue.",
-        description: "A queen built from dozens of tiny pieces, fading from green to blue.",
+          "Forest green t-shirt with a queen made of tiny chess pieces, fading from green to blue, and mboachess.com.",
+        description:
+          "A queen built from dozens of tiny pieces, fading from green to blue, with mboachess.com underneath.",
       },
       "tee-gambit": {
         name: "King's gambit",
-        imageAlt: "Forest green t-shirt with the text 1. e4 e5 2. f4.",
-        description: "The first moves of the King's Gambit: 1. e4 e5 2. f4.",
+        imageAlt: "Forest green t-shirt with the text 1. e4 e5 2. f4 and mboachess.com.",
+        description: "The first moves of the King's Gambit: 1. e4 e5 2. f4, with mboachess.com underneath.",
       },
       "tee-moon": {
         name: "Moonlight game",
         imageAlt:
-          "Forest green t-shirt with a cat and a squirrel playing chess under the moon.",
-        description: "A cat and a squirrel play a game under a full moon.",
+          "Forest green t-shirt with a cat and a squirrel playing chess under the moon, and mboachess.com.",
+        description: "A cat and a squirrel play a game under a full moon, with mboachess.com underneath.",
       },
       "tee-gold-king": {
         name: "Gold king",
-        imageAlt: "Forest green t-shirt with a gold king standing on a small chessboard.",
-        description: "A gold king standing on a small board.",
+        imageAlt:
+          "Forest green t-shirt with a gold king standing on a small chessboard and mboachess.com.",
+        description: "A gold king standing on a small board, with mboachess.com underneath.",
       },
       "tee-cruelty": {
         name: "Animal Cruelty",
         imageAlt:
-          "Forest green t-shirt with a grid, a knight, and the text Animal Cruelty.",
-        description: "A chess grid and a knight's head under the title Animal Cruelty.",
+          "Forest green t-shirt with a grid, a knight, the text Animal Cruelty, and mboachess.com.",
+        description:
+          "A chess grid and a knight's head under the title Animal Cruelty, with mboachess.com underneath.",
       },
       "tee-trio": {
         name: "Three pieces",
         imageAlt:
-          "Forest green t-shirt with a knight, a king, and a rook in blue and orange.",
-        description: "Knight, king, and rook, lit in blue and orange.",
+          "Forest green t-shirt with a knight, a king, and a rook in blue and orange, and mboachess.com.",
+        description: "Knight, king, and rook, lit in blue and orange, with mboachess.com underneath.",
       },
       "tee-passant": {
         name: "En passant",
         imageAlt:
-          "Forest green t-shirt with two pawns, arrows, and the text En passant.",
-        description: "Two pawns and the en passant capture, written large.",
+          "Forest green t-shirt with two pawns, arrows, the text En passant, and mboachess.com.",
+        description: "Two pawns and the en passant capture, written large, with mboachess.com underneath.",
       },
       "tee-collage": {
         name: "Collage",
-        imageAlt: "Forest green t-shirt with four coloured panels of chess graphics.",
-        description: "Four vintage panels: pieces, a hand on the king, and a knight.",
+        imageAlt:
+          "Forest green t-shirt with four coloured panels of chess graphics and mboachess.com.",
+        description:
+          "Four vintage panels: pieces, a hand on the king, and a knight, with mboachess.com underneath.",
       },
       "tee-passant-ornate": {
         name: "Ornate en passant",
         imageAlt:
-          "Forest green t-shirt with a pawn in a purple frame and the text En passant.",
-        description: "A pawn inside an ornate frame, labelled en passant.",
+          "Forest green t-shirt with a pawn in a purple frame, the text En passant, and mboachess.com.",
+        description: "A pawn inside an ornate frame, labelled en passant, with mboachess.com underneath.",
       },
       "tee-panels": {
         name: "Panels",
         imageAlt:
-          "Forest green t-shirt with three coloured panels of chess-piece silhouettes.",
-        description: "King, queen, and pawns in three worn panels, from green to blue.",
+          "Forest green t-shirt with coloured panels of chess-piece silhouettes and mboachess.com.",
+        description:
+          "King, queen, and pawns in worn panels, from green to blue, with mboachess.com underneath.",
       },
       "tee-passant-row": {
         name: "Four pawns",
-        imageAlt: "Forest green t-shirt with four pawns under the text En passant.",
-        description: "Four pawns in a row under the words en passant.",
+        imageAlt:
+          "Forest green t-shirt with four pawns under the text En passant, and mboachess.com.",
+        description: "Four pawns in a row under the words en passant, with mboachess.com underneath.",
       },
       "hoodie-green": {
         name: "Forest green hoodie",

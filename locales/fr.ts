@@ -1045,94 +1045,98 @@ export const fr = {
       "tee-got-this": {
         name: "T'inquiète, je gère",
         imageAlt:
-          "T-shirt vert forêt avec un échiquier et une bulle : Don't worry, I got this.",
+          "T-shirt vert forêt avec un échiquier, une bulle Don't worry, I got this, et mboachess.com.",
         description:
-          "Échiquier complet et un pion qui assure qu'il gère la situation.",
+          "Échiquier complet et un pion qui assure qu'il gère la situation, avec mboachess.com en dessous.",
       },
       "tee-knight": {
         name: "Cavalier",
         imageAlt:
-          "T-shirt vert forêt avec un buste de cavalier en noir et blanc.",
-        description: "Portrait d'un cavalier, encadré en noir et blanc.",
+          "T-shirt vert forêt avec un buste de cavalier en noir et blanc et mboachess.com.",
+        description: "Portrait d'un cavalier, encadré en noir et blanc, avec mboachess.com en dessous.",
       },
       "tee-thinking": {
         name: "Je réfléchis",
         imageAlt:
-          "T-shirt vert forêt avec le texte I'm thinking et un échiquier couvert de flèches rouges.",
+          "T-shirt vert forêt avec le texte I'm thinking, un échiquier couvert de flèches rouges, et mboachess.com.",
         description:
-          "I'm thinking, une barre de chargement, et un échiquier plein de calculs.",
+          "I'm thinking, une barre de chargement, et un échiquier plein de calculs, avec mboachess.com en dessous.",
       },
       "tee-think": {
         name: "Think",
         imageAlt:
-          "T-shirt vert forêt avec le mot think formé de lettres et de pièces d'échecs, plus un reflet.",
-        description: "Le mot think, dont certaines lettres sont des pièces, avec son reflet.",
+          "T-shirt vert forêt avec le mot think formé de lettres et de pièces d'échecs, un reflet, et mboachess.com.",
+        description:
+          "Le mot think, dont certaines lettres sont des pièces, avec son reflet et mboachess.com en dessous.",
       },
       "tee-queen": {
         name: "Reine mosaïque",
         imageAlt:
-          "T-shirt vert forêt avec une reine formée de petites pièces, du vert au bleu.",
-        description: "Une reine composée de dizaines de petites pièces, du vert au bleu.",
+          "T-shirt vert forêt avec une reine formée de petites pièces, du vert au bleu, et mboachess.com.",
+        description:
+          "Une reine composée de dizaines de petites pièces, du vert au bleu, avec mboachess.com en dessous.",
       },
       "tee-gambit": {
         name: "Gambit du roi",
         imageAlt:
-          "T-shirt vert forêt avec le texte 1. e4 e5 2. f4.",
-        description: "Les premiers coups du gambit du roi : 1. e4 e5 2. f4.",
+          "T-shirt vert forêt avec le texte 1. e4 e5 2. f4 et mboachess.com.",
+        description: "Les premiers coups du gambit du roi : 1. e4 e5 2. f4, avec mboachess.com en dessous.",
       },
       "tee-moon": {
         name: "Partie au clair de lune",
         imageAlt:
-          "T-shirt vert forêt avec un chat et un écureuil qui jouent aux échecs sous la lune.",
-        description: "Un chat et un écureuil jouent une partie sous la pleine lune.",
+          "T-shirt vert forêt avec un chat et un écureuil qui jouent aux échecs sous la lune, et mboachess.com.",
+        description:
+          "Un chat et un écureuil jouent une partie sous la pleine lune, avec mboachess.com en dessous.",
       },
       "tee-gold-king": {
         name: "Roi doré",
         imageAlt:
-          "T-shirt vert forêt avec un roi doré debout sur un petit échiquier.",
-        description: "Un roi doré dressé sur un petit échiquier.",
+          "T-shirt vert forêt avec un roi doré debout sur un petit échiquier et mboachess.com.",
+        description: "Un roi doré dressé sur un petit échiquier, avec mboachess.com en dessous.",
       },
       "tee-cruelty": {
         name: "Animal Cruelty",
         imageAlt:
-          "T-shirt vert forêt avec une grille, un cavalier et le texte Animal Cruelty.",
-        description: "Une grille d'échiquier et une tête de cavalier sous le titre Animal Cruelty.",
+          "T-shirt vert forêt avec une grille, un cavalier, le texte Animal Cruelty, et mboachess.com.",
+        description:
+          "Une grille d'échiquier et une tête de cavalier sous le titre Animal Cruelty, avec mboachess.com en dessous.",
       },
       "tee-trio": {
         name: "Trois pièces",
         imageAlt:
-          "T-shirt vert forêt avec un cavalier, un roi et une tour en bleu et orange.",
-        description: "Cavalier, roi et tour, éclairés en bleu et en orange.",
+          "T-shirt vert forêt avec un cavalier, un roi et une tour en bleu et orange, et mboachess.com.",
+        description: "Cavalier, roi et tour, éclairés en bleu et en orange, avec mboachess.com en dessous.",
       },
       "tee-passant": {
         name: "En passant",
         imageAlt:
-          "T-shirt vert forêt avec deux pions, des flèches et le texte En passant.",
-        description: "Deux pions et le coup en passant, écrit en grand.",
+          "T-shirt vert forêt avec deux pions, des flèches, le texte En passant, et mboachess.com.",
+        description: "Deux pions et le coup en passant, écrit en grand, avec mboachess.com en dessous.",
       },
       "tee-collage": {
         name: "Collage",
         imageAlt:
-          "T-shirt vert forêt avec quatre cases colorées de motifs d'échecs.",
-        description: "Quatre cases vintage : pièces, main sur le roi, et cavalier.",
+          "T-shirt vert forêt avec quatre cases colorées de motifs d'échecs et mboachess.com.",
+        description: "Quatre cases vintage : pièces, main sur le roi, et cavalier, avec mboachess.com en dessous.",
       },
       "tee-passant-ornate": {
         name: "En passant orné",
         imageAlt:
-          "T-shirt vert forêt avec un pion dans un cadre violet et le texte En passant.",
-        description: "Un pion dans un cadre orné, avec la mention en passant.",
+          "T-shirt vert forêt avec un pion dans un cadre violet, le texte En passant, et mboachess.com.",
+        description: "Un pion dans un cadre orné, avec la mention en passant et mboachess.com en dessous.",
       },
       "tee-panels": {
         name: "Panneaux",
         imageAlt:
-          "T-shirt vert forêt avec trois panneaux colorés de silhouettes de pièces.",
-        description: "Roi, dame et pions en trois panneaux usés, du vert au bleu.",
+          "T-shirt vert forêt avec des panneaux colorés de silhouettes de pièces et mboachess.com.",
+        description: "Roi, dame et pions en panneaux usés, du vert au bleu, avec mboachess.com en dessous.",
       },
       "tee-passant-row": {
         name: "Quatre pions",
         imageAlt:
-          "T-shirt vert forêt avec quatre pions sous le texte En passant.",
-        description: "Quatre pions alignés sous le texte en passant.",
+          "T-shirt vert forêt avec quatre pions sous le texte En passant, et mboachess.com.",
+        description: "Quatre pions alignés sous le texte en passant, avec mboachess.com en dessous.",
       },
       "hoodie-green": {
         name: "Sweat vert forêt",
