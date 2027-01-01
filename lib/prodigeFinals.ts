@@ -67,7 +67,10 @@ export const PRODIGE_FINALS_MATCHES: readonly ProdigeFinalsMatchSeed[] = [
     id: 4,
     left: PRODIGE_FINALS_PLAYERS[1],
     right: PRODIGE_FINALS_PLAYERS[3],
-    gameUrls: ["https://www.chess.com/game/live/191110507912"],
+    gameUrls: [
+      "https://www.chess.com/game/live/191110507912",
+      "https://www.chess.com/game/live/191446122776",
+    ],
   },
   {
     id: 5,
@@ -82,7 +85,10 @@ export const PRODIGE_FINALS_MATCHES: readonly ProdigeFinalsMatchSeed[] = [
     id: 6,
     left: PRODIGE_FINALS_PLAYERS[1],
     right: PRODIGE_FINALS_PLAYERS[2],
-    gameUrls: ["https://www.chess.com/game/live/191114393136"],
+    gameUrls: [
+      "https://www.chess.com/game/live/191114393136",
+      "https://www.chess.com/game/live/191452021894",
+    ],
   },
 ]
 
