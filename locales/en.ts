@@ -991,10 +991,17 @@ export const en = {
     metaDescription:
       "The four biggest rapid and blitz rating climbs among tracked players, day by day.",
     title: "Monthly gains",
-    lede: "Each evening the Chess.com ratings of tracked players are saved. From the 5th of each month, the four biggest rapid and blitz climbs update here every day. A new month starts a new chart.",
+    lede: "Each evening the Chess.com ratings of tracked players are saved. From the 5th of each month, the four biggest rapid and blitz climbs update here every day. A new month starts a new chart. When the month is over, a recap of the winners appears.",
     waiting:
       "Daily snapshots have started. The first chart, for December, will be shown on 5 December.",
     months: "Months",
+    recapTitle: "Winners of {month}",
+    recapLede:
+      "The month is over. These are the biggest rapid and blitz climbs.",
+    recapEmpty: "No {cadence} ranking for this month.",
+    first: "1st",
+    second: "2nd",
+    third: "3rd",
     gain: "{gain} this month",
     empty: "No {cadence} ratings saved for this month yet.",
     aria: "Daily {cadence} rating lines for {month}.",

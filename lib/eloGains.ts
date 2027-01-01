@@ -7,6 +7,9 @@ export const FIRST_PUBLISHED_MONTH = "2026-12"
 /** Day of the month when that month’s chart starts showing. */
 export const MONTH_CHART_VISIBLE_FROM_DAY = 5
 
+/** Places shown in a finished month’s recap, for each cadence. */
+export const MONTH_RECAP_WINNERS = 3
+
 export type EloSnapshotRow = {
   username: string
   /** Calendar day in Africa/Douala, `YYYY-MM-DD`. */
@@ -57,6 +60,11 @@ export function shiftMonth(month: string, delta: number): string {
 export function daysInMonth(month: string): number {
   const [year, monthIndex] = month.split("-").map(Number)
   return new Date(Date.UTC(year, monthIndex, 0)).getUTCDate()
+}
+
+/** True once Cameroon’s calendar has moved past the last day of `month`. */
+export function monthIsOver(month: string, today: string): boolean {
+  return today >= `${shiftMonth(month, 1)}-01`
 }
 
 /** The next calendar day. `date` is `YYYY-MM-DD`. */

@@ -1004,10 +1004,17 @@ export const fr = {
     metaDescription:
       "Les quatre plus fortes progressions en rapide et en blitz parmi les joueurs suivis, jour après jour.",
     title: "Gains mensuels",
-    lede: "Chaque soir, le classement Chess.com des joueurs suivis est enregistré. À partir du 5 de chaque mois, les quatre plus fortes progressions en rapide et en blitz se mettent à jour ici chaque jour. Un nouveau mois ouvre un nouveau graphique.",
+    lede: "Chaque soir, le classement Chess.com des joueurs suivis est enregistré. À partir du 5 de chaque mois, les quatre plus fortes progressions en rapide et en blitz se mettent à jour ici chaque jour. Un nouveau mois ouvre un nouveau graphique. Quand le mois est terminé, le récapitulatif des vainqueurs apparaît.",
     waiting:
       "Les relevés ont commencé. Le premier graphique, celui de décembre, sera affiché le 5 décembre.",
     months: "Mois",
+    recapTitle: "Vainqueurs de {month}",
+    recapLede:
+      "Le mois est terminé. Voici les plus fortes progressions en rapide et en blitz.",
+    recapEmpty: "Pas de classement {cadence} pour ce mois.",
+    first: "1er",
+    second: "2e",
+    third: "3e",
     gain: "{gain} sur le mois",
     empty: "Pas encore de classement {cadence} pour ce mois.",
     aria: "Courbe quotidienne en {cadence} pour {month}.",
