@@ -5,6 +5,7 @@ import {
   PRODIGE_FINALS_GAMES,
   PRODIGE_FINALS_GAMES_PER_PLAYER,
   PRODIGE_FINALS_MATCHES,
+  PRODIGE_FINALS_OVER,
   PRODIGE_FINALS_PLAYERS,
   PRODIGE_FINALS_RAPID_GAMES,
   PRODIGE_FINALS_RAPID_MINUTES,
@@ -407,7 +408,9 @@ function matchStatus(
   rightPoints: number,
 ): ProdigeFinalsMatchStatus {
   if (gamesPlayed === 0) return "upcoming"
-  if (gamesPlayed < PRODIGE_FINALS_GAMES) return "in_progress"
+  if (!PRODIGE_FINALS_OVER && gamesPlayed < PRODIGE_FINALS_GAMES) {
+    return "in_progress"
+  }
   if (leftPoints === rightPoints) return "tied"
   return "finished"
 }
@@ -567,7 +570,10 @@ function listedUrls(): string[] {
 
 function isCompleteSnapshot(games: StoredGame[]): boolean {
   const urls = listedUrls()
-  if (urls.length < PRODIGE_FINALS_TOTAL_GAMES) return false
+  if (!PRODIGE_FINALS_OVER && urls.length < PRODIGE_FINALS_TOTAL_GAMES) {
+    return false
+  }
+  if (urls.length === 0) return false
   const stored = new Set(games.map((game) => game.url))
   return urls.every((url) => stored.has(url))
 }
@@ -777,6 +783,7 @@ function finalsGamesForPlayer(
       result: resultFromPoints(points),
     }
   })
+  if (PRODIGE_FINALS_OVER) return played
   const pending: ProdigeFinalsPlayerGame[] = []
   for (let number = played.length + 1; number <= match.gamesPerMatch; number += 1) {
     pending.push({

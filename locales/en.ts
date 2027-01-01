@@ -515,8 +515,8 @@ export const en = {
     playoffsLink: "See the matches and points",
     finalsTitle: "Échecs d'Or",
     finalsLede:
-      "The four qualified players all play each other. Each match is one 5-minute blitz game, then three 10-minute rapid games.",
-    finalsLink: "See the 4 qualified players and the matches",
+      "Échecs d'Or is over. See the podium, the standings, and the games that were played.",
+    finalsLink: "See the results and the winners",
     arenasTitle: "The arenas",
     arenasLede:
       "Six qualification days on Chess.com. They were played on 15, 19, 22, 24 and 28 November, and on 6 December 2026.",
@@ -857,19 +857,24 @@ export const en = {
   prodigeFinals: {
     metaTitle: "Échecs d'Or · Prodige League | mboachess",
     metaDescription:
-      "Top 4 final of the Prodige League: four players, six matches, one 5-minute blitz game and three 10-minute rapid games.",
+      "Final Échecs d'Or results: podium, standings, and played games from the Prodige League Top 4 final.",
     back: "← Prodige League",
     kicker: "Échecs d'Or",
-    title: "The 4 qualified players",
-    lede: "Black_Tekson, HAS_VEGAS, Nmsisriser1570 and wettwaters are qualified. They play six matches, each player against every other player.",
+    title: "Final results",
+    lede: "Échecs d'Or is over. Here are the three winners, the standings, and the games that were played.",
     rules:
-      "Each match is {blitzGames} blitz game of {blitzMinutes} minutes, then {rapidGames} rapid games of {rapidMinutes} minutes. A win is 1 point, a draw ½, a loss 0. In total: {totalGames} games, {gamesPerPlayer} per player. The score updates after every finished game.",
+      "Each match was {blitzGames} blitz game of {blitzMinutes} minutes, then {rapidGames} rapid games of {rapidMinutes} minutes. A win is 1 point, a draw ½, a loss 0.",
     update:
-      "Games saved: {games} of {total}. Each played game links to Chess.com.",
+      "{games} games played. Each game links to Chess.com.",
+    winners: "The 3 winners",
+    winnersLede: "The top three in the final standings.",
+    first: "1st",
+    second: "2nd",
+    third: "3rd",
     qualified: "The 4 qualified players",
     standings: "Points",
     standingsLede:
-      "The four players ranked by points scored in the six matches.",
+      "Final ranking of the four players by points scored in the six matches.",
     player: "Player",
     points: "Pts",
     played: "P",

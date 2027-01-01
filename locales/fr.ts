@@ -518,8 +518,8 @@ export const fr = {
     playoffsLink: "Voir les matchs et les points",
     finalsTitle: "Échecs d'Or",
     finalsLede:
-      "Les quatre joueurs qualifiés s'affrontent tous. Chaque match compte une partie blitz de 5 minutes, puis trois parties rapides de 10 minutes.",
-    finalsLink: "Voir les 4 qualifiés et les confrontations",
+      "L'Échecs d'Or est terminé. Voici le podium, le classement et les parties jouées.",
+    finalsLink: "Voir les résultats et les vainqueurs",
     arenasTitle: "Les arènes",
     arenasLede:
       "Six journées de qualification sur Chess.com. Elles ont eu lieu le 15, le 19, le 22, le 24 et le 28 novembre, et le 6 décembre 2026.",
@@ -868,19 +868,24 @@ export const fr = {
   prodigeFinals: {
     metaTitle: "Échecs d'Or · Prodige League | mboachess",
     metaDescription:
-      "Finale Top 4 de la Prodige League : quatre joueurs, six confrontations, une partie blitz de 5 minutes et trois parties rapides de 10 minutes.",
+      "Résultats finaux de l'Échecs d'Or : podium, classement et parties jouées de la finale Top 4 de la Prodige League.",
     back: "← Prodige League",
     kicker: "Échecs d'Or",
-    title: "Les 4 qualifiés",
-    lede: "Black_Tekson, HAS_VEGAS, Nmsisriser1570 et wettwaters sont qualifiés. Ils jouent six confrontations, chacun contre chacun.",
+    title: "Résultats finaux",
+    lede: "L'Échecs d'Or est terminé. Voici les trois vainqueurs, le classement et les parties jouées.",
     rules:
-      "Chaque match se joue en {blitzGames} partie blitz de {blitzMinutes} minutes, puis {rapidGames} parties rapides de {rapidMinutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0. Au total : {totalGames} parties, {gamesPerPlayer} par joueur. Le score se met à jour après chaque partie terminée.",
+      "Chaque match se jouait en {blitzGames} partie blitz de {blitzMinutes} minutes, puis {rapidGames} parties rapides de {rapidMinutes} minutes. Une victoire vaut 1 point, une nulle ½, une défaite 0.",
     update:
-      "Parties enregistrées : {games} sur {total}. Chaque partie jouée renvoie vers Chess.com.",
+      "{games} parties jouées. Chaque partie renvoie vers Chess.com.",
+    winners: "Les 3 vainqueurs",
+    winnersLede: "Les trois premiers du classement final.",
+    first: "1er",
+    second: "2e",
+    third: "3e",
     qualified: "Les 4 qualifiés",
     standings: "Points",
     standingsLede:
-      "Classement des quatre joueurs selon les points marqués dans les six confrontations.",
+      "Classement final des quatre joueurs selon les points marqués dans les six confrontations.",
     player: "Joueur",
     points: "Pts",
     played: "P",

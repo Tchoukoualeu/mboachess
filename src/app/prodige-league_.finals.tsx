@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { CrownIcon } from "@/components/CrownIcon"
 import { LocaleLink } from "@/components/LocaleLink"
 import { PageShell } from "@/components/PageShell"
 import {
@@ -11,12 +12,12 @@ import {
   type Locale,
 } from "@/lib/i18n"
 import {
-  finalsGameKind,
-  finalsGameMinutes,
   formatFinalsPoints,
+  PRODIGE_FINALS_WINNERS,
   type ProdigeFinalsMatchView,
   type ProdigeFinalsPage,
   type ProdigeFinalsPlayerView,
+  type ProdigeFinalsStandingView,
 } from "@/lib/prodigeFinals"
 import { pageHead } from "@/lib/seo"
 import { loadProdigeFinals } from "@/server/prodigeFinals"
@@ -65,6 +66,89 @@ function PlayerMark({
         </span>
       )}
     </div>
+  )
+}
+
+const PODIUM_STYLE = {
+  1: {
+    order: "order-2",
+    avatar: 80,
+    block: "h-28 sm:h-36",
+    metal:
+      "bg-[linear-gradient(180deg,#f3d98a_0%,#d4af37_42%,#b8860b_100%)] text-[#3d2e0a]",
+    ring: "border-[#d4af37]",
+  },
+  2: {
+    order: "order-1",
+    avatar: 64,
+    block: "h-20 sm:h-28",
+    metal:
+      "bg-[linear-gradient(180deg,#eceff2_0%,#c5c9ce_45%,#9aa1a8_100%)] text-[#2a2e32]",
+    ring: "border-[#c5c9ce]",
+  },
+  3: {
+    order: "order-3",
+    avatar: 64,
+    block: "h-16 sm:h-20",
+    metal:
+      "bg-[linear-gradient(180deg,#e0a36a_0%,#c4844a_45%,#8d5a2b_100%)] text-[#3a2210]",
+    ring: "border-[#c4844a]",
+  },
+} as const
+
+function PodiumPlace({ row }: { row: ProdigeFinalsStandingView }) {
+  const copy = useDictionary().prodigeFinals
+  const rank = row.rank === 1 || row.rank === 2 || row.rank === 3 ? row.rank : 3
+  const style = PODIUM_STYLE[rank]
+  const place =
+    rank === 1 ? copy.first : rank === 2 ? copy.second : copy.third
+  return (
+    <li className={`flex min-w-0 flex-col items-center ${style.order}`}>
+      <LocaleLink
+        to="/prodige-league/player/$username"
+        params={{ username: row.username }}
+        className="flex w-full flex-col items-center text-center transition hover:opacity-90"
+      >
+        {rank === 1 ? (
+          <CrownIcon className="mb-1 h-6 w-6 text-[#d4af37] sm:h-7 sm:w-7" />
+        ) : (
+          <span className="mb-1 h-6 sm:h-7" aria-hidden />
+        )}
+        <div
+          className={`overflow-hidden rounded-full border-2 bg-surface-muted ${style.ring}`}
+          style={{ width: style.avatar, height: style.avatar }}
+        >
+          {row.avatarUrl ? (
+            <img
+              src={row.avatarUrl}
+              alt=""
+              width={style.avatar}
+              height={style.avatar}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <span className="flex h-full w-full items-center justify-center text-lg font-semibold text-ink-muted">
+              {row.username.slice(0, 1).toUpperCase()}
+            </span>
+          )}
+        </div>
+        <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-wood">
+          {place}
+        </p>
+        <p className="mt-0.5 w-full truncate px-1 font-medium text-foreground">
+          {row.username}
+        </p>
+        <p className="mt-0.5 text-xs tabular-nums text-ink-muted">
+          {formatFinalsPoints(row.points)} {copy.points}
+        </p>
+      </LocaleLink>
+      <div
+        className={`mt-3 flex w-full items-start justify-center rounded-t-lg pt-3 font-display text-2xl font-semibold shadow-sm sm:text-3xl ${style.block} ${style.metal}`}
+        aria-hidden
+      >
+        {rank}
+      </div>
+    </li>
   )
 }
 
@@ -145,81 +229,67 @@ function MatchCard({ match }: { match: ProdigeFinalsMatchView }) {
         <PlayerSide player={match.right} align="right" winner={rightWon} />
       </div>
 
-      <ol className="mt-4 divide-y divide-border border-y border-border">
-        {Array.from({ length: match.gamesPerMatch }, (_, index) => {
-          const number = index + 1
-          const game = match.games[index]
-          const kind = game?.kind ?? finalsGameKind(number)
-          const minutes = game?.minutes ?? finalsGameMinutes(number)
-          const kindLabel =
-            kind === "rapid"
-              ? fill(copy.rapidGame, { minutes })
-              : fill(copy.blitzGame, { minutes })
-          if (!game) {
+      {match.games.length > 0 ? (
+        <ol className="mt-4 divide-y divide-border border-y border-border">
+          {match.games.map((game) => {
+            const kindLabel =
+              game.kind === "rapid"
+                ? fill(copy.rapidGame, { minutes: game.minutes })
+                : fill(copy.blitzGame, { minutes: game.minutes })
+            const when = formatClock(game.endTime, locale)
             return (
               <li
-                key={`pending-${number}`}
-                className="flex items-center justify-between gap-3 py-2.5 text-sm text-ink-muted"
+                key={game.url ?? `game-${match.id}-${game.number}`}
+                className="py-2.5"
               >
-                <span>
-                  {fill(copy.game, { number })}
-                  <span className="mx-2">·</span>
-                  {kindLabel}
-                </span>
-                <span>{copy.pending}</span>
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm leading-6">
+                    <span className="font-medium text-foreground">
+                      {fill(copy.game, { number: game.number })}
+                    </span>
+                    <span className="mx-2 text-ink-muted">·</span>
+                    <span className="text-ink-muted">{kindLabel}</span>
+                    <span className="mx-2 text-ink-muted">·</span>
+                    <span className="font-medium">{game.white}</span>
+                    {game.whiteRating != null ? (
+                      <span className="text-ink-muted"> ({game.whiteRating})</span>
+                    ) : null}
+                    <span className="mx-2 font-semibold tabular-nums">
+                      {game.score}
+                    </span>
+                    <span className="font-medium">{game.black}</span>
+                    {game.blackRating != null ? (
+                      <span className="text-ink-muted"> ({game.blackRating})</span>
+                    ) : null}
+                    {when ? (
+                      <span className="ml-2 text-ink-muted">{when}</span>
+                    ) : null}
+                  </p>
+                  {game.url ? (
+                    <a
+                      href={game.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="shrink-0 text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                    >
+                      {copy.viewGame}
+                    </a>
+                  ) : null}
+                </div>
+                <p className="mt-1 text-xs tabular-nums text-ink-muted">
+                  {fill(copy.afterGame, {
+                    number: game.number,
+                    left: match.left.username,
+                    leftPoints: formatFinalsPoints(game.leftTotal),
+                    right: match.right.username,
+                    rightPoints: formatFinalsPoints(game.rightTotal),
+                  })}
+                </p>
               </li>
             )
-          }
-          const when = formatClock(game.endTime, locale)
-          return (
-            <li key={game.url ?? `game-${match.id}-${game.number}`} className="py-2.5">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm leading-6">
-                  <span className="font-medium text-foreground">
-                    {fill(copy.game, { number: game.number })}
-                  </span>
-                  <span className="mx-2 text-ink-muted">·</span>
-                  <span className="text-ink-muted">{kindLabel}</span>
-                  <span className="mx-2 text-ink-muted">·</span>
-                  <span className="font-medium">{game.white}</span>
-                  {game.whiteRating != null ? (
-                    <span className="text-ink-muted"> ({game.whiteRating})</span>
-                  ) : null}
-                  <span className="mx-2 font-semibold tabular-nums">
-                    {game.score}
-                  </span>
-                  <span className="font-medium">{game.black}</span>
-                  {game.blackRating != null ? (
-                    <span className="text-ink-muted"> ({game.blackRating})</span>
-                  ) : null}
-                  {when ? (
-                    <span className="ml-2 text-ink-muted">{when}</span>
-                  ) : null}
-                </p>
-                {game.url ? (
-                  <a
-                    href={game.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="shrink-0 text-sm font-medium text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
-                  >
-                    {copy.viewGame}
-                  </a>
-                ) : null}
-              </div>
-              <p className="mt-1 text-xs tabular-nums text-ink-muted">
-                {fill(copy.afterGame, {
-                  number: game.number,
-                  left: match.left.username,
-                  leftPoints: formatFinalsPoints(game.leftTotal),
-                  right: match.right.username,
-                  rightPoints: formatFinalsPoints(game.rightTotal),
-                })}
-              </p>
-            </li>
-          )
-        })}
-      </ol>
+          })}
+        </ol>
+      ) : null}
     </article>
   )
 }
@@ -260,12 +330,10 @@ export function ProdigeFinalsPage() {
             rapidMinutes: board.rapidMinutes,
             blitzGames: board.blitzGames,
             blitzMinutes: board.blitzMinutes,
-            totalGames: board.totalGames,
-            gamesPerPlayer: board.gamesPerPlayer,
           })}
         </p>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
-          {fill(copy.update, { games: gamesPlayed, total: board.totalGames })}
+          {fill(copy.update, { games: gamesPlayed })}
         </p>
       </header>
 
@@ -274,6 +342,23 @@ export function ProdigeFinalsPage() {
           {notice}
         </p>
       ) : null}
+
+      <section aria-labelledby="winners-heading" className="mb-10">
+        <h2
+          id="winners-heading"
+          className="font-display text-xl font-semibold tracking-tight sm:text-2xl"
+        >
+          {copy.winners}
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
+          {copy.winnersLede}
+        </p>
+        <ol className="mx-auto mt-6 grid max-w-xl grid-cols-3 items-end gap-2 sm:gap-4">
+          {board.standings.slice(0, PRODIGE_FINALS_WINNERS).map((row) => (
+            <PodiumPlace key={row.username} row={row} />
+          ))}
+        </ol>
+      </section>
 
       <section aria-labelledby="qualified-heading" className="mb-10">
         <h2

@@ -8,6 +8,9 @@ export const PRODIGE_FINALS_RAPID_MINUTES = 10
 export const PRODIGE_FINALS_BLITZ_MINUTES = 5
 export const PRODIGE_FINALS_GAMES_PER_PLAYER = 12
 export const PRODIGE_FINALS_TOTAL_GAMES = 24
+/** The Échecs d'Or is finished. Only played games are shown. */
+export const PRODIGE_FINALS_OVER = true
+export const PRODIGE_FINALS_WINNERS = 3
 /** Games count from 27 December 2026, 00:00 in Cameroon. */
 export const PRODIGE_FINALS_START_UNIX = Math.floor(
   Date.parse("2026-12-27T00:00:00+01:00") / 1000,
@@ -61,7 +64,10 @@ export const PRODIGE_FINALS_MATCHES: readonly ProdigeFinalsMatchSeed[] = [
     id: 3,
     left: PRODIGE_FINALS_PLAYERS[0],
     right: PRODIGE_FINALS_PLAYERS[2],
-    gameUrls: ["https://www.chess.com/game/live/191113547962"],
+    gameUrls: [
+      "https://www.chess.com/game/live/191113547962",
+      "https://www.chess.com/game/live/191449298224",
+    ],
   },
   {
     id: 4,
@@ -87,6 +93,7 @@ export const PRODIGE_FINALS_MATCHES: readonly ProdigeFinalsMatchSeed[] = [
     right: PRODIGE_FINALS_PLAYERS[2],
     gameUrls: [
       "https://www.chess.com/game/live/191114393136",
+      "https://www.chess.com/game/live/191331234820",
       "https://www.chess.com/game/live/191452021894",
     ],
   },
